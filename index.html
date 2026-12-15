@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -653,7 +653,7 @@
             <label class="date-sub-lbl" for="ddmmyyFrom1">Check-in Date</label>
             <div class="ddmmyy-box">
               <input type="text" id="ddmmyyFrom1" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
-              <input type="date" id="nativeFrom1" class="hidden-native-date" tabindex="-1" />
+              <input type="date" id="nativeFrom1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeFrom1" data-text="ddmmyyFrom1" data-pair-to="1" title="Open Calendar" aria-label="Open Check-in Date Calendar">📅</button>
             </div>
           </div>
@@ -661,7 +661,7 @@
             <label class="date-sub-lbl" for="ddmmyyTo1">Check-out Date</label>
             <div class="ddmmyy-box">
               <input type="text" id="ddmmyyTo1" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
-              <input type="date" id="nativeTo1" class="hidden-native-date" tabindex="-1" />
+              <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeTo1" data-text="ddmmyyTo1" data-pair-from="1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
             </div>
             <div class="month-lock-hint" id="hintTo1"></div>
@@ -676,7 +676,7 @@
             <label class="date-sub-lbl" for="ddmmyyFrom2">Check-in Date</label>
             <div class="ddmmyy-box">
               <input type="text" id="ddmmyyFrom2" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
-              <input type="date" id="nativeFrom2" class="hidden-native-date" tabindex="-1" />
+              <input type="date" id="nativeFrom2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeFrom2" data-text="ddmmyyFrom2" data-pair-to="2" title="Open Calendar" aria-label="Open Option 2 Check-in Date Calendar">📅</button>
             </div>
           </div>
@@ -684,7 +684,7 @@
             <label class="date-sub-lbl" for="ddmmyyTo2">Check-out Date</label>
             <div class="ddmmyy-box">
               <input type="text" id="ddmmyyTo2" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
-              <input type="date" id="nativeTo2" class="hidden-native-date" tabindex="-1" />
+              <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeTo2" data-text="ddmmyyTo2" data-pair-from="2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
             </div>
             <div class="month-lock-hint" id="hintTo2"></div>
@@ -1033,7 +1033,7 @@
       return out.trim();
     }
 
-    /* DDMMYY <-> YYYY-MM-DD helpers */
+    /* Indian / British (DD/MM/YYYY) <-> DDMMYY <-> YYYY-MM-DD helpers */
     function isValidCalendarDate(y, m, d) {
       if (y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1 || d > 31) return false;
       const dt = new Date(Date.UTC(y, m - 1, d));
@@ -1044,6 +1044,17 @@
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
       const [y, m, d] = isoStr.split("-");
       return d + m + y.slice(-2);
+    }
+
+    function isoToIndianBritishFull(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [y, m, d] = isoStr.split("-");
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(new Date(Date.UTC(parseInt(y, 10), parseInt(m, 10) - 1, parseInt(d, 10))));
     }
 
     function ddmmyyToIso(str) {
@@ -1089,7 +1100,9 @@
       const monthEnd = lastDayOfIsoMonth(fromIso);
       nativeTo.min = monthStart;
       nativeTo.max = monthEnd;
-      hintTo.textContent = "Same month: " + isoToDDMMYY(monthStart) + "–" + isoToDDMMYY(monthEnd);
+      hintTo.textContent =
+        "Month: " + isoToIndianBritishFull(monthStart) + "–" + isoToIndianBritishFull(monthEnd) +
+        " (" + isoToDDMMYY(monthStart) + "–" + isoToDDMMYY(monthEnd) + ")";
 
       if (adjustValueIfNeeded) {
         let toIso = nativeTo.value || ddmmyyToIso(textTo.value);
