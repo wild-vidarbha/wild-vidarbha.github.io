@@ -123,6 +123,44 @@
 
     input:focus, textarea:focus { outline: none; border-color: var(--forest); }
 
+    .slot-picker-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .slot-btn {
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f7faf8;
+      color: var(--forest-dark);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .slot-btn.active {
+      background: var(--ochre-light);
+      border-color: var(--ochre);
+      color: #7c3804;
+    }
+
+    .slot-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .slot-btn.active small {
+      color: var(--ochre);
+    }
+
     .date-choice-box {
       background: #f7faf8;
       border: 1px solid #dce6e0;
@@ -744,11 +782,22 @@
           <label>Jungle Park / Gate</label>
           <input type="text" id="inPark" placeholder="e.g., Pench Maharashtra (Sillari)" />
         </div>
-        <div class="field">
-          <label>Check-in &amp; Check-out Dates</label>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Choose Date Slot for Quotation</label>
+          <div class="slot-picker-bar" id="quoteSlotBar">
+            <button type="button" class="slot-btn active" id="btnSlot1">
+              Option 1 Dates
+              <small id="slot1Preview">Not set</small>
+            </button>
+            <button type="button" class="slot-btn" id="btnSlot2">
+              Option 2 Dates
+              <small id="slot2Preview">Not set</small>
+            </button>
+          </div>
+          <label class="date-sub-lbl" for="inDates">Selected Check-in &amp; Check-out Dates</label>
           <input type="text" id="inDates" placeholder="e.g., 01/01/2027 to 05/01/2027" />
         </div>
-        <div class="field">
+        <div class="field" style="grid-column: 1 / -1;">
           <label>Guests &amp; Safaris</label>
           <input type="text" id="inGuests" placeholder="e.g., 4 Guests • 4 Safaris" />
         </div>
@@ -981,6 +1030,9 @@
     const btnRemoveQr = $("btnRemoveQr");
 
     let hasTaxi = false;
+    let activeDateSlot = 1;
+    let availableSlot1 = "";
+    let availableSlot2 = "";
 
     const MONTHS_MAP = {
       jan: 1, january: 1,
@@ -1245,6 +1297,50 @@
       return f || t || "";
     }
 
+    function applyQuoteDateSlot(slotNum, forceFillBox) {
+      activeDateSlot = slotNum === 2 ? 2 : 1;
+      $("btnSlot1").classList.toggle("active", activeDateSlot === 1);
+      $("btnSlot2").classList.toggle("active", activeDateSlot === 2);
+
+      $("slot1Preview").textContent = availableSlot1 || "Not set";
+      $("slot2Preview").textContent = availableSlot2 || "Not set";
+
+      if (forceFillBox) {
+        const chosen = activeDateSlot === 2 ? availableSlot2 : availableSlot1;
+        if (chosen) {
+          $("inDates").value = chosen;
+        }
+      }
+    }
+
+    $("btnSlot1").addEventListener("click", function () {
+      const p = buildInquiryPayload();
+      availableSlot1 = p.dates1 || availableSlot1;
+      availableSlot2 = p.dates2 || availableSlot2;
+      activeDateSlot = 1;
+      $("btnSlot1").classList.add("active");
+      $("btnSlot2").classList.remove("active");
+      $("slot1Preview").textContent = availableSlot1 || "Not set";
+      $("slot2Preview").textContent = availableSlot2 || "Not set";
+      if (availableSlot1) {
+        $("inDates").value = availableSlot1;
+      }
+    });
+
+    $("btnSlot2").addEventListener("click", function () {
+      const p = buildInquiryPayload();
+      availableSlot1 = p.dates1 || availableSlot1;
+      availableSlot2 = p.dates2 || availableSlot2;
+      activeDateSlot = 2;
+      $("btnSlot2").classList.add("active");
+      $("btnSlot1").classList.remove("active");
+      $("slot1Preview").textContent = availableSlot1 || "Not set";
+      $("slot2Preview").textContent = availableSlot2 || "Not set";
+      if (availableSlot2) {
+        $("inDates").value = availableSlot2;
+      }
+    });
+
     function setTaxi(enabled) {
       hasTaxi = enabled;
       taxiYes.classList.toggle("active", enabled);
@@ -1445,9 +1541,23 @@
         localStorage.setItem("wild_vidarbha_latest_inquiry", JSON.stringify(payload));
       } catch (e) {}
 
+      availableSlot1 = payload.dates1 || "";
+      availableSlot2 = payload.dates2 || "";
+
       if (payload.guest) $("inGuest").value = payload.guest;
       if (payload.park) $("inPark").value = payload.park;
-      if (payload.dates) $("inDates").value = payload.dates;
+
+      if (activeDateSlot === 2 && availableSlot2) {
+        $("inDates").value = availableSlot2;
+      } else if (availableSlot1) {
+        activeDateSlot = 1;
+        $("inDates").value = availableSlot1;
+      } else if (availableSlot2) {
+        activeDateSlot = 2;
+        $("inDates").value = availableSlot2;
+      }
+
+      applyQuoteDateSlot(activeDateSlot, false);
       if (payload.guests) $("inGuests").value = payload.guests;
     }
 
@@ -1503,7 +1613,10 @@
       const from2Display = from2Iso ? isoToDDMMYYYY(from2Iso) : "";
       const to2Display = to2Iso ? isoToDDMMYYYY(to2Iso) : "";
 
-      const dates1Text = formatRangeReadable(from1Display, to1Display) || params.get("dates") || data.dates || "";
+      availableSlot1 = formatRangeReadable(from1Display, to1Display) || data.dates1 || "";
+      availableSlot2 = formatRangeReadable(from2Display, to2Display) || data.dates2 || "";
+
+      const dates1Text = availableSlot1 || params.get("dates") || data.dates || availableSlot2 || "";
       const safaris = data.safaris || "";
       const gate = data.gate || "";
       const guests = params.get("guests") || data.guests || "";
@@ -1549,6 +1662,8 @@
       if ($("nativeFrom2").value) syncCheckoutMonthBounds(2, false);
 
       if (dates1Text) $("inDates").value = dates1Text;
+      applyQuoteDateSlot(1, false);
+
       if (safaris) { $("inqSafaris").value = safaris; }
       if (gate) { $("inqGate").value = gate; }
       if (guests) { $("inGuests").value = guests; }
@@ -1626,7 +1741,12 @@
       $("tabQuote").classList.toggle("active", activeTab === "quote");
       $("tabClient").classList.toggle("active", activeTab === "client");
 
-      if (activeTab === "client") {
+      if (activeTab === "quote") {
+        const p = buildInquiryPayload();
+        availableSlot1 = p.dates1 || availableSlot1;
+        availableSlot2 = p.dates2 || availableSlot2;
+        applyQuoteDateSlot(activeDateSlot, false);
+      } else if (activeTab === "client") {
         syncClientView();
       }
       window.scrollTo(0, 0);
