@@ -157,13 +157,13 @@
       flex: 1;
       min-width: 0;
       padding: 8px 8px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
       background: #fff;
-      color: var(--text);
+      color: var(--forest-dark);
     }
 
     .hidden-native-date {
@@ -184,14 +184,6 @@
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
-    }
-
-    .month-lock-hint {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ochre);
-      margin-top: 3px;
-      min-height: 14px;
     }
 
     /* Vidarbha Parks Checkbox Grid */
@@ -647,7 +639,7 @@
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Inquiry Dates — Option 1 (DDMMYY)</div>
+        <div class="date-choice-title">Preferred Dates — Option 1 (DDMMYY)</div>
         <div class="grid-2">
           <div>
             <label class="date-sub-lbl" for="ddmmyyFrom1">Check-in Date</label>
@@ -664,13 +656,12 @@
               <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeTo1" data-text="ddmmyyTo1" data-pair-from="1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
             </div>
-            <div class="month-lock-hint" id="hintTo1"></div>
           </div>
         </div>
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Inquiry Dates — Option 2 (DDMMYY)</div>
+        <div class="date-choice-title">Preferred Dates — Option 2 (DDMMYY)</div>
         <div class="grid-2">
           <div>
             <label class="date-sub-lbl" for="ddmmyyFrom2">Check-in Date</label>
@@ -687,7 +678,6 @@
               <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeTo2" data-text="ddmmyyTo2" data-pair-from="2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
             </div>
-            <div class="month-lock-hint" id="hintTo2"></div>
           </div>
         </div>
       </div>
@@ -730,7 +720,7 @@
         </div>
         <div class="field">
           <label>Date of Quotation</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 151226" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 161226" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -746,7 +736,7 @@
         </div>
         <div class="field">
           <label>Check-in &amp; Check-out Dates (DDMMYY)</label>
-          <input type="text" id="inDates" placeholder="e.g., 151226 to 181226" />
+          <input type="text" id="inDates" placeholder="e.g., 161226 to 181226" />
         </div>
         <div class="field">
           <label>Guests &amp; Safaris</label>
@@ -1033,7 +1023,7 @@
       return out.trim();
     }
 
-    /* Indian / British (DD/MM/YYYY) <-> DDMMYY <-> YYYY-MM-DD helpers */
+    /* DDMMYY <-> YYYY-MM-DD helpers */
     function isValidCalendarDate(y, m, d) {
       if (y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1 || d > 31) return false;
       const dt = new Date(Date.UTC(y, m - 1, d));
@@ -1044,17 +1034,6 @@
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
       const [y, m, d] = isoStr.split("-");
       return d + m + y.slice(-2);
-    }
-
-    function isoToIndianBritishFull(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
-      const [y, m, d] = isoStr.split("-");
-      return new Intl.DateTimeFormat("en-GB", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        timeZone: "UTC"
-      }).format(new Date(Date.UTC(parseInt(y, 10), parseInt(m, 10) - 1, parseInt(d, 10))));
     }
 
     function ddmmyyToIso(str) {
@@ -1086,13 +1065,11 @@
       const nativeFrom = $("nativeFrom" + optNum);
       const nativeTo = $("nativeTo" + optNum);
       const textTo = $("ddmmyyTo" + optNum);
-      const hintTo = $("hintTo" + optNum);
 
       const fromIso = nativeFrom.value;
       if (!fromIso) {
         nativeTo.removeAttribute("min");
         nativeTo.removeAttribute("max");
-        hintTo.textContent = "";
         return;
       }
 
@@ -1100,9 +1077,6 @@
       const monthEnd = lastDayOfIsoMonth(fromIso);
       nativeTo.min = monthStart;
       nativeTo.max = monthEnd;
-      hintTo.textContent =
-        "Month: " + isoToIndianBritishFull(monthStart) + "–" + isoToIndianBritishFull(monthEnd) +
-        " (" + isoToDDMMYY(monthStart) + "–" + isoToDDMMYY(monthEnd) + ")";
 
       if (adjustValueIfNeeded) {
         let toIso = nativeTo.value || ddmmyyToIso(textTo.value);
@@ -1452,8 +1426,8 @@
         "*Contact:* " + (p.contact || "-"),
         "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"),
         "",
-        "*Inquiry Dates — Option 1:* " + (p.dates1 || "-"),
-        "*Inquiry Dates — Option 2:* " + (p.dates2 || "-"),
+        "*Preferred Dates — Option 1:* " + (p.dates1 || "-"),
+        "*Preferred Dates — Option 2:* " + (p.dates2 || "-"),
         "",
         "*Total Guests:* " + p.guestsList.length
       ];
