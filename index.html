@@ -197,7 +197,7 @@
       flex: 1;
       min-width: 0;
       padding: 8px 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.3px;
       border: 1.5px solid var(--border);
@@ -692,7 +692,7 @@
           <div>
             <label class="date-sub-lbl" for="dmyFrom1">Check-in Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeFrom1" data-text="dmyFrom1" data-pair-to="1">
-              <input type="text" id="dmyFrom1" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD/MM/YYYY" />
+              <input type="text" id="dmyFrom1" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeFrom1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeFrom1" data-text="dmyFrom1" data-pair-to="1" title="Open Calendar" aria-label="Open Check-in Date Calendar">📅</button>
             </div>
@@ -700,7 +700,7 @@
           <div>
             <label class="date-sub-lbl" for="dmyTo1">Check-out Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeTo1" data-text="dmyTo1" data-pair-from="1">
-              <input type="text" id="dmyTo1" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD/MM/YYYY" />
+              <input type="text" id="dmyTo1" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeTo1" data-text="dmyTo1" data-pair-from="1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
             </div>
@@ -714,7 +714,7 @@
           <div>
             <label class="date-sub-lbl" for="dmyFrom2">Check-in Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeFrom2" data-text="dmyFrom2" data-pair-to="2">
-              <input type="text" id="dmyFrom2" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD/MM/YYYY" />
+              <input type="text" id="dmyFrom2" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeFrom2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeFrom2" data-text="dmyFrom2" data-pair-to="2" title="Open Calendar" aria-label="Open Option 2 Check-in Date Calendar">📅</button>
             </div>
@@ -722,7 +722,7 @@
           <div>
             <label class="date-sub-lbl" for="dmyTo2">Check-out Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeTo2" data-text="dmyTo2" data-pair-from="2">
-              <input type="text" id="dmyTo2" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD/MM/YYYY" />
+              <input type="text" id="dmyTo2" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
               <button type="button" class="btn-cal" data-native="nativeTo2" data-text="dmyTo2" data-pair-from="2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
             </div>
@@ -768,7 +768,7 @@
         </div>
         <div class="field">
           <label>Date of Quotation</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 16/12/2026" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 16 Dec 26" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -795,7 +795,7 @@
             </button>
           </div>
           <label class="date-sub-lbl" for="inDates">Selected Check-in &amp; Check-out Dates</label>
-          <input type="text" id="inDates" placeholder="e.g., 01/01/2027 to 05/01/2027" />
+          <input type="text" id="inDates" placeholder="e.g., 16 Dec 26 to 19 Dec 26" />
         </div>
         <div class="field" style="grid-column: 1 / -1;">
           <label>Guests &amp; Safaris</label>
@@ -1034,6 +1034,7 @@
     let availableSlot1 = "";
     let availableSlot2 = "";
 
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const MONTHS_MAP = {
       jan: 1, january: 1,
       feb: 2, february: 2,
@@ -1106,10 +1107,12 @@
       return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
     }
 
-    function isoToDDMMYYYY(isoStr) {
+    /* Format YYYY-MM-DD as DD Mon YY (e.g., 16 Dec 26) */
+    function isoToDDMonYY(isoStr) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
       const [y, m, d] = isoStr.split("-");
-      return d + "/" + m + "/" + y;
+      const monName = MONTHS_SHORT[parseInt(m, 10) - 1] || m;
+      return d + " " + monName + " " + y.slice(-2);
     }
 
     function addDaysToIso(isoStr, daysToAdd) {
@@ -1127,11 +1130,12 @@
       if (!s) return "";
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
 
-      const dmySlash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      const dmySlash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
       if (dmySlash) {
         const d = parseInt(dmySlash[1], 10);
         const m = parseInt(dmySlash[2], 10);
-        const y = parseInt(dmySlash[3], 10);
+        let y = parseInt(dmySlash[3], 10);
+        if (y < 100) y += 2000;
         if (isValidCalendarDate(y, m, d)) {
           return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
         }
@@ -1153,6 +1157,14 @@
         const d = parseInt(digits.slice(0, 2), 10);
         const m = parseInt(digits.slice(2, 4), 10);
         const y = parseInt(digits.slice(4, 8), 10);
+        if (isValidCalendarDate(y, m, d)) {
+          return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        }
+      }
+      if (digits.length === 6) {
+        const d = parseInt(digits.slice(0, 2), 10);
+        const m = parseInt(digits.slice(2, 4), 10);
+        const y = 2000 + parseInt(digits.slice(4, 6), 10);
         if (isValidCalendarDate(y, m, d)) {
           return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
         }
@@ -1183,7 +1195,7 @@
           toIso = minCheckoutIso;
         }
         nativeTo.value = toIso;
-        textTo.value = isoToDDMMYYYY(toIso);
+        textTo.value = isoToDDMonYY(toIso);
       }
     }
 
@@ -1262,7 +1274,7 @@
       lockCapsuleFromTyping(textTo);
 
       nativeFrom.addEventListener("change", function () {
-        textFrom.value = isoToDDMMYYYY(this.value);
+        textFrom.value = isoToDDMonYY(this.value);
         syncCheckoutMinFromCheckin(optNum, true);
       });
 
@@ -1494,10 +1506,10 @@
       const iso2From = $("nativeFrom2").value || parseAnyDateToIso($("dmyFrom2").value);
       const iso2To = $("nativeTo2").value || parseAnyDateToIso($("dmyTo2").value);
 
-      const dmy1From = isoToDDMMYYYY(iso1From);
-      const dmy1To = isoToDDMMYYYY(iso1To);
-      const dmy2From = isoToDDMMYYYY(iso2From);
-      const dmy2To = isoToDDMMYYYY(iso2To);
+      const dmy1From = isoToDDMonYY(iso1From);
+      const dmy1To = isoToDDMonYY(iso1To);
+      const dmy2From = isoToDDMonYY(iso2From);
+      const dmy2To = isoToDDMonYY(iso2To);
 
       const dates1Text = formatRangeReadable(dmy1From, dmy1To);
       const dates2Text = formatRangeReadable(dmy2From, dmy2To);
@@ -1603,10 +1615,10 @@
       const from2Iso = parseAnyDateToIso(data.dmy2From || data.from2Code || "");
       const to2Iso = parseAnyDateToIso(data.dmy2To || data.to2Code || "");
 
-      const from1Display = from1Iso ? isoToDDMMYYYY(from1Iso) : "";
-      const to1Display = to1Iso ? isoToDDMMYYYY(to1Iso) : "";
-      const from2Display = from2Iso ? isoToDDMMYYYY(from2Iso) : "";
-      const to2Display = to2Iso ? isoToDDMMYYYY(to2Iso) : "";
+      const from1Display = from1Iso ? isoToDDMonYY(from1Iso) : "";
+      const to1Display = to1Iso ? isoToDDMonYY(to1Iso) : "";
+      const from2Display = from2Iso ? isoToDDMonYY(from2Iso) : "";
+      const to2Display = to2Iso ? isoToDDMonYY(to2Iso) : "";
 
       availableSlot1 = formatRangeReadable(from1Display, to1Display) || data.dates1 || "";
       availableSlot2 = formatRangeReadable(from2Display, to2Display) || data.dates2 || "";
