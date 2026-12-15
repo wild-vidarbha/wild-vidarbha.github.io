@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Vidarbha — Inquiry & Safari Tour Quotation</title>
+  <style>
+    :root {
+      --forest: #14452f;
+      --forest-dark: #0d2f20;
+      --ochre: #c96a1b;
+      --ochre-light: #fff4ea;
+      --bg: #faf8f2;
+      --card: #ffffff;
+      --text: #1c2420;
+      --muted: #5a6660;
+      --border: #dfe4df;
+      --whatsapp: #1ea851;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.42;
+      padding: 14px 10px 40px;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; }
+
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1.5px solid var(--forest);
+      background: #fff;
+      color: var(--forest);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mode-btn.active {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, var(--forest), var(--forest-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 14px rgba(20, 69, 47, 0.16);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      text-align: left;
+      gap: 12px;
+    }
+
+    .wv-badge { width: 64px; height: 68px; flex-shrink: 0; }
+    .wv-badge svg { width: 64px; height: 68px; display: block; }
+    .brand-title { font-size: 19.5px; font-weight: 800; color: #ffd394; line-height: 1.22; }
+    .office-line { font-size: 11.5px; font-weight: 600; color: #e8f5ee; margin-top: 3px; line-height: 1.38; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus { outline: none; border-color: var(--forest); }
+
+    .validity-note {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ochre);
+      margin-top: 2px;
+    }
+
+    .resort-item {
+      background: #f7faf8;
+      border: 1px solid #dce6e0;
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .resort-top { display: flex; gap: 6px; margin-bottom: 6px; }
+
+    .btn-del {
+      padding: 0 11px;
+      background: #fff5f5;
+      color: #c5221f;
+      border: 1px solid #f1c8c5;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-plus {
+      width: 100%;
+      padding: 9px;
+      background: var(--ochre-light);
+      color: var(--ochre);
+      border: 1.5px dashed var(--ochre);
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .q-row { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+    .q-row:last-child { border-bottom: none; }
+    .q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-label { font-size: 13.5px; font-weight: 800; color: var(--forest-dark); flex: 1; }
+    .q-subnote { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; padding-left: 30px; }
+
+    .rupee-wrap { position: relative; display: flex; align-items: center; }
+    .rupee-prefix { position: absolute; left: 11px; font-size: 14px; font-weight: 800; color: var(--forest); }
+    .rupee-wrap input { padding-left: 26px; font-weight: 700; font-size: 14px; }
+
+    .yn-group { display: inline-flex; gap: 6px; }
+    .yn-btn {
+      padding: 4px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .yn-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+    .box-total {
+      background: #eef6f1;
+      border: 1.5px solid var(--forest);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .total-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .total-label { font-size: 13.5px; font-weight: 800; color: var(--forest-dark); }
+    .box-total .amt-big { font-size: 18.5px; font-weight: 900; color: var(--forest-dark); text-align: right; white-space: nowrap; }
+    .amt-words { font-size: 12px; font-weight: 700; color: var(--forest); margin-top: 4px; font-style: italic; }
+
+    .box-balance {
+      background: var(--ochre-light);
+      border: 1.5px solid var(--ochre);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin: 12px 0 14px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .bal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .box-balance .bal-title { font-size: 12.5px; font-weight: 800; color: #8a4308; flex: 1; }
+    .box-balance .amt-big { font-size: 17.5px; font-weight: 900; color: #7c3804; text-align: right; white-space: nowrap; }
+
+    .cv-meta-bar {
+      background: #f7faf8;
+      border: 1px solid #dce6e0;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+
+    .cv-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cv-meta-grid small { display: block; color: var(--muted); font-size: 10.5px; }
+    .cv-meta-grid strong { color: var(--forest-dark); font-size: 12.5px; }
+
+    .cv-validity {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ochre);
+      margin-top: 5px;
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f7faf8;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .cv-grid small { display: block; color: var(--muted); font-size: 11px; }
+    .cv-grid strong { color: var(--forest-dark); font-size: 13px; }
+
+    .cv-resorts-block {
+      margin-bottom: 24px;
+    }
+
+    .cv-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      gap: 10px;
+    }
+
+    .cv-line strong { font-weight: 800; text-align: right; white-space: nowrap; }
+
+    .cv-adv-block {
+      padding: 11px 0;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-adv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .cv-adv-top strong { font-weight: 800; text-align: right; white-space: nowrap; }
+    .cv-adv-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+
+    .map-pill {
+      display: inline-block;
+      margin: 4px 6px 2px 0;
+      padding: 6px 10px;
+      background: #eef6f1;
+      border: 1px solid var(--forest);
+      color: var(--forest-dark);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .qr-section {
+      margin-top: 26px;
+      padding-top: 4px;
+    }
+
+    .qr-box {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 6px;
+      border: 2px dashed var(--forest);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #fafcfb;
+    }
+
+    .qr-note {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-top: 6px;
+    }
+
+    .post-qr-notes {
+      margin-top: 10px;
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #e07a22;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .post-qr-notes .notes-heading { font-weight: 800; margin-bottom: 2px; }
+    .post-qr-notes ol { padding-left: 16px; margin-bottom: 6px; }
+    .post-qr-notes li { margin-bottom: 2px; }
+    .post-qr-notes .tip-block { font-weight: 700; }
+
+    .btn-action {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-print { background: var(--forest); color: #fff; }
+    .pdf-only-label { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 7mm 8mm 7mm; }
+      .mode-bar, .no-print, .screen-only-label { display: none !important; }
+      .pdf-only-label { display: inline; }
+
+      body {
+        background: #ffffff;
+        color: #111814;
+        padding: 2mm 0 0;
+        line-height: 1.22;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .container { width: 166mm; max-width: 166mm; margin: 0 auto; }
+
+      .header { padding: 8px 12px; margin-bottom: 14px; border-radius: 10px; box-shadow: none; }
+      .brand-row { flex-direction: row; align-items: center; text-align: left; gap: 13px; }
+      .wv-badge { width: 88px; height: 92px; }
+      .wv-badge svg { width: 88px; height: 92px; }
+      .brand-title { font-size: 18.5px; text-align: left; }
+      .office-line { font-size: 10px; margin-top: 2px; line-height: 1.22; text-align: left; }
+
+      .card { padding: 9px 12px; margin-bottom: 0; border-radius: 10px; box-shadow: none; }
+      .sec-title { font-size: 14px; text-align: center; color: #c96a1b; padding-bottom: 4px; margin-bottom: 6px; }
+
+      .cv-meta-bar { padding: 6px 9px; margin-bottom: 7px; }
+      .cv-meta-grid small { font-size: 9.5px; }
+      .cv-meta-grid strong { font-size: 11px; }
+      .cv-validity { font-size: 10.5px; margin-top: 3px; }
+
+      .cv-grid { padding: 6px 9px; margin-bottom: 7px; gap: 4px 12px; }
+      .cv-grid small { font-size: 11px; font-weight: 800; color: #e07a22; margin-bottom: 1px; }
+      .cv-grid strong { font-size: 12px; color: #111814; }
+
+      .cv-resorts-block { margin-bottom: 14px; }
+      .map-pill { font-size: 11px; padding: 4px 8px; }
+
+      .cv-line { padding: 5.5px 0; font-size: 13px; }
+      .cv-line strong { font-size: 13px; }
+
+      .cv-adv-block { padding: 5.5px 0; margin-top: 3px; margin-bottom: 5px; }
+      .cv-adv-top { font-size: 13px; }
+      .cv-adv-top strong { font-size: 13px; }
+      .cv-adv-sub { font-size: 10.5px; margin-top: 2px; }
+
+      .box-total { padding: 6.5px 10px; margin: 6px 0; border-radius: 9px; }
+      .total-label { font-size: 13px; }
+      .box-total .amt-big { font-size: 15.5px; }
+      .amt-words { font-size: 11px; margin-top: 2px; }
+
+      .box-balance { padding: 6.5px 10px; margin: 6px 0 7px; border-radius: 9px; }
+      .box-balance .bal-title { font-size: 11.5px; }
+      .box-balance .amt-big { font-size: 15px; }
+
+      .qr-section { margin-top: 40px; padding-top: 0; display: flex; flex-direction: column; align-items: center; }
+      .qr-box { width: 88px; height: 88px; margin: 0 auto 4px; padding: 4px; border-radius: 9px; }
+      .qr-note { font-size: 11px; margin-top: 3px; text-align: center; }
+
+      .post-qr-notes { width: 100%; margin-top: 6px; font-size: 8.8px; line-height: 1.24; color: #e07a22; }
+      .post-qr-notes ol { padding-left: 14px; margin-bottom: 4px; }
+      .post-qr-notes li { margin-bottom: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="mode-bar no-print">
+    <button type="button" class="mode-btn active" id="tabInquiry">1. Inquiry</button>
+    <button type="button" class="mode-btn" id="tabQuote">2. Quotation</button>
+    <button type="button" class="mode-btn" id="tabClient">3. Client View</button>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="wv-badge" aria-hidden="true">
+        <svg viewBox="3 1 94 98">
+          <defs>
+            <clipPath id="wvHexClip">
+              <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#wvHexClip)">
+            <rect x="0" y="0" width="100" height="100" fill="#f27405" />
+            <path d="M12 0 Q24 50 6 100 L20 100 Q38 50 26 0 Z" fill="#181818" />
+            <path d="M38 0 Q52 50 32 100 L46 100 Q66 50 52 0 Z" fill="#181818" />
+            <path d="M64 0 Q78 50 58 100 L72 100 Q92 50 78 0 Z" fill="#181818" />
+          </g>
+          <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="none" stroke="#181818" stroke-width="5" />
+          <polygon points="50,9 88,30 88,70 50,91 12,70 12,30" fill="none" stroke="#ffb347" stroke-width="3.2" />
+          <text x="50" y="61" text-anchor="middle" fill="#ffffff" stroke="#181818" stroke-width="3" paint-order="stroke fill" font-size="34" font-weight="900">WV</text>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Wild Vidarbha</div>
+        <div class="office-line">
+          B_27 Saturna Indistries, Badnera Road, Amravati - 444607, Maharashtra, India.<br />
+          Phone : 9890000137 , 7218256977 | Email: wildwingzadventures@gmail.com
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. INQUIRY -->
+  <div id="inquirySection" style="display:block;">
+    <div class="card">
+      <div class="sec-title">Client Inquiry Form</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Guest Name</label>
+          <input type="text" id="inqGuest" placeholder="e.g., Rajesh Deshmukh" />
+        </div>
+        <div class="field">
+          <label>Jungle Park / Gate</label>
+          <input type="text" id="inqPark" placeholder="e.g., Tadoba (Moharli)" />
+        </div>
+        <div class="field">
+          <label>Check-in &amp; Check-out Dates</label>
+          <input type="text" id="inqDates" placeholder="e.g., 15 Jan 2027 to 17 Jan 2027" />
+        </div>
+        <div class="field">
+          <label>Guests &amp; Safaris</label>
+          <input type="text" id="inqGuests" placeholder="e.g., 4 Adults • 4 Safaris" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Notes / Preferences</label>
+        <textarea id="inqNotes" rows="2" placeholder="Resort preference, pickup point, special notes"></textarea>
+      </div>
+      <button type="button" class="btn-action btn-print" id="btnSendToQuote">Send Inquiry to Quotation →</button>
+    </div>
+  </div>
+
+  <!-- 2. QUOTATION BUILDER -->
+  <div id="quoteSection" style="display:none;">
+    <div class="card">
+      <div class="sec-title">Quotation Info &amp; Guest Details</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Quotation No.</label>
+          <input type="text" id="inQuoteNo" placeholder="e.g., WV-2026-014" />
+        </div>
+        <div class="field">
+          <label>Date of Quotation</label>
+          <input type="text" id="inQuoteDate" placeholder="e.g., 15 Dec 2026" />
+        </div>
+      </div>
+      <div class="validity-note">valid for 3 days only!</div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>Guest Name</label>
+          <input type="text" id="inGuest" placeholder="e.g., Rajesh Deshmukh" />
+        </div>
+        <div class="field">
+          <label>Jungle Park / Gate</label>
+          <input type="text" id="inPark" placeholder="e.g., Tadoba (Moharli)" />
+        </div>
+        <div class="field">
+          <label>Check-in &amp; Check-out Dates</label>
+          <input type="text" id="inDates" placeholder="e.g., 15 Jan 2027 to 17 Jan 2027" />
+        </div>
+        <div class="field">
+          <label>Guests &amp; Safaris</label>
+          <input type="text" id="inGuests" placeholder="e.g., 4 Adults • 4 Safaris" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Resort / Stay &amp; Google Maps Location</div>
+      <div id="resortList"></div>
+      <button type="button" class="btn-plus" id="btnAddResort">+ Add Resort &amp; Google Maps Link</button>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Tour Quotation Breakdown (Items 1 to 7)</div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">1</span>
+          <span class="q-label">Stay + Meal Plan</span>
+        </div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtStay" min="0" step="1" placeholder="Enter Stay + Meal Plan amount" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">2</span>
+          <span class="q-label">Jungle Safaris (Permits + Gypsy + Guide)</span>
+        </div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtSafari" min="0" step="1" placeholder="Enter Jungle Safaris amount" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">3</span>
+          <span class="q-label">Taxi Service</span>
+          <div class="yn-group">
+            <button type="button" class="yn-btn" id="taxiYes">Y</button>
+            <button type="button" class="yn-btn active" id="taxiNo">N</button>
+          </div>
+        </div>
+        <div id="taxiInputWrap" class="rupee-wrap" style="display:none;">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtTaxi" min="0" step="1" placeholder="Enter Taxi Service amount" />
+        </div>
+        <div id="taxiZeroNote" style="font-size:12px; color:var(--muted); font-weight:700;">₹ 0 (Not included)</div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">4</span>
+          <span class="q-label">Tour Operator Service Charges (TO-SC)</span>
+        </div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtTosc" min="0" step="1" placeholder="Enter Tour Operator Service Charges" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">5</span>
+          <span class="q-label">Grand Total</span>
+        </div>
+        <div class="box-total">
+          <div class="total-top-row">
+            <span class="total-label">Grand Total</span>
+            <div class="amt-big" id="editGrandTotal">₹ 0/-</div>
+          </div>
+          <div class="amt-words" id="editGrandWords">(Rupees Zero Only)</div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">6</span>
+          <span class="q-label">Advance to be paid</span>
+        </div>
+        <div class="q-subnote">(To be paid on the Chekh-in day at the Resort)</div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtAdvance" min="0" step="1" placeholder="Enter Advance amount to hold resort & safaris" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">7</span>
+          <span class="q-label">Balance Amount</span>
+        </div>
+        <div class="box-balance">
+          <div class="bal-row">
+            <div class="bal-title">Balance Amount (to be paid on Check-in date at the Resort)</div>
+            <div class="amt-big" id="editBalance">₹ 0/-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-action btn-print" id="btnGoPreview">Preview Clean Client Quotation →</button>
+  </div>
+
+  <!-- 3. CLIENT VIEW -->
+  <div id="clientSection" style="display:none;">
+    <div class="card">
+      <div class="sec-title">Safari Quotation — Client Summary</div>
+
+      <div class="cv-meta-bar">
+        <div class="cv-meta-grid">
+          <div><small>Quotation No.</small><strong id="cvQuoteNo">—</strong></div>
+          <div><small>Date of Quotation</small><strong id="cvQuoteDate">—</strong></div>
+        </div>
+        <div class="cv-validity">valid for 3 days only!</div>
+      </div>
+
+      <div class="cv-grid">
+        <div><small>Guest Name</small><strong id="cvGuest">—</strong></div>
+        <div><small>Jungle Park / Gate</small><strong id="cvPark">—</strong></div>
+        <div>
+          <small>Check-in &amp; Check-out Dates</small>
+          <strong id="cvDates">—</strong>
+        </div>
+        <div>
+          <small>
+            <span class="screen-only-label">Guests &amp; Safaris</span>
+            <span class="pdf-only-label">Number of Guest &amp; Safaris</span>
+          </small>
+          <strong id="cvGuests">—</strong>
+        </div>
+      </div>
+
+      <div id="cvResortsWrap" class="cv-resorts-block" style="display:none;">
+        <div style="font-size:11.5px; font-weight:800; color:var(--forest-dark); margin-bottom:4px;">Resort Location(s) on Google Maps</div>
+        <div id="cvResortsList"></div>
+      </div>
+
+      <div class="cv-line"><span>1. Stay + Meal Plan</span><strong id="cvStay">₹ 0/-</strong></div>
+      <div class="cv-line"><span>2. Jungle Safaris</span><strong id="cvSafari">₹ 0/-</strong></div>
+      <div class="cv-line"><span>3. Taxi Service (<span id="cvTaxiFlag">No</span>)</span><strong id="cvTaxi">₹ 0/-</strong></div>
+      <div class="cv-line"><span>4. Tour Operator Service Charges (TO-SC)</span><strong id="cvTosc">₹ 0/-</strong></div>
+
+      <div class="box-total">
+        <div class="total-top-row">
+          <span class="total-label">5. Grand Total</span>
+          <div class="amt-big" id="cvGrandTotal">₹ 0/-</div>
+        </div>
+        <div class="amt-words" id="cvGrandWords">(Rupees Zero Only)</div>
+      </div>
+
+      <div class="cv-adv-block">
+        <div class="cv-adv-top">
+          <span>6. Advance to be paid</span>
+          <strong id="cvAdvance">₹ 0/-</strong>
+        </div>
+        <div class="cv-adv-sub">(To be paid on the Chekh-in day at the Resort)</div>
+      </div>
+
+      <div class="box-balance">
+        <div class="bal-row">
+          <div class="bal-title">7. Balance Amount (to be paid on Check-in date at the Resort)</div>
+          <div class="amt-big" id="cvBalance">₹ 0/-</div>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-box" id="qrBox" style="flex-direction:column; gap:4px; overflow:hidden; position:relative;">
+          <img id="qrPreviewImg" src="" alt="Payment QR Code" style="display:none; width:100%; height:100%; object-fit:contain; border-radius:8px;" />
+          <span id="qrEmptyText" style="font-size:11px; font-weight:700; color:var(--muted);">Payment QR</span>
+        </div>
+
+        <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
+
+        <div class="no-print" style="display:flex; gap:6px; justify-content:center; margin:6px 0;">
+          <button type="button" id="btnAddQr" style="padding:6px 12px; border-radius:8px; border:1.5px solid var(--ochre); background:var(--ochre-light); color:var(--ochre); font-size:11.5px; font-weight:800; cursor:pointer;">+ Add QR Photo</button>
+          <button type="button" id="btnReplaceQr" style="display:none; padding:6px 10px; border-radius:8px; border:1.5px solid var(--forest); background:#eef6f1; color:var(--forest-dark); font-size:11px; font-weight:800; cursor:pointer;">+ Replace QR</button>
+          <button type="button" id="btnRemoveQr" style="display:none; padding:6px 10px; border-radius:8px; border:1px solid #f1c8c5; background:#fff5f5; color:#c5221f; font-size:11px; font-weight:800; cursor:pointer;">Remove QR</button>
+        </div>
+
+        <div class="qr-note">(Once paid, please share the Screenshot)</div>
+
+        <div class="post-qr-notes">
+          <div class="notes-heading">Note:</div>
+          <div class="notes-heading">Instructions:</div>
+          <ol>
+            <li>Above Quotation is valid for 3 days only!</li>
+            <li>Safari charges or Cancellation &amp; Refund policies are as per forest department rules.</li>
+            <li>Cancellation and Refund policies are subjected to Individual Resort(s) &amp; Forest Department rules.</li>
+            <li>If hired a Taxi and cancelled on-time due to any reason or emergency, some penalty charges will be there - as per Taxi Owner's decision.</li>
+            <li>Extra meals / snacks / beverages / water bottles other than provided in the package meals are chargable extra and are as per resort rules &amp; their menu cards as (À la carte).</li>
+          </ol>
+          <div class="tip-block">
+            Personal Tip:<br />
+            -Please call the Room Service number to know all about extra chargable services.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-action btn-print no-print" onclick="window.print()">Save / Print Quotation as PDF</button>
+    <button type="button" class="btn-action btn-print no-print" style="background:#5a6660;" id="btnBackEdit">← Back to Quotation</button>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+
+    const amtStay = $("amtStay");
+    const amtSafari = $("amtSafari");
+    const amtTaxi = $("amtTaxi");
+    const amtTosc = $("amtTosc");
+    const amtAdvance = $("amtAdvance");
+
+    const taxiYes = $("taxiYes");
+    const taxiNo = $("taxiNo");
+    const taxiInputWrap = $("taxiInputWrap");
+    const taxiZeroNote = $("taxiZeroNote");
+
+    const qrFileInput = $("qrFileInput");
+    const qrPreviewImg = $("qrPreviewImg");
+    const qrEmptyText = $("qrEmptyText");
+    const btnAddQr = $("btnAddQr");
+    const btnReplaceQr = $("btnReplaceQr");
+    const btnRemoveQr = $("btnRemoveQr");
+
+    let hasTaxi = false;
+
+    function numVal(el) {
+      const n = parseFloat(el.value);
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+    }
+
+    function formatINR(amount) {
+      return "₹ " + Number(amount || 0).toLocaleString("en-IN") + "/-";
+    }
+
+    function numberToIndianWords(num) {
+      num = Math.floor(Math.abs(Number(num) || 0));
+      if (num === 0) return "Zero";
+
+      const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+      const teens = [
+        "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen",
+        "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"
+      ];
+      const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+      function twoDigits(n) {
+        if (n < 10) return ones[n];
+        if (n < 20) return teens[n - 10];
+        const t = Math.floor(n / 10);
+        const o = n % 10;
+        return tens[t] + (o ? " " + ones[o] : "");
+      }
+
+      function threeDigits(n) {
+        const h = Math.floor(n / 100);
+        const rem = n % 100;
+        return (h ? ones[h] + " Hundred" + (rem ? " " : "") : "") + (rem ? twoDigits(rem) : "");
+      }
+
+      let out = "";
+      const crore = Math.floor(num / 10000000);
+      num %= 10000000;
+      const lakh = Math.floor(num / 100000);
+      num %= 100000;
+      const thousand = Math.floor(num / 1000);
+      num %= 1000;
+      const rest = num;
+
+      if (crore) out += twoDigits(crore) + " Crore ";
+      if (lakh) out += twoDigits(lakh) + " Lakh ";
+      if (thousand) out += twoDigits(thousand) + " Thousand ";
+      if (rest) out += threeDigits(rest);
+
+      return out.trim();
+    }
+
+    function setTaxi(enabled) {
+      hasTaxi = enabled;
+      taxiYes.classList.toggle("active", enabled);
+      taxiNo.classList.toggle("active", !enabled);
+      taxiInputWrap.style.display = enabled ? "flex" : "none";
+      taxiZeroNote.style.display = enabled ? "none" : "block";
+      if (!enabled) {
+        amtTaxi.value = "";
+      }
+      recalculate();
+    }
+
+    function recalculate() {
+      const stay = numVal(amtStay);
+      const safari = numVal(amtSafari);
+      const taxi = hasTaxi ? numVal(amtTaxi) : 0;
+      const tosc = numVal(amtTosc);
+      const advance = numVal(amtAdvance);
+
+      const grandTotal = stay + safari + taxi + tosc;
+      const balance = Math.max(0, grandTotal - advance);
+      const wordsText = "(Rupees " + numberToIndianWords(grandTotal) + " Only)";
+
+      $("editGrandTotal").textContent = formatINR(grandTotal);
+      $("editGrandWords").textContent = wordsText;
+      $("editBalance").textContent = formatINR(balance);
+
+      $("cvStay").textContent = formatINR(stay);
+      $("cvSafari").textContent = formatINR(safari);
+      $("cvTaxiFlag").textContent = hasTaxi ? "Yes" : "No";
+      $("cvTaxi").textContent = formatINR(taxi);
+      $("cvTosc").textContent = formatINR(tosc);
+      $("cvGrandTotal").textContent = formatINR(grandTotal);
+      $("cvGrandWords").textContent = wordsText;
+      $("cvAdvance").textContent = formatINR(advance);
+      $("cvBalance").textContent = formatINR(balance);
+    }
+
+    function addResortRow(nameVal = "", urlVal = "") {
+      const row = document.createElement("div");
+      row.className = "resort-item";
+      row.innerHTML =
+        '<div class="resort-top">' +
+          '<input type="text" class="r-name" placeholder="Resort Name (e.g., Tiger Heaven)" value="' + nameVal.replace(/"/g, "&quot;") + '" />' +
+          '<button type="button" class="btn-del" title="Remove">×</button>' +
+        '</div>' +
+        '<input type="url" class="r-url" placeholder="Paste Google Maps link (https://maps.google.com/...)" value="' + urlVal.replace(/"/g, "&quot;") + '" />';
+
+      row.querySelector(".btn-del").addEventListener("click", function () {
+        row.remove();
+      });
+
+      $("resortList").appendChild(row);
+    }
+
+    function applyQrImage(dataUrl) {
+      if (dataUrl) {
+        qrPreviewImg.src = dataUrl;
+        qrPreviewImg.style.display = "block";
+        qrEmptyText.style.display = "none";
+        btnAddQr.style.display = "none";
+        btnReplaceQr.style.display = "inline-block";
+        btnRemoveQr.style.display = "inline-block";
+        $("qrBox").style.borderStyle = "solid";
+      } else {
+        qrPreviewImg.src = "";
+        qrPreviewImg.style.display = "none";
+        qrEmptyText.style.display = "block";
+        btnAddQr.style.display = "inline-block";
+        btnReplaceQr.style.display = "none";
+        btnRemoveQr.style.display = "none";
+        $("qrBox").style.borderStyle = "dashed";
+        qrFileInput.value = "";
+      }
+    }
+
+    btnAddQr.addEventListener("click", function () {
+      qrFileInput.click();
+    });
+
+    btnReplaceQr.addEventListener("click", function () {
+      qrFileInput.click();
+    });
+
+    btnRemoveQr.addEventListener("click", function () {
+      applyQrImage("");
+      try {
+        localStorage.removeItem("wild_vidarbha_qr_photo");
+      } catch (e) {}
+    });
+
+    qrFileInput.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const result = ev.target && ev.target.result;
+        if (typeof result === "string") {
+          applyQrImage(result);
+          try {
+            localStorage.setItem("wild_vidarbha_qr_photo", result);
+          } catch (e) {}
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function saveInquiryToQuote() {
+      const payload = {
+        guest: $("inqGuest").value.trim(),
+        park: $("inqPark").value.trim(),
+        dates: $("inqDates").value.trim(),
+        guests: $("inqGuests").value.trim(),
+        notes: $("inqNotes").value.trim()
+      };
+      try {
+        localStorage.setItem("wild_vidarbha_latest_inquiry", JSON.stringify(payload));
+      } catch (e) {}
+
+      if (payload.guest) $("inGuest").value = payload.guest;
+      if (payload.park) $("inPark").value = payload.park;
+      if (payload.dates) $("inDates").value = payload.dates;
+      if (payload.guests) $("inGuests").value = payload.guests;
+    }
+
+    function hydrateFromInquiry() {
+      let data = {};
+      try {
+        const saved = localStorage.getItem("wild_vidarbha_latest_inquiry");
+        if (saved) data = JSON.parse(saved) || {};
+      } catch (e) {}
+
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get("guest") || data.guest || data.name || "";
+      const park = params.get("park") || data.park || data.gate || "";
+      const dates = params.get("dates") || data.dates || "";
+      const guests = params.get("guests") || data.guests || data.pax || "";
+      const notes = params.get("notes") || data.notes || "";
+
+      if (guest) { $("inqGuest").value = guest; $("inGuest").value = guest; }
+      if (park) { $("inqPark").value = park; $("inPark").value = park; }
+      if (dates) { $("inqDates").value = dates; $("inDates").value = dates; }
+      if (guests) { $("inqGuests").value = guests; $("inGuests").value = guests; }
+      if (notes) { $("inqNotes").value = notes; }
+
+      try {
+        const savedQr = localStorage.getItem("wild_vidarbha_qr_photo");
+        if (savedQr) applyQrImage(savedQr);
+      } catch (e) {}
+    }
+
+    function syncClientView() {
+      $("cvQuoteNo").textContent = $("inQuoteNo").value.trim() || "—";
+      $("cvQuoteDate").textContent = $("inQuoteDate").value.trim() || "—";
+      $("cvGuest").textContent = $("inGuest").value.trim() || "—";
+      $("cvPark").textContent = $("inPark").value.trim() || "—";
+      $("cvDates").textContent = $("inDates").value.trim() || "—";
+      $("cvGuests").textContent = $("inGuests").value.trim() || "—";
+
+      const items = Array.from($("resortList").querySelectorAll(".resort-item"));
+      const validResorts = items
+        .map((it) => ({
+          name: it.querySelector(".r-name").value.trim(),
+          url: it.querySelector(".r-url").value.trim()
+        }))
+        .filter((r) => r.name || r.url);
+
+      const wrap = $("cvResortsWrap");
+      const list = $("cvResortsList");
+      list.innerHTML = "";
+
+      if (validResorts.length > 0) {
+        wrap.style.display = "block";
+        validResorts.forEach((r, idx) => {
+          const label = r.name || ("Resort " + (idx + 1));
+          if (r.url && /^https?:\/\//i.test(r.url)) {
+            const a = document.createElement("a");
+            a.className = "map-pill";
+            a.href = r.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "📍 " + label + " (Google Maps)";
+            list.appendChild(a);
+          } else {
+            const span = document.createElement("span");
+            span.className = "map-pill";
+            span.textContent = "🏨 " + label;
+            list.appendChild(span);
+          }
+        });
+      } else {
+        wrap.style.display = "none";
+      }
+
+      recalculate();
+    }
+
+    function setTab(activeTab) {
+      $("inquirySection").style.display = activeTab === "inquiry" ? "block" : "none";
+      $("quoteSection").style.display = activeTab === "quote" ? "block" : "none";
+      $("clientSection").style.display = activeTab === "client" ? "block" : "none";
+
+      $("tabInquiry").classList.toggle("active", activeTab === "inquiry");
+      $("tabQuote").classList.toggle("active", activeTab === "quote");
+      $("tabClient").classList.toggle("active", activeTab === "client");
+
+      if (activeTab === "client") {
+        syncClientView();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    [amtStay, amtSafari, amtTaxi, amtTosc, amtAdvance].forEach((inp) => {
+      inp.addEventListener("input", recalculate);
+    });
+
+    taxiYes.addEventListener("click", () => setTaxi(true));
+    taxiNo.addEventListener("click", () => setTaxi(false));
+    $("btnAddResort").addEventListener("click", () => addResortRow());
+
+    $("tabInquiry").addEventListener("click", () => setTab("inquiry"));
+    $("tabQuote").addEventListener("click", () => setTab("quote"));
+    $("tabClient").addEventListener("click", () => setTab("client"));
+
+    $("btnSendToQuote").addEventListener("click", function () {
+      saveInquiryToQuote();
+      setTab("quote");
+    });
+
+    $("btnGoPreview").addEventListener("click", () => setTab("client"));
+    $("btnBackEdit").addEventListener("click", () => setTab("quote"));
+
+    addResortRow();
+    hydrateFromInquiry();
+    recalculate();
+  })();
+</script>
+</body>
+</html>
