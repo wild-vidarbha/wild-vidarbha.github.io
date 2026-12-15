@@ -1112,6 +1112,16 @@
       return d + "/" + m + "/" + y;
     }
 
+    function addDaysToIso(isoStr, daysToAdd) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [y, m, d] = isoStr.split("-").map((n) => parseInt(n, 10));
+      const dt = new Date(Date.UTC(y, m - 1, d + daysToAdd));
+      const ny = dt.getUTCFullYear();
+      const nm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const nd = String(dt.getUTCDate()).padStart(2, "0");
+      return ny + "-" + nm + "-" + nd;
+    }
+
     function parseAnyDateToIso(rawStr) {
       const s = String(rawStr || "").trim();
       if (!s) return "";
@@ -1150,42 +1160,27 @@
       return "";
     }
 
-    function lastDayOfIsoMonth(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
-      const [yStr, mStr] = isoStr.split("-");
-      const y = parseInt(yStr, 10);
-      const m = parseInt(mStr, 10);
-      const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
-      return yStr + "-" + mStr + "-" + String(lastDay).padStart(2, "0");
-    }
-
-    function firstDayOfIsoMonth(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
-      const [yStr, mStr] = isoStr.split("-");
-      return yStr + "-" + mStr + "-01";
-    }
-
-    function syncCheckoutMonthBounds(optNum, adjustValueIfNeeded) {
+    /* Checkout starts from check-in date onwards (grey out check-in & earlier dates; allow later months) */
+    function syncCheckoutMinFromCheckin(optNum, adjustValueIfNeeded) {
       const nativeFrom = $("nativeFrom" + optNum);
       const nativeTo = $("nativeTo" + optNum);
       const textTo = $("dmyTo" + optNum);
 
       const fromIso = nativeFrom.value;
+      nativeTo.removeAttribute("max");
+
       if (!fromIso) {
         nativeTo.removeAttribute("min");
-        nativeTo.removeAttribute("max");
         return;
       }
 
-      const monthStart = firstDayOfIsoMonth(fromIso);
-      const monthEnd = lastDayOfIsoMonth(fromIso);
-      nativeTo.min = monthStart;
-      nativeTo.max = monthEnd;
+      const minCheckoutIso = addDaysToIso(fromIso, 1);
+      nativeTo.min = minCheckoutIso;
 
       if (adjustValueIfNeeded) {
         let toIso = nativeTo.value || parseAnyDateToIso(textTo.value);
-        if (!toIso || toIso < fromIso || toIso > monthEnd) {
-          toIso = fromIso;
+        if (!toIso || toIso < minCheckoutIso) {
+          toIso = minCheckoutIso;
         }
         nativeTo.value = toIso;
         textTo.value = isoToDDMMYYYY(toIso);
@@ -1223,10 +1218,11 @@
         const nativeTo = $("nativeTo" + pairFromOpt);
         const textTo = $("dmyTo" + pairFromOpt);
         if (nativeFrom.value) {
-          syncCheckoutMonthBounds(pairFromOpt, false);
+          syncCheckoutMinFromCheckin(pairFromOpt, false);
+          const minCheckoutIso = nativeTo.min || addDaysToIso(nativeFrom.value, 1);
           const currentTo = parseAnyDateToIso(textTo.value) || nativeTo.value;
-          if (!currentTo || currentTo < nativeFrom.value || currentTo > nativeTo.max) {
-            nativeTo.value = nativeFrom.value;
+          if (!currentTo || currentTo < minCheckoutIso) {
+            nativeTo.value = minCheckoutIso;
           } else {
             nativeTo.value = currentTo;
           }
@@ -1267,12 +1263,11 @@
 
       nativeFrom.addEventListener("change", function () {
         textFrom.value = isoToDDMMYYYY(this.value);
-        syncCheckoutMonthBounds(optNum, true);
+        syncCheckoutMinFromCheckin(optNum, true);
       });
 
       nativeTo.addEventListener("change", function () {
-        textTo.value = isoToDDMMYYYY(this.value);
-        syncCheckoutMonthBounds(optNum, true);
+        syncCheckoutMinFromCheckin(optNum, true);
       });
     });
 
@@ -1644,7 +1639,7 @@
       } else {
         $("dmyTo1").value = "";
       }
-      if ($("nativeFrom1").value) syncCheckoutMonthBounds(1, false);
+      if ($("nativeFrom1").value) syncCheckoutMinFromCheckin(1, false);
 
       if (from2Display) {
         $("dmyFrom2").value = from2Display;
@@ -1659,7 +1654,7 @@
       } else {
         $("dmyTo2").value = "";
       }
-      if ($("nativeFrom2").value) syncCheckoutMonthBounds(2, false);
+      if ($("nativeFrom2").value) syncCheckoutMinFromCheckin(2, false);
 
       if (dates1Text) $("inDates").value = dates1Text;
       applyQuoteDateSlot(1, false);
