@@ -109,7 +109,6 @@
 
     input[type="text"],
     input[type="tel"],
-    input[type="date"],
     input[type="number"],
     input[type="url"],
     textarea {
@@ -147,34 +146,49 @@
       margin-bottom: 3px;
     }
 
-    .date-picker-row {
+    .ddmmyy-box {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    .date-picker-row input[type="date"] {
+    .ddmmyy-input {
       flex: 1;
       min-width: 0;
-      padding: 8px 6px;
-      font-size: 11.5px;
+      padding: 8px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .hidden-native-date {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
     }
 
     .btn-cal {
-      padding: 8px 7px;
+      padding: 8px 8px;
       border: 1.5px solid var(--forest);
-      border-radius: 8px;
+      border-radius: 9px;
       background: #eef6f1;
       color: var(--forest-dark);
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .ddmmyy-preview {
-      font-size: 11px;
-      font-weight: 800;
+    .month-lock-hint {
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--ochre);
       margin-top: 3px;
       min-height: 14px;
@@ -633,45 +647,47 @@
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Preferred Dates — Option 1 (DDMMYY)</div>
+        <div class="date-choice-title">Inquiry Dates — Option 1 (DDMMYY)</div>
         <div class="grid-2">
           <div>
-            <label class="date-sub-lbl" for="inqFrom1">Check-in Date</label>
-            <div class="date-picker-row">
-              <input type="date" id="inqFrom1" />
-              <button type="button" class="btn-cal" data-target="inqFrom1" title="Open Calendar" aria-label="Open Check-in Date Calendar">📅</button>
+            <label class="date-sub-lbl" for="ddmmyyFrom1">Check-in Date</label>
+            <div class="ddmmyy-box">
+              <input type="text" id="ddmmyyFrom1" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
+              <input type="date" id="nativeFrom1" class="hidden-native-date" tabindex="-1" />
+              <button type="button" class="btn-cal" data-native="nativeFrom1" data-text="ddmmyyFrom1" data-pair-to="1" title="Open Calendar" aria-label="Open Check-in Date Calendar">📅</button>
             </div>
-            <div class="ddmmyy-preview" id="prevFrom1"></div>
           </div>
           <div>
-            <label class="date-sub-lbl" for="inqTo1">Check-out Date</label>
-            <div class="date-picker-row">
-              <input type="date" id="inqTo1" />
-              <button type="button" class="btn-cal" data-target="inqTo1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
+            <label class="date-sub-lbl" for="ddmmyyTo1">Check-out Date</label>
+            <div class="ddmmyy-box">
+              <input type="text" id="ddmmyyTo1" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
+              <input type="date" id="nativeTo1" class="hidden-native-date" tabindex="-1" />
+              <button type="button" class="btn-cal" data-native="nativeTo1" data-text="ddmmyyTo1" data-pair-from="1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
             </div>
-            <div class="ddmmyy-preview" id="prevTo1"></div>
+            <div class="month-lock-hint" id="hintTo1"></div>
           </div>
         </div>
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Preferred Dates — Option 2 (DDMMYY)</div>
+        <div class="date-choice-title">Inquiry Dates — Option 2 (DDMMYY)</div>
         <div class="grid-2">
           <div>
-            <label class="date-sub-lbl" for="inqFrom2">Check-in Date</label>
-            <div class="date-picker-row">
-              <input type="date" id="inqFrom2" />
-              <button type="button" class="btn-cal" data-target="inqFrom2" title="Open Calendar" aria-label="Open Option 2 Check-in Date Calendar">📅</button>
+            <label class="date-sub-lbl" for="ddmmyyFrom2">Check-in Date</label>
+            <div class="ddmmyy-box">
+              <input type="text" id="ddmmyyFrom2" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
+              <input type="date" id="nativeFrom2" class="hidden-native-date" tabindex="-1" />
+              <button type="button" class="btn-cal" data-native="nativeFrom2" data-text="ddmmyyFrom2" data-pair-to="2" title="Open Calendar" aria-label="Open Option 2 Check-in Date Calendar">📅</button>
             </div>
-            <div class="ddmmyy-preview" id="prevFrom2"></div>
           </div>
           <div>
-            <label class="date-sub-lbl" for="inqTo2">Check-out Date</label>
-            <div class="date-picker-row">
-              <input type="date" id="inqTo2" />
-              <button type="button" class="btn-cal" data-target="inqTo2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
+            <label class="date-sub-lbl" for="ddmmyyTo2">Check-out Date</label>
+            <div class="ddmmyy-box">
+              <input type="text" id="ddmmyyTo2" class="ddmmyy-input" inputmode="numeric" maxlength="6" placeholder="DDMMYY" />
+              <input type="date" id="nativeTo2" class="hidden-native-date" tabindex="-1" />
+              <button type="button" class="btn-cal" data-native="nativeTo2" data-text="ddmmyyTo2" data-pair-from="2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
             </div>
-            <div class="ddmmyy-preview" id="prevTo2"></div>
+            <div class="month-lock-hint" id="hintTo2"></div>
           </div>
         </div>
       </div>
@@ -730,7 +746,7 @@
         </div>
         <div class="field">
           <label>Check-in &amp; Check-out Dates (DDMMYY)</label>
-          <input type="text" id="inDates" placeholder="e.g., 100127 to 140127" />
+          <input type="text" id="inDates" placeholder="e.g., 151226 to 181226" />
         </div>
         <div class="field">
           <label>Guests &amp; Safaris</label>
@@ -1017,58 +1033,202 @@
       return out.trim();
     }
 
-    /* Convert YYYY-MM-DD to DDMMYY */
-    function formatIsoToDDMMYY(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || "";
-      const parts = isoStr.split("-");
-      const yy = parts[0].slice(-2);
-      const mm = parts[1];
-      const dd = parts[2];
-      return dd + mm + yy;
+    /* DDMMYY <-> YYYY-MM-DD helpers */
+    function isValidCalendarDate(y, m, d) {
+      if (y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
     }
 
-    function formatRangeDDMMYY(fromIso, toIso) {
-      const f = formatIsoToDDMMYY(fromIso);
-      const t = formatIsoToDDMMYY(toIso);
-      if (f && t) return f + " to " + t;
-      return f || t || "";
+    function isoToDDMMYY(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [y, m, d] = isoStr.split("-");
+      return d + m + y.slice(-2);
     }
 
-    function refreshDatePreviews() {
-      const f1 = $("inqFrom1").value;
-      const t1 = $("inqTo1").value;
-      const f2 = $("inqFrom2").value;
-      const t2 = $("inqTo2").value;
-
-      $("prevFrom1").textContent = f1 ? "DDMMYY: " + formatIsoToDDMMYY(f1) : "";
-      $("prevTo1").textContent = t1 ? "DDMMYY: " + formatIsoToDDMMYY(t1) : "";
-      $("prevFrom2").textContent = f2 ? "DDMMYY: " + formatIsoToDDMMYY(f2) : "";
-      $("prevTo2").textContent = t2 ? "DDMMYY: " + formatIsoToDDMMYY(t2) : "";
+    function ddmmyyToIso(str) {
+      const clean = String(str || "").replace(/\D/g, "");
+      if (clean.length !== 6) return "";
+      const d = parseInt(clean.slice(0, 2), 10);
+      const m = parseInt(clean.slice(2, 4), 10);
+      const y = 2000 + parseInt(clean.slice(4, 6), 10);
+      if (!isValidCalendarDate(y, m, d)) return "";
+      return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
     }
 
-    function openDatePicker(inputEl) {
-      if (!inputEl) return;
-      if (typeof inputEl.showPicker === "function") {
+    function lastDayOfIsoMonth(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [yStr, mStr] = isoStr.split("-");
+      const y = parseInt(yStr, 10);
+      const m = parseInt(mStr, 10);
+      const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      return yStr + "-" + mStr + "-" + String(lastDay).padStart(2, "0");
+    }
+
+    function firstDayOfIsoMonth(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [yStr, mStr] = isoStr.split("-");
+      return yStr + "-" + mStr + "-01";
+    }
+
+    function syncCheckoutMonthBounds(optNum, adjustValueIfNeeded) {
+      const nativeFrom = $("nativeFrom" + optNum);
+      const nativeTo = $("nativeTo" + optNum);
+      const textTo = $("ddmmyyTo" + optNum);
+      const hintTo = $("hintTo" + optNum);
+
+      const fromIso = nativeFrom.value;
+      if (!fromIso) {
+        nativeTo.removeAttribute("min");
+        nativeTo.removeAttribute("max");
+        hintTo.textContent = "";
+        return;
+      }
+
+      const monthStart = firstDayOfIsoMonth(fromIso);
+      const monthEnd = lastDayOfIsoMonth(fromIso);
+      nativeTo.min = monthStart;
+      nativeTo.max = monthEnd;
+      hintTo.textContent = "Same month: " + isoToDDMMYY(monthStart) + "–" + isoToDDMMYY(monthEnd);
+
+      if (adjustValueIfNeeded) {
+        let toIso = nativeTo.value || ddmmyyToIso(textTo.value);
+        if (!toIso || toIso < fromIso || toIso > monthEnd) {
+          toIso = fromIso;
+        }
+        nativeTo.value = toIso;
+        textTo.value = isoToDDMMYY(toIso);
+      }
+    }
+
+    function bindDatePair(optNum) {
+      const textFrom = $("ddmmyyFrom" + optNum);
+      const nativeFrom = $("nativeFrom" + optNum);
+      const textTo = $("ddmmyyTo" + optNum);
+      const nativeTo = $("nativeTo" + optNum);
+
+      textFrom.addEventListener("input", function () {
+        const digitsOnly = this.value.replace(/\D/g, "").slice(0, 6);
+        this.value = digitsOnly;
+        const iso = ddmmyyToIso(digitsOnly);
+        if (iso) {
+          nativeFrom.value = iso;
+          syncCheckoutMonthBounds(optNum, true);
+        }
+      });
+
+      textFrom.addEventListener("blur", function () {
+        const iso = ddmmyyToIso(this.value);
+        if (iso) {
+          this.value = isoToDDMMYY(iso);
+          nativeFrom.value = iso;
+          syncCheckoutMonthBounds(optNum, true);
+        } else if (!this.value.trim()) {
+          nativeFrom.value = "";
+          syncCheckoutMonthBounds(optNum, false);
+        }
+      });
+
+      nativeFrom.addEventListener("change", function () {
+        textFrom.value = isoToDDMMYY(this.value);
+        syncCheckoutMonthBounds(optNum, true);
+      });
+
+      textTo.addEventListener("input", function () {
+        const digitsOnly = this.value.replace(/\D/g, "").slice(0, 6);
+        this.value = digitsOnly;
+        const iso = ddmmyyToIso(digitsOnly);
+        if (iso) {
+          nativeTo.value = iso;
+          syncCheckoutMonthBounds(optNum, true);
+        }
+      });
+
+      textTo.addEventListener("blur", function () {
+        const iso = ddmmyyToIso(this.value);
+        if (iso) {
+          nativeTo.value = iso;
+          syncCheckoutMonthBounds(optNum, true);
+        } else if (!this.value.trim()) {
+          nativeTo.value = "";
+        }
+      });
+
+      nativeTo.addEventListener("change", function () {
+        textTo.value = isoToDDMMYY(this.value);
+        syncCheckoutMonthBounds(optNum, true);
+      });
+    }
+
+    function openPickerForButton(btn) {
+      const nativeId = btn.getAttribute("data-native");
+      const textId = btn.getAttribute("data-text");
+      const pairToOpt = btn.getAttribute("data-pair-to");
+      const pairFromOpt = btn.getAttribute("data-pair-from");
+
+      if (pairToOpt) {
+        const textFrom = $("ddmmyyFrom" + pairToOpt);
+        const nativeFrom = $("nativeFrom" + pairToOpt);
+        const iso = ddmmyyToIso(textFrom.value) || nativeFrom.value;
+        if (iso) nativeFrom.value = iso;
+      }
+
+      if (pairFromOpt) {
+        const nativeFrom = $("nativeFrom" + pairFromOpt);
+        const nativeTo = $("nativeTo" + pairFromOpt);
+        const textTo = $("ddmmyyTo" + pairFromOpt);
+        if (nativeFrom.value) {
+          syncCheckoutMonthBounds(pairFromOpt, false);
+          const currentTo = ddmmyyToIso(textTo.value) || nativeTo.value;
+          if (!currentTo || currentTo < nativeFrom.value || currentTo > nativeTo.max) {
+            nativeTo.value = nativeFrom.value;
+          } else {
+            nativeTo.value = currentTo;
+          }
+        }
+      }
+
+      const nativeEl = $(nativeId);
+      const textEl = $(textId);
+      if (nativeEl && typeof nativeEl.showPicker === "function") {
         try {
-          inputEl.showPicker();
+          nativeEl.showPicker();
           return;
         } catch (e) {}
       }
-      inputEl.focus();
-      inputEl.click();
+      if (nativeEl) {
+        nativeEl.style.opacity = "0.01";
+        nativeEl.style.pointerEvents = "auto";
+        nativeEl.style.width = "36px";
+        nativeEl.style.height = "36px";
+        nativeEl.focus();
+        nativeEl.click();
+        setTimeout(() => {
+          nativeEl.style.opacity = "0";
+          nativeEl.style.pointerEvents = "none";
+          nativeEl.style.width = "1px";
+          nativeEl.style.height = "1px";
+        }, 1200);
+      } else if (textEl) {
+        textEl.focus();
+      }
     }
 
     document.querySelectorAll(".btn-cal").forEach((btn) => {
       btn.addEventListener("click", function () {
-        const targetId = this.getAttribute("data-target");
-        openDatePicker($(targetId));
+        openPickerForButton(this);
       });
     });
 
-    ["inqFrom1", "inqTo1", "inqFrom2", "inqTo2"].forEach((id) => {
-      $(id).addEventListener("input", refreshDatePreviews);
-      $(id).addEventListener("change", refreshDatePreviews);
-    });
+    bindDatePair(1);
+    bindDatePair(2);
+
+    function formatRangeDDMMYY(fromCode, toCode) {
+      const f = String(fromCode || "").trim();
+      const t = String(toCode || "").trim();
+      if (f && t) return f + " to " + t;
+      return f || t || "";
+    }
 
     function setTaxi(enabled) {
       hasTaxi = enabled;
@@ -1222,12 +1382,13 @@
     function buildInquiryPayload() {
       const parks = getSelectedParks();
       const guestsArr = getGuestsList();
-      const from1 = $("inqFrom1").value;
-      const to1 = $("inqTo1").value;
-      const from2 = $("inqFrom2").value;
-      const to2 = $("inqTo2").value;
-      const dates1Text = formatRangeDDMMYY(from1, to1);
-      const dates2Text = formatRangeDDMMYY(from2, to2);
+      const from1Code = $("ddmmyyFrom1").value.trim() || isoToDDMMYY($("nativeFrom1").value);
+      const to1Code = $("ddmmyyTo1").value.trim() || isoToDDMMYY($("nativeTo1").value);
+      const from2Code = $("ddmmyyFrom2").value.trim() || isoToDDMMYY($("nativeFrom2").value);
+      const to2Code = $("ddmmyyTo2").value.trim() || isoToDDMMYY($("nativeTo2").value);
+
+      const dates1Text = formatRangeDDMMYY(from1Code, to1Code);
+      const dates2Text = formatRangeDDMMYY(from2Code, to2Code);
       const gate = $("inqGate").value.trim();
       const safaris = $("inqSafaris").value.trim();
       const parkDisplay = parks.join(", ") + (gate ? " (" + gate + ")" : "");
@@ -1241,10 +1402,10 @@
         contact: $("inqContact").value.trim(),
         parks: parks,
         park: parkDisplay,
-        from1: from1,
-        to1: to1,
-        from2: from2,
-        to2: to2,
+        from1Code: from1Code,
+        to1Code: to1Code,
+        from2Code: from2Code,
+        to2Code: to2Code,
         dates1: dates1Text,
         dates2: dates2Text,
         dates: dates1Text || dates2Text,
@@ -1278,8 +1439,8 @@
         "*Contact:* " + (p.contact || "-"),
         "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"),
         "",
-        "*1st Choice Dates (DDMMYY):* " + (p.dates1 || "-"),
-        "*2nd Choice Dates (DDMMYY):* " + (p.dates2 || "-"),
+        "*Inquiry Dates — Option 1:* " + (p.dates1 || "-"),
+        "*Inquiry Dates — Option 2:* " + (p.dates2 || "-"),
         "",
         "*Total Guests:* " + p.guestsList.length
       ];
@@ -1309,11 +1470,11 @@
       const guest = params.get("guest") || data.guest || data.name || "";
       const contact = params.get("contact") || data.contact || "";
       const park = params.get("park") || data.park || "";
-      const from1 = data.from1 || "";
-      const to1 = data.to1 || "";
-      const from2 = data.from2 || "";
-      const to2 = data.to2 || "";
-      const dates1 = params.get("dates") || formatRangeDDMMYY(from1, to1) || data.dates1 || data.dates || "";
+      const from1Code = data.from1Code || "";
+      const to1Code = data.to1Code || "";
+      const from2Code = data.from2Code || "";
+      const to2Code = data.to2Code || "";
+      const dates1 = params.get("dates") || formatRangeDDMMYY(from1Code, to1Code) || data.dates1 || data.dates || "";
       const safaris = data.safaris || "";
       const gate = data.gate || "";
       const guests = params.get("guests") || data.guests || "";
@@ -1327,17 +1488,36 @@
         setSelectedParks(park.split(",").map((s) => s.replace(/\(.*\)/, "").trim()));
       }
       if (park) { $("inPark").value = park; }
-      if (from1) $("inqFrom1").value = from1;
-      if (to1) $("inqTo1").value = to1;
-      if (from2) $("inqFrom2").value = from2;
-      if (to2) $("inqTo2").value = to2;
+
+      if (from1Code) {
+        $("ddmmyyFrom1").value = from1Code;
+        const iso = ddmmyyToIso(from1Code);
+        if (iso) $("nativeFrom1").value = iso;
+      }
+      if (to1Code) {
+        $("ddmmyyTo1").value = to1Code;
+        const iso = ddmmyyToIso(to1Code);
+        if (iso) $("nativeTo1").value = iso;
+      }
+      if ($("nativeFrom1").value) syncCheckoutMonthBounds(1, false);
+
+      if (from2Code) {
+        $("ddmmyyFrom2").value = from2Code;
+        const iso = ddmmyyToIso(from2Code);
+        if (iso) $("nativeFrom2").value = iso;
+      }
+      if (to2Code) {
+        $("ddmmyyTo2").value = to2Code;
+        const iso = ddmmyyToIso(to2Code);
+        if (iso) $("nativeTo2").value = iso;
+      }
+      if ($("nativeFrom2").value) syncCheckoutMonthBounds(2, false);
+
       if (dates1) $("inDates").value = dates1;
       if (safaris) { $("inqSafaris").value = safaris; }
       if (gate) { $("inqGate").value = gate; }
       if (guests) { $("inGuests").value = guests; }
       if (notes) { $("inqNotes").value = notes; }
-
-      refreshDatePreviews();
 
       $("guestList").innerHTML = "";
       if (Array.isArray(data.guestsList) && data.guestsList.length >= 2) {
