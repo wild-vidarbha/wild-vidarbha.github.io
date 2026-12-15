@@ -147,6 +147,39 @@
       margin-bottom: 3px;
     }
 
+    .date-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .date-picker-row input[type="date"] {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 6px;
+      font-size: 11.5px;
+    }
+
+    .btn-cal {
+      padding: 8px 7px;
+      border: 1.5px solid var(--forest);
+      border-radius: 8px;
+      background: #eef6f1;
+      color: var(--forest-dark);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ddmmyy-preview {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ochre);
+      margin-top: 3px;
+      min-height: 14px;
+    }
+
     /* Vidarbha Parks Checkbox Grid */
     .parks-grid {
       display: grid;
@@ -600,29 +633,45 @@
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Preferred Dates — Option 1 (Check-in &amp; Check-out)</div>
+        <div class="date-choice-title">Preferred Dates — Option 1 (DDMMYY)</div>
         <div class="grid-2">
           <div>
-            <label class="date-sub-lbl" for="inqFrom1">From (Check-in Date)</label>
-            <input type="date" id="inqFrom1" />
+            <label class="date-sub-lbl" for="inqFrom1">Check-in Date</label>
+            <div class="date-picker-row">
+              <input type="date" id="inqFrom1" />
+              <button type="button" class="btn-cal" data-target="inqFrom1" title="Open Calendar" aria-label="Open Check-in Date Calendar">📅</button>
+            </div>
+            <div class="ddmmyy-preview" id="prevFrom1"></div>
           </div>
           <div>
-            <label class="date-sub-lbl" for="inqTo1">To (Check-out Date)</label>
-            <input type="date" id="inqTo1" />
+            <label class="date-sub-lbl" for="inqTo1">Check-out Date</label>
+            <div class="date-picker-row">
+              <input type="date" id="inqTo1" />
+              <button type="button" class="btn-cal" data-target="inqTo1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
+            </div>
+            <div class="ddmmyy-preview" id="prevTo1"></div>
           </div>
         </div>
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Preferred Dates — Option 2 (Check-in &amp; Check-out)</div>
+        <div class="date-choice-title">Preferred Dates — Option 2 (DDMMYY)</div>
         <div class="grid-2">
           <div>
-            <label class="date-sub-lbl" for="inqFrom2">From (Check-in Date)</label>
-            <input type="date" id="inqFrom2" />
+            <label class="date-sub-lbl" for="inqFrom2">Check-in Date</label>
+            <div class="date-picker-row">
+              <input type="date" id="inqFrom2" />
+              <button type="button" class="btn-cal" data-target="inqFrom2" title="Open Calendar" aria-label="Open Option 2 Check-in Date Calendar">📅</button>
+            </div>
+            <div class="ddmmyy-preview" id="prevFrom2"></div>
           </div>
           <div>
-            <label class="date-sub-lbl" for="inqTo2">To (Check-out Date)</label>
-            <input type="date" id="inqTo2" />
+            <label class="date-sub-lbl" for="inqTo2">Check-out Date</label>
+            <div class="date-picker-row">
+              <input type="date" id="inqTo2" />
+              <button type="button" class="btn-cal" data-target="inqTo2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
+            </div>
+            <div class="ddmmyy-preview" id="prevTo2"></div>
           </div>
         </div>
       </div>
@@ -665,7 +714,7 @@
         </div>
         <div class="field">
           <label>Date of Quotation</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 15 Dec 2026" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 151226" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -680,8 +729,8 @@
           <input type="text" id="inPark" placeholder="e.g., Pench Maharashtra (Sillari)" />
         </div>
         <div class="field">
-          <label>Check-in &amp; Check-out Dates</label>
-          <input type="text" id="inDates" placeholder="e.g., 10 Jan 2027 to 14 Jan 2027" />
+          <label>Check-in &amp; Check-out Dates (DDMMYY)</label>
+          <input type="text" id="inDates" placeholder="e.g., 100127 to 140127" />
         </div>
         <div class="field">
           <label>Guests &amp; Safaris</label>
@@ -968,22 +1017,58 @@
       return out.trim();
     }
 
-    function formatIsoToReadable(isoStr) {
+    /* Convert YYYY-MM-DD to DDMMYY */
+    function formatIsoToDDMMYY(isoStr) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || "";
       const parts = isoStr.split("-");
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const day = parseInt(parts[2], 10);
-      const mon = months[parseInt(parts[1], 10) - 1] || parts[1];
-      const yr = parts[0];
-      return day + " " + mon + " " + yr;
+      const yy = parts[0].slice(-2);
+      const mm = parts[1];
+      const dd = parts[2];
+      return dd + mm + yy;
     }
 
-    function formatRange(fromIso, toIso) {
-      const f = formatIsoToReadable(fromIso);
-      const t = formatIsoToReadable(toIso);
+    function formatRangeDDMMYY(fromIso, toIso) {
+      const f = formatIsoToDDMMYY(fromIso);
+      const t = formatIsoToDDMMYY(toIso);
       if (f && t) return f + " to " + t;
       return f || t || "";
     }
+
+    function refreshDatePreviews() {
+      const f1 = $("inqFrom1").value;
+      const t1 = $("inqTo1").value;
+      const f2 = $("inqFrom2").value;
+      const t2 = $("inqTo2").value;
+
+      $("prevFrom1").textContent = f1 ? "DDMMYY: " + formatIsoToDDMMYY(f1) : "";
+      $("prevTo1").textContent = t1 ? "DDMMYY: " + formatIsoToDDMMYY(t1) : "";
+      $("prevFrom2").textContent = f2 ? "DDMMYY: " + formatIsoToDDMMYY(f2) : "";
+      $("prevTo2").textContent = t2 ? "DDMMYY: " + formatIsoToDDMMYY(t2) : "";
+    }
+
+    function openDatePicker(inputEl) {
+      if (!inputEl) return;
+      if (typeof inputEl.showPicker === "function") {
+        try {
+          inputEl.showPicker();
+          return;
+        } catch (e) {}
+      }
+      inputEl.focus();
+      inputEl.click();
+    }
+
+    document.querySelectorAll(".btn-cal").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const targetId = this.getAttribute("data-target");
+        openDatePicker($(targetId));
+      });
+    });
+
+    ["inqFrom1", "inqTo1", "inqFrom2", "inqTo2"].forEach((id) => {
+      $(id).addEventListener("input", refreshDatePreviews);
+      $(id).addEventListener("change", refreshDatePreviews);
+    });
 
     function setTaxi(enabled) {
       hasTaxi = enabled;
@@ -1141,8 +1226,8 @@
       const to1 = $("inqTo1").value;
       const from2 = $("inqFrom2").value;
       const to2 = $("inqTo2").value;
-      const dates1Text = formatRange(from1, to1);
-      const dates2Text = formatRange(from2, to2);
+      const dates1Text = formatRangeDDMMYY(from1, to1);
+      const dates2Text = formatRangeDDMMYY(from2, to2);
       const gate = $("inqGate").value.trim();
       const safaris = $("inqSafaris").value.trim();
       const parkDisplay = parks.join(", ") + (gate ? " (" + gate + ")" : "");
@@ -1193,8 +1278,8 @@
         "*Contact:* " + (p.contact || "-"),
         "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"),
         "",
-        "*1st Choice Dates:* " + (p.dates1 || "-"),
-        "*2nd Choice Dates:* " + (p.dates2 || "-"),
+        "*1st Choice Dates (DDMMYY):* " + (p.dates1 || "-"),
+        "*2nd Choice Dates (DDMMYY):* " + (p.dates2 || "-"),
         "",
         "*Total Guests:* " + p.guestsList.length
       ];
@@ -1228,7 +1313,7 @@
       const to1 = data.to1 || "";
       const from2 = data.from2 || "";
       const to2 = data.to2 || "";
-      const dates1 = params.get("dates") || data.dates1 || data.dates || formatRange(from1, to1);
+      const dates1 = params.get("dates") || formatRangeDDMMYY(from1, to1) || data.dates1 || data.dates || "";
       const safaris = data.safaris || "";
       const gate = data.gate || "";
       const guests = params.get("guests") || data.guests || "";
@@ -1251,6 +1336,8 @@
       if (gate) { $("inqGate").value = gate; }
       if (guests) { $("inGuests").value = guests; }
       if (notes) { $("inqNotes").value = notes; }
+
+      refreshDatePreviews();
 
       $("guestList").innerHTML = "";
       if (Array.isArray(data.guestsList) && data.guestsList.length >= 2) {
