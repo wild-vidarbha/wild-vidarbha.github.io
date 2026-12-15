@@ -108,6 +108,7 @@
     }
 
     input[type="text"],
+    input[type="tel"],
     input[type="number"],
     input[type="url"],
     textarea {
@@ -121,6 +122,62 @@
     }
 
     input:focus, textarea:focus { outline: none; border-color: var(--forest); }
+
+    /* Vidarbha Parks Checkbox Grid */
+    .parks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .park-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #f7faf8;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .park-pill.full-span {
+      grid-column: 1 / -1;
+      background: var(--ochre-light);
+      border-color: #ebc29d;
+      color: #7c3804;
+    }
+
+    .park-pill input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    .park-pill.checked {
+      background: #eef6f1;
+      border-color: var(--forest);
+    }
+
+    .park-pill.full-span.checked {
+      background: #ffe9d4;
+      border-color: var(--ochre);
+    }
+
+    /* Guest Name & Age Rows */
+    .guest-row {
+      display: grid;
+      grid-template-columns: 1fr 76px 34px;
+      gap: 6px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
 
     .validity-note {
       font-size: 12px;
@@ -140,7 +197,7 @@
     .resort-top { display: flex; gap: 6px; margin-bottom: 6px; }
 
     .btn-del {
-      padding: 0 11px;
+      padding: 8px 10px;
       background: #fff5f5;
       color: #c5221f;
       border: 1px solid #f1c8c5;
@@ -151,7 +208,7 @@
 
     .btn-plus {
       width: 100%;
-      padding: 9px;
+      padding: 8px;
       background: var(--ochre-light);
       color: var(--ochre);
       border: 1.5px dashed var(--ochre);
@@ -280,9 +337,7 @@
     .cv-grid small { display: block; color: var(--muted); font-size: 11px; }
     .cv-grid strong { color: var(--forest-dark); font-size: 13px; }
 
-    .cv-resorts-block {
-      margin-bottom: 24px;
-    }
+    .cv-resorts-block { margin-bottom: 24px; }
 
     .cv-line {
       display: flex;
@@ -383,6 +438,7 @@
     }
 
     .btn-print { background: var(--forest); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
     .pdf-only-label { display: none; }
 
     @media print {
@@ -492,29 +548,67 @@
   <!-- 1. INQUIRY -->
   <div id="inquirySection" style="display:block;">
     <div class="card">
-      <div class="sec-title">Client Inquiry Form</div>
+      <div class="sec-title">Wild Vidarbha — Safari Inquiry Form</div>
+
       <div class="grid-2">
         <div class="field">
-          <label>Guest Name</label>
-          <input type="text" id="inqGuest" placeholder="e.g., Rajesh Deshmukh" />
+          <label>Name</label>
+          <input type="text" id="inqGuest" placeholder="e.g., Rahul" />
         </div>
         <div class="field">
-          <label>Jungle Park / Gate</label>
-          <input type="text" id="inqPark" placeholder="e.g., Tadoba (Moharli)" />
-        </div>
-        <div class="field">
-          <label>Check-in &amp; Check-out Dates</label>
-          <input type="text" id="inqDates" placeholder="e.g., 15 Jan 2027 to 17 Jan 2027" />
-        </div>
-        <div class="field">
-          <label>Guests &amp; Safaris</label>
-          <input type="text" id="inqGuests" placeholder="e.g., 4 Adults • 4 Safaris" />
+          <label>Contact</label>
+          <input type="tel" id="inqContact" placeholder="e.g., 7755116688" />
         </div>
       </div>
+
       <div class="field">
-        <label>Notes / Preferences</label>
-        <textarea id="inqNotes" rows="2" placeholder="Resort preference, pickup point, special notes"></textarea>
+        <label>Select Park(s)</label>
+        <div class="parks-grid" id="parksGrid">
+          <label class="park-pill"><input type="checkbox" value="Tadoba-Andhari" /> Tadoba-Andhari</label>
+          <label class="park-pill"><input type="checkbox" value="Pench Maharashtra" /> Pench Maharashtra</label>
+          <label class="park-pill"><input type="checkbox" value="Pench Madhya Pradesh" /> Pench Madhya Pradesh</label>
+          <label class="park-pill"><input type="checkbox" value="Navegaon-Nagzira" /> Navegaon-Nagzira</label>
+          <label class="park-pill"><input type="checkbox" value="Melghat" /> Melghat</label>
+          <label class="park-pill"><input type="checkbox" value="Tipeshwar" /> Tipeshwar</label>
+          <label class="park-pill"><input type="checkbox" value="Bor" /> Bor</label>
+          <label class="park-pill full-span"><input type="checkbox" value="You suggest which park to visit" /> You suggest which park to visit</label>
+        </div>
       </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>1st Choice Dates</label>
+          <input type="text" id="inqDates1" placeholder="e.g., 10 Jan 2027 to 14 Jan 2027" />
+        </div>
+        <div class="field">
+          <label>2nd Choice Dates</label>
+          <input type="text" id="inqDates2" placeholder="e.g., 1 Mar 2027 to 4 Mar 2027" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Guests (Name &amp; Age)</label>
+        <div id="guestList"></div>
+        <button type="button" class="btn-plus" id="btnAddGuest">+ Add Guest</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field">
+          <label>Number of Safaris</label>
+          <input type="text" id="inqSafaris" placeholder="e.g., 4 Safaris" />
+        </div>
+        <div class="field">
+          <label>Preferred Gate (Optional)</label>
+          <input type="text" id="inqGate" placeholder="e.g., Moharli / Sillari / Turia" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="inqNotes" rows="2" placeholder="e.g., Call me at 7889897890"></textarea>
+      </div>
+
+      <button type="button" class="btn-action btn-wa" id="btnSendWhatsApp">Send Inquiry via WhatsApp 🐅</button>
       <button type="button" class="btn-action btn-print" id="btnSendToQuote">Send Inquiry to Quotation →</button>
     </div>
   </div>
@@ -538,19 +632,19 @@
       <div class="grid-2" style="margin-top:10px;">
         <div class="field">
           <label>Guest Name</label>
-          <input type="text" id="inGuest" placeholder="e.g., Rajesh Deshmukh" />
+          <input type="text" id="inGuest" placeholder="e.g., Rahul" />
         </div>
         <div class="field">
           <label>Jungle Park / Gate</label>
-          <input type="text" id="inPark" placeholder="e.g., Tadoba (Moharli)" />
+          <input type="text" id="inPark" placeholder="e.g., Pench Maharashtra (Sillari)" />
         </div>
         <div class="field">
           <label>Check-in &amp; Check-out Dates</label>
-          <input type="text" id="inDates" placeholder="e.g., 15 Jan 2027 to 17 Jan 2027" />
+          <input type="text" id="inDates" placeholder="e.g., 10 Jan 2027 to 14 Jan 2027" />
         </div>
         <div class="field">
           <label>Guests &amp; Safaris</label>
-          <input type="text" id="inGuests" placeholder="e.g., 4 Adults • 4 Safaris" />
+          <input type="text" id="inGuests" placeholder="e.g., 4 Guests • 4 Safaris" />
         </div>
       </div>
     </div>
@@ -839,9 +933,7 @@
       taxiNo.classList.toggle("active", !enabled);
       taxiInputWrap.style.display = enabled ? "flex" : "none";
       taxiZeroNote.style.display = enabled ? "none" : "block";
-      if (!enabled) {
-        amtTaxi.value = "";
-      }
+      if (!enabled) amtTaxi.value = "";
       recalculate();
     }
 
@@ -869,6 +961,59 @@
       $("cvGrandWords").textContent = wordsText;
       $("cvAdvance").textContent = formatINR(advance);
       $("cvBalance").textContent = formatINR(balance);
+    }
+
+    /* Parks Checkbox Highlight */
+    function getSelectedParks() {
+      return Array.from($("parksGrid").querySelectorAll("input[type='checkbox']:checked"))
+        .map((cb) => cb.value);
+    }
+
+    function setSelectedParks(parksArr) {
+      const set = new Set((parksArr || []).map((p) => p.trim()));
+      Array.from($("parksGrid").querySelectorAll(".park-pill")).forEach((pill) => {
+        const cb = pill.querySelector("input[type='checkbox']");
+        cb.checked = set.has(cb.value);
+        pill.classList.toggle("checked", cb.checked);
+      });
+    }
+
+    $("parksGrid").addEventListener("change", function (e) {
+      if (e.target && e.target.type === "checkbox") {
+        e.target.closest(".park-pill")?.classList.toggle("checked", e.target.checked);
+      }
+    });
+
+    /* Guest Name & Age Rows (Starts with Guest 1 & Guest 2) */
+    function addGuestRow(nameVal = "", ageVal = "", placeholderLabel = "") {
+      const idx = $("guestList").children.length + 1;
+      const label = placeholderLabel || ("Guest " + idx + " Name");
+      const row = document.createElement("div");
+      row.className = "guest-row";
+      row.innerHTML =
+        '<input type="text" class="g-name" placeholder="' + label + '" value="' + String(nameVal).replace(/"/g, "&quot;") + '" />' +
+        '<input type="number" class="g-age" min="0" max="120" placeholder="Age" value="' + String(ageVal).replace(/"/g, "&quot;") + '" />' +
+        '<button type="button" class="btn-del" title="Remove">×</button>';
+
+      row.querySelector(".btn-del").addEventListener("click", function () {
+        if ($("guestList").children.length > 2) {
+          row.remove();
+        } else {
+          row.querySelector(".g-name").value = "";
+          row.querySelector(".g-age").value = "";
+        }
+      });
+
+      $("guestList").appendChild(row);
+    }
+
+    function getGuestsList() {
+      return Array.from($("guestList").querySelectorAll(".guest-row"))
+        .map((row) => ({
+          name: row.querySelector(".g-name").value.trim(),
+          age: row.querySelector(".g-age").value.trim()
+        }))
+        .filter((g) => g.name || g.age);
     }
 
     function addResortRow(nameVal = "", urlVal = "") {
@@ -909,19 +1054,12 @@
       }
     }
 
-    btnAddQr.addEventListener("click", function () {
-      qrFileInput.click();
-    });
-
-    btnReplaceQr.addEventListener("click", function () {
-      qrFileInput.click();
-    });
+    btnAddQr.addEventListener("click", () => qrFileInput.click());
+    btnReplaceQr.addEventListener("click", () => qrFileInput.click());
 
     btnRemoveQr.addEventListener("click", function () {
       applyQrImage("");
-      try {
-        localStorage.removeItem("wild_vidarbha_qr_photo");
-      } catch (e) {}
+      try { localStorage.removeItem("wild_vidarbha_qr_photo"); } catch (e) {}
     });
 
     qrFileInput.addEventListener("change", function () {
@@ -932,22 +1070,41 @@
         const result = ev.target && ev.target.result;
         if (typeof result === "string") {
           applyQrImage(result);
-          try {
-            localStorage.setItem("wild_vidarbha_qr_photo", result);
-          } catch (e) {}
+          try { localStorage.setItem("wild_vidarbha_qr_photo", result); } catch (e) {}
         }
       };
       reader.readAsDataURL(file);
     });
 
-    function saveInquiryToQuote() {
-      const payload = {
+    function buildInquiryPayload() {
+      const parks = getSelectedParks();
+      const guestsArr = getGuestsList();
+      const gate = $("inqGate").value.trim();
+      const safaris = $("inqSafaris").value.trim();
+      const parkDisplay = parks.join(", ") + (gate ? " (" + gate + ")" : "");
+      const totalCount = guestsArr.length;
+      const guestSummaryParts = [];
+      if (totalCount > 0) guestSummaryParts.push(totalCount + (totalCount === 1 ? " Guest" : " Guests"));
+      if (safaris) guestSummaryParts.push(safaris);
+
+      return {
         guest: $("inqGuest").value.trim(),
-        park: $("inqPark").value.trim(),
-        dates: $("inqDates").value.trim(),
-        guests: $("inqGuests").value.trim(),
+        contact: $("inqContact").value.trim(),
+        parks: parks,
+        park: parkDisplay,
+        dates1: $("inqDates1").value.trim(),
+        dates2: $("inqDates2").value.trim(),
+        dates: $("inqDates1").value.trim(),
+        guestsList: guestsArr,
+        safaris: safaris,
+        gate: gate,
+        guests: guestSummaryParts.join(" • "),
         notes: $("inqNotes").value.trim()
       };
+    }
+
+    function saveInquiryToQuote() {
+      const payload = buildInquiryPayload();
       try {
         localStorage.setItem("wild_vidarbha_latest_inquiry", JSON.stringify(payload));
       } catch (e) {}
@@ -956,6 +1113,36 @@
       if (payload.park) $("inPark").value = payload.park;
       if (payload.dates) $("inDates").value = payload.dates;
       if (payload.guests) $("inGuests").value = payload.guests;
+    }
+
+    function sendInquiryWhatsApp() {
+      saveInquiryToQuote();
+      const p = buildInquiryPayload();
+      const lines = [
+        "*Wild Vidarbha — New Safari Inquiry* 🐅",
+        "",
+        "*Name:* " + (p.guest || "-"),
+        "*Contact:* " + (p.contact || "-"),
+        "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"),
+        "",
+        "*1st Choice Dates:* " + (p.dates1 || "-"),
+        "*2nd Choice Dates:* " + (p.dates2 || "-"),
+        "",
+        "*Total Guests:* " + p.guestsList.length
+      ];
+
+      p.guestsList.forEach((g, idx) => {
+        const label = g.name || ("Guest " + (idx + 1));
+        lines.push("• " + label + (g.age ? ": " + g.age + " yrs" : ""));
+      });
+
+      if (p.safaris) lines.push("\n*Safaris:* " + p.safaris);
+      if (p.gate) lines.push("*Preferred Gate:* " + p.gate);
+      if (p.notes) lines.push("\n*Notes:* " + p.notes);
+      lines.push("\nPlease share safari gate & stay availability.");
+
+      const waUrl = "https://wa.me/919890000137?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
     function hydrateFromInquiry() {
@@ -967,16 +1154,40 @@
 
       const params = new URLSearchParams(window.location.search);
       const guest = params.get("guest") || data.guest || data.name || "";
-      const park = params.get("park") || data.park || data.gate || "";
-      const dates = params.get("dates") || data.dates || "";
-      const guests = params.get("guests") || data.guests || data.pax || "";
+      const contact = params.get("contact") || data.contact || "";
+      const park = params.get("park") || data.park || "";
+      const dates1 = params.get("dates") || data.dates1 || data.dates || "";
+      const dates2 = data.dates2 || "";
+      const safaris = data.safaris || "";
+      const gate = data.gate || "";
+      const guests = params.get("guests") || data.guests || "";
       const notes = params.get("notes") || data.notes || "";
 
       if (guest) { $("inqGuest").value = guest; $("inGuest").value = guest; }
-      if (park) { $("inqPark").value = park; $("inPark").value = park; }
-      if (dates) { $("inqDates").value = dates; $("inDates").value = dates; }
-      if (guests) { $("inqGuests").value = guests; $("inGuests").value = guests; }
+      if (contact) { $("inqContact").value = contact; }
+      if (Array.isArray(data.parks) && data.parks.length) {
+        setSelectedParks(data.parks);
+      } else if (park) {
+        setSelectedParks(park.split(",").map((s) => s.replace(/\(.*\)/, "").trim()));
+      }
+      if (park) { $("inPark").value = park; }
+      if (dates1) { $("inqDates1").value = dates1; $("inDates").value = dates1; }
+      if (dates2) { $("inqDates2").value = dates2; }
+      if (safaris) { $("inqSafaris").value = safaris; }
+      if (gate) { $("inqGate").value = gate; }
+      if (guests) { $("inGuests").value = guests; }
       if (notes) { $("inqNotes").value = notes; }
+
+      $("guestList").innerHTML = "";
+      if (Array.isArray(data.guestsList) && data.guestsList.length >= 2) {
+        data.guestsList.forEach((g) => addGuestRow(g.name || "", g.age || ""));
+      } else if (Array.isArray(data.guestsList) && data.guestsList.length === 1) {
+        addGuestRow(data.guestsList[0].name || "", data.guestsList[0].age || "", "Guest 1 Name");
+        addGuestRow("", "", "Guest 2 Name");
+      } else {
+        addGuestRow("", "", "Guest 1 Name");
+        addGuestRow("", "", "Guest 2 Name");
+      }
 
       try {
         const savedQr = localStorage.getItem("wild_vidarbha_qr_photo");
@@ -1052,11 +1263,13 @@
     taxiYes.addEventListener("click", () => setTaxi(true));
     taxiNo.addEventListener("click", () => setTaxi(false));
     $("btnAddResort").addEventListener("click", () => addResortRow());
+    $("btnAddGuest").addEventListener("click", () => addGuestRow());
 
     $("tabInquiry").addEventListener("click", () => setTab("inquiry"));
     $("tabQuote").addEventListener("click", () => setTab("quote"));
     $("tabClient").addEventListener("click", () => setTab("client"));
 
+    $("btnSendWhatsApp").addEventListener("click", sendInquiryWhatsApp);
     $("btnSendToQuote").addEventListener("click", function () {
       saveInquiryToQuote();
       setTab("quote");
