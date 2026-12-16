@@ -31,7 +31,7 @@
     .container { max-width: 480px; margin: 0 auto; }
 
     .mode-bar {
-      display: grid;
+      display: none;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 6px;
       margin-bottom: 12px;
@@ -124,6 +124,22 @@
     }
 
     input:focus, textarea:focus { outline: none; border-color: var(--forest); }
+
+    .wa-import-box {
+      background: #f2fbf5;
+      border: 1.5px solid #9fd8b4;
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wa-import-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-top: 6px;
+      min-height: 16px;
+    }
 
     .slot-picker-bar {
       display: grid;
@@ -645,7 +661,8 @@
 <body>
 <div class="container">
 
-  <div class="mode-bar no-print">
+  <!-- Mode Bar (Only visible when unlocked via ?mode=quote) -->
+  <div class="mode-bar no-print" id="modeBar" style="display:none;">
     <button type="button" class="mode-btn active" id="tabInquiry">1. Inquiry</button>
     <button type="button" class="mode-btn" id="tabQuote">2. Quotation</button>
     <button type="button" class="mode-btn" id="tabClient">3. Client View</button>
@@ -779,13 +796,23 @@
       </div>
 
       <button type="button" class="btn-action btn-wa" id="btnSendWhatsApp">Send Inquiry via WhatsApp 🐅</button>
-      <button type="button" class="btn-action btn-print" id="btnSendToQuote">Send Inquiry to Quotation →</button>
+      <button type="button" class="btn-action btn-print" id="btnSendToQuote" style="display:none;">Send Inquiry to Quotation →</button>
     </div>
   </div>
 
-  <!-- 2. QUOTATION BUILDER -->
+  <!-- 2. QUOTATION BUILDER (Only shown when ?mode=quote) -->
   <div id="quoteSection" style="display:none;">
     <div class="card">
+      <div class="sec-title">Quick Auto-Fill From WhatsApp Inquiry</div>
+      <div class="wa-import-box">
+        <div class="field" style="margin-bottom:8px;">
+          <label for="waRawInput">Paste WhatsApp Inquiry Message</label>
+          <textarea id="waRawInput" rows="4" placeholder="Paste the WhatsApp inquiry text here to auto-fill Name, Park, Dates, and Guests..."></textarea>
+        </div>
+        <button type="button" class="btn-action btn-wa" style="margin-top:0; padding:10px;" id="btnParseWhatsApp">Auto-Fill from WhatsApp Text ⚡</button>
+        <div class="wa-import-status" id="waParseStatus"></div>
+      </div>
+
       <div class="sec-title">Quotation Info &amp; Guest Details</div>
       <div class="grid-2">
         <div class="field">
@@ -931,7 +958,7 @@
     <button type="button" class="btn-action btn-print" id="btnGoPreview">Preview Clean Client Quotation →</button>
   </div>
 
-  <!-- 3. CLIENT VIEW -->
+  <!-- 3. CLIENT VIEW (Only shown when ?mode=quote) -->
   <div id="clientSection" style="display:none;">
     <div class="card">
       <div class="sec-title">Safari Quotation — Client Summary</div>
@@ -1036,6 +1063,9 @@
 <script>
   (function () {
     const $ = (id) => document.getElementById(id);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isQuoteMode = (urlParams.get("mode") || "").toLowerCase() === "quote";
 
     const amtStay = $("amtStay");
     const amtSafari = $("amtSafari");
@@ -1153,7 +1183,7 @@
 
     function parseAnyDateToIso(rawStr) {
       const s = String(rawStr || "").trim();
-      if (!s) return "";
+      if (!s || s === "-") return "";
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
 
       const dmySlash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
@@ -1198,6 +1228,17 @@
       return "";
     }
 
+    function normalizeDateRangeText(rawRange) {
+      const cleaned = String(rawRange || "").trim();
+      if (!cleaned || cleaned === "-") return "";
+      const parts = cleaned.split(/\s+to\s+/i);
+      const formattedParts = parts.map((part) => {
+        const iso = parseAnyDateToIso(part.trim());
+        return iso ? isoToDDMonYY(iso) : part.trim();
+      }).filter(Boolean);
+      return formattedParts.join(" to ");
+    }
+
     /* Checkout starts from check-in date onwards (grey out check-in & earlier dates; allow later months) */
     function syncCheckoutMinFromCheckin(optNum, adjustValueIfNeeded) {
       const nativeFrom = $("nativeFrom" + optNum);
@@ -1231,7 +1272,6 @@
       const textTo = $("dmyTo" + optNum);
       const nativeTo = $("nativeTo" + optNum);
 
-      /* Prepare checkout min date right when user touches/opens checkout */
       const prepCheckout = function () {
         if (nativeFrom.value) {
           syncCheckoutMinFromCheckin(optNum, false);
@@ -1324,6 +1364,67 @@
         $("inDates").value = availableSlot2;
       }
     });
+
+    function parseWhatsAppInquiryText() {
+      const raw = String($("waRawInput").value || "").trim();
+      const statusEl = $("waParseStatus");
+      if (!raw) {
+        statusEl.textContent = "Please paste a WhatsApp inquiry message first.";
+        return;
+      }
+
+      const clean = raw.replace(/\*/g, "");
+      const nameMatch = clean.match(/Name:\s*([^\n]+)/i);
+      const parkMatch = clean.match(/Park\(s\):\s*([^\n]+)/i);
+      const opt1Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 1:\s*([^\n]+)/i);
+      const opt2Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 2:\s*([^\n]+)/i);
+      const guestsMatch = clean.match(/Total Guests:\s*([^\n]+)/i);
+      const safarisMatch = clean.match(/Safaris:\s*([^\n]+)/i);
+      const gateMatch = clean.match(/Preferred Gate:\s*([^\n]+)/i);
+
+      const guestName = nameMatch && nameMatch[1].trim() !== "-" ? nameMatch[1].trim() : "";
+      const parkRaw = parkMatch && parkMatch[1].trim() !== "-" ? parkMatch[1].trim() : "";
+      const gateRaw = gateMatch && gateMatch[1].trim() !== "-" ? gateMatch[1].trim() : "";
+      const slot1Norm = opt1Match ? normalizeDateRangeText(opt1Match[1]) : "";
+      const slot2Norm = opt2Match ? normalizeDateRangeText(opt2Match[1]) : "";
+      const guestsCount = guestsMatch ? guestsMatch[1].trim() : "";
+      const safarisText = safarisMatch ? safarisMatch[1].trim() : "";
+
+      if (guestName) $("inGuest").value = guestName;
+
+      const combinedPark = parkRaw + (gateRaw ? " (" + gateRaw + ")" : "");
+      if (combinedPark) $("inPark").value = combinedPark;
+
+      if (slot1Norm) availableSlot1 = slot1Norm;
+      if (slot2Norm) availableSlot2 = slot2Norm;
+      applyQuoteDateSlot(slot1Norm ? 1 : (slot2Norm ? 2 : 1), true);
+
+      const guestSummary = [];
+      if (guestsCount && /^\d+$/.test(guestsCount)) {
+        const n = parseInt(guestsCount, 10);
+        guestSummary.push(n + (n === 1 ? " Guest" : " Guests"));
+      } else if (guestsCount && guestsCount !== "-") {
+        guestSummary.push(guestsCount);
+      }
+      if (safarisText && safarisText !== "-") {
+        guestSummary.push(safarisText);
+      }
+      if (guestSummary.length > 0) {
+        $("inGuests").value = guestSummary.join(" • ");
+      }
+
+      const filled = [];
+      if (guestName) filled.push("Guest");
+      if (combinedPark) filled.push("Park");
+      if (slot1Norm || slot2Norm) filled.push("Dates");
+      if (guestSummary.length > 0) filled.push("Guests/Safaris");
+
+      statusEl.textContent = filled.length
+        ? "Auto-filled: " + filled.join(", ") + ". Now add Resort, Google Maps & amounts (1–7)."
+        : "Could not detect inquiry labels in pasted text. Please check the message format.";
+    }
+
+    $("btnParseWhatsApp").addEventListener("click", parseWhatsAppInquiryText);
 
     function setTaxi(enabled) {
       hasTaxi = enabled;
@@ -1576,12 +1677,6 @@
     }
 
     function initFreshInquiryAndSavedAssets() {
-      if (window.location.search && window.history && typeof window.history.replaceState === "function") {
-        try {
-          window.history.replaceState({}, document.title, window.location.pathname);
-        } catch (e) {}
-      }
-
       $("inqGuest").value = "";
       $("inqContact").value = "";
       setSelectedParks([]);
@@ -1656,6 +1751,10 @@
     }
 
     function setTab(activeTab) {
+      if (!isQuoteMode) {
+        activeTab = "inquiry";
+      }
+
       $("inquirySection").style.display = activeTab === "inquiry" ? "block" : "none";
       $("quoteSection").style.display = activeTab === "quote" ? "block" : "none";
       $("clientSection").style.display = activeTab === "client" ? "block" : "none";
@@ -1700,6 +1799,17 @@
     addResortRow();
     initFreshInquiryAndSavedAssets();
     recalculate();
+
+    /* Configure Customer-only vs. Quote Mode (?mode=quote) */
+    if (isQuoteMode) {
+      $("modeBar").style.display = "grid";
+      $("btnSendToQuote").style.display = "block";
+      setTab("quote");
+    } else {
+      $("modeBar").style.display = "none";
+      $("btnSendToQuote").style.display = "none";
+      setTab("inquiry");
+    }
   })();
 </script>
 </body>
