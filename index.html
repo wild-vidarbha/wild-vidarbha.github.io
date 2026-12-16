@@ -196,6 +196,8 @@
     }
 
     .dmy-capsule {
+      position: relative;
+      z-index: 1;
       flex: 1;
       min-width: 0;
       padding: 8px 8px;
@@ -206,25 +208,46 @@
       border-radius: 9px;
       background: #fff;
       color: var(--forest-dark);
-      cursor: pointer;
+      pointer-events: none;
       caret-color: transparent;
     }
 
     .dmy-capsule-wrap:active .dmy-capsule,
-    .dmy-capsule:focus {
+    .dmy-capsule-wrap:focus-within .dmy-capsule {
       outline: none;
       border-color: var(--forest);
     }
 
+    /* Full-box transparent overlay so direct touch works on both iPhone & Android */
     .hidden-native-date {
       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       opacity: 0;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
+      z-index: 3;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      font-size: 16px;
+    }
+
+    .hidden-native-date::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
     }
 
     .btn-cal {
+      position: relative;
+      z-index: 1;
       padding: 8px 8px;
       border: 1.5px solid var(--forest);
       border-radius: 9px;
@@ -232,7 +255,7 @@
       color: var(--forest-dark);
       font-size: 14px;
       line-height: 1;
-      cursor: pointer;
+      pointer-events: none;
       flex-shrink: 0;
     }
 
@@ -693,19 +716,19 @@
         <div class="date-choice-title">Inquiry Dates — Option 1</div>
         <div class="grid-2">
           <div>
-            <label class="date-sub-lbl" for="dmyFrom1">Check-in Date</label>
+            <label class="date-sub-lbl" for="nativeFrom1">Check-in Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeFrom1" data-text="dmyFrom1" data-pair-to="1">
-              <input type="text" id="dmyFrom1" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
-              <input type="date" id="nativeFrom1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
-              <button type="button" class="btn-cal" data-native="nativeFrom1" data-text="dmyFrom1" data-pair-to="1" title="Open Calendar" aria-label="Open Check-in Date Calendar">📅</button>
+              <input type="text" id="dmyFrom1" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeFrom1" class="hidden-native-date" lang="en-IN" aria-label="Option 1 Check-in Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
             </div>
           </div>
           <div>
-            <label class="date-sub-lbl" for="dmyTo1">Check-out Date</label>
+            <label class="date-sub-lbl" for="nativeTo1">Check-out Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeTo1" data-text="dmyTo1" data-pair-from="1">
-              <input type="text" id="dmyTo1" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
-              <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" tabindex="-1" />
-              <button type="button" class="btn-cal" data-native="nativeTo1" data-text="dmyTo1" data-pair-from="1" title="Open Calendar" aria-label="Open Check-out Date Calendar">📅</button>
+              <input type="text" id="dmyTo1" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" aria-label="Option 1 Check-out Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
             </div>
           </div>
         </div>
@@ -715,19 +738,19 @@
         <div class="date-choice-title">Inquiry Dates — Option 2</div>
         <div class="grid-2">
           <div>
-            <label class="date-sub-lbl" for="dmyFrom2">Check-in Date</label>
+            <label class="date-sub-lbl" for="nativeFrom2">Check-in Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeFrom2" data-text="dmyFrom2" data-pair-to="2">
-              <input type="text" id="dmyFrom2" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
-              <input type="date" id="nativeFrom2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
-              <button type="button" class="btn-cal" data-native="nativeFrom2" data-text="dmyFrom2" data-pair-to="2" title="Open Calendar" aria-label="Open Option 2 Check-in Date Calendar">📅</button>
+              <input type="text" id="dmyFrom2" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeFrom2" class="hidden-native-date" lang="en-IN" aria-label="Option 2 Check-in Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
             </div>
           </div>
           <div>
-            <label class="date-sub-lbl" for="dmyTo2">Check-out Date</label>
+            <label class="date-sub-lbl" for="nativeTo2">Check-out Date</label>
             <div class="dmy-capsule-wrap" data-native="nativeTo2" data-text="dmyTo2" data-pair-from="2">
-              <input type="text" id="dmyTo2" class="dmy-capsule" readonly aria-readonly="true" placeholder="DD Mon YY" />
-              <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" tabindex="-1" />
-              <button type="button" class="btn-cal" data-native="nativeTo2" data-text="dmyTo2" data-pair-from="2" title="Open Calendar" aria-label="Open Option 2 Check-out Date Calendar">📅</button>
+              <input type="text" id="dmyTo2" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" aria-label="Option 2 Check-out Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
             </div>
           </div>
         </div>
@@ -1202,101 +1225,52 @@
       }
     }
 
-    function lockCapsuleFromTyping(capsuleEl) {
-      capsuleEl.addEventListener("keydown", function (e) {
-        if (e.key !== "Tab") {
-          e.preventDefault();
-        }
-      });
-      capsuleEl.addEventListener("beforeinput", function (e) {
-        e.preventDefault();
-      });
-      capsuleEl.addEventListener("paste", function (e) {
-        e.preventDefault();
-      });
-    }
-
-    function openPickerForTrigger(el) {
-      const nativeId = el.getAttribute("data-native");
-      const pairToOpt = el.getAttribute("data-pair-to");
-      const pairFromOpt = el.getAttribute("data-pair-from");
-
-      if (pairToOpt) {
-        const textFrom = $("dmyFrom" + pairToOpt);
-        const nativeFrom = $("nativeFrom" + pairToOpt);
-        const iso = parseAnyDateToIso(textFrom.value) || nativeFrom.value;
-        if (iso) nativeFrom.value = iso;
-      }
-
-      if (pairFromOpt) {
-        const nativeFrom = $("nativeFrom" + pairFromOpt);
-        const nativeTo = $("nativeTo" + pairFromOpt);
-        const textTo = $("dmyTo" + pairFromOpt);
-        if (nativeFrom.value) {
-          syncCheckoutMinFromCheckin(pairFromOpt, false);
-          const minCheckoutIso = nativeTo.min || addDaysToIso(nativeFrom.value, 1);
-          const currentTo = parseAnyDateToIso(textTo.value) || nativeTo.value;
-          if (!currentTo || currentTo < minCheckoutIso) {
-            nativeTo.value = minCheckoutIso;
-          } else {
-            nativeTo.value = currentTo;
-          }
-        }
-      }
-
-      const nativeEl = $(nativeId);
-      if (nativeEl && typeof nativeEl.showPicker === "function") {
-        try {
-          nativeEl.showPicker();
-          return;
-        } catch (e) {}
-      }
-      if (nativeEl) {
-        nativeEl.style.opacity = "0.01";
-        nativeEl.style.pointerEvents = "auto";
-        nativeEl.style.width = "36px";
-        nativeEl.style.height = "36px";
-        nativeEl.focus();
-        nativeEl.click();
-        setTimeout(() => {
-          nativeEl.style.opacity = "0";
-          nativeEl.style.pointerEvents = "none";
-          nativeEl.style.width = "1px";
-          nativeEl.style.height = "1px";
-        }, 1200);
-      }
-    }
-
     [1, 2].forEach((optNum) => {
       const textFrom = $("dmyFrom" + optNum);
       const nativeFrom = $("nativeFrom" + optNum);
       const textTo = $("dmyTo" + optNum);
       const nativeTo = $("nativeTo" + optNum);
 
-      lockCapsuleFromTyping(textFrom);
-      lockCapsuleFromTyping(textTo);
+      /* Prepare checkout min date right when user touches/opens checkout */
+      const prepCheckout = function () {
+        if (nativeFrom.value) {
+          syncCheckoutMinFromCheckin(optNum, false);
+          const minCheckoutIso = nativeTo.min || addDaysToIso(nativeFrom.value, 1);
+          if (nativeTo.value && nativeTo.value < minCheckoutIso) {
+            nativeTo.value = minCheckoutIso;
+            textTo.value = isoToDDMonYY(minCheckoutIso);
+          }
+        }
+      };
+
+      nativeTo.addEventListener("pointerdown", prepCheckout);
+      nativeTo.addEventListener("touchstart", prepCheckout, { passive: true });
+      nativeTo.addEventListener("focus", prepCheckout);
 
       nativeFrom.addEventListener("change", function () {
         textFrom.value = isoToDDMonYY(this.value);
         syncCheckoutMinFromCheckin(optNum, true);
       });
 
+      nativeFrom.addEventListener("input", function () {
+        if (this.value) {
+          textFrom.value = isoToDDMonYY(this.value);
+          syncCheckoutMinFromCheckin(optNum, true);
+        }
+      });
+
       nativeTo.addEventListener("change", function () {
-        syncCheckoutMinFromCheckin(optNum, true);
+        if (this.value) {
+          textTo.value = isoToDDMonYY(this.value);
+          syncCheckoutMinFromCheckin(optNum, true);
+        }
       });
-    });
 
-    document.querySelectorAll(".btn-cal").forEach((btn) => {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        openPickerForTrigger(this);
-      });
-    });
-
-    document.querySelectorAll(".dmy-capsule-wrap").forEach((box) => {
-      box.addEventListener("click", function (e) {
-        e.preventDefault();
-        openPickerForTrigger(this);
+      nativeTo.addEventListener("input", function () {
+        if (this.value) {
+          textTo.value = isoToDDMonYY(this.value);
+          syncCheckoutMinFromCheckin(optNum, true);
+        }
       });
     });
 
