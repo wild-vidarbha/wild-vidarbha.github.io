@@ -68,16 +68,18 @@
 
     .brand-row {
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       align-items: center;
-      text-align: left;
-      gap: 12px;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
     }
 
     .wv-badge { width: 64px; height: 68px; flex-shrink: 0; }
-    .wv-badge svg { width: 64px; height: 68px; display: block; }
-    .brand-title { font-size: 19.5px; font-weight: 800; color: #ffd394; line-height: 1.22; }
-    .office-line { font-size: 11.5px; font-weight: 600; color: #e8f5ee; margin-top: 3px; line-height: 1.38; }
+    .wv-badge svg { width: 64px; height: 68px; display: block; margin: 0 auto; }
+    .brand-title { font-size: 19.5px; font-weight: 800; color: #ffd394; line-height: 1.22; text-align: center; }
+    .brand-owner { font-size: 13.5px; font-weight: 700; color: #ffe7c2; }
+    .office-line { font-size: 11.5px; font-weight: 600; color: #e8f5ee; margin-top: 3px; line-height: 1.38; text-align: center; }
 
     .card {
       background: var(--card);
@@ -568,11 +570,12 @@
       .container { width: 166mm; max-width: 166mm; margin: 0 auto; }
 
       .header { padding: 8px 12px; margin-bottom: 14px; border-radius: 10px; box-shadow: none; }
-      .brand-row { flex-direction: row; align-items: center; text-align: left; gap: 13px; }
-      .wv-badge { width: 88px; height: 92px; }
-      .wv-badge svg { width: 88px; height: 92px; }
-      .brand-title { font-size: 18.5px; text-align: left; }
-      .office-line { font-size: 10px; margin-top: 2px; line-height: 1.22; text-align: left; }
+      .brand-row { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 5px; }
+      .wv-badge { width: 62px; height: 66px; }
+      .wv-badge svg { width: 62px; height: 66px; margin: 0 auto; }
+      .brand-title { font-size: 18px; text-align: center; }
+      .brand-owner { font-size: 12px; }
+      .office-line { font-size: 10px; margin-top: 2px; line-height: 1.24; text-align: center; }
 
       .card { padding: 9px 12px; margin-bottom: 0; border-radius: 10px; box-shadow: none; }
       .sec-title { font-size: 14px; text-align: center; color: #c96a1b; padding-bottom: 4px; margin-bottom: 6px; }
@@ -647,7 +650,7 @@
         </svg>
       </div>
       <div>
-        <div class="brand-title">Wild Vidarbha | Rahul Gupta</div>
+        <div class="brand-title">Wild Vidarbha <span class="brand-owner">| Rahul Gupta</span></div>
         <div class="office-line">
           B-27, Saturna Indistries, Badnera Road, Amravati - 444607, Maharashtra, India.<br />
           Phone : (+91) 9890000137 , 7218256977 | Email: wildwingzadventures@gmail.com
@@ -1598,94 +1601,33 @@
       window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
-    function hydrateFromInquiry() {
-      let data = {};
-      try {
-        const saved = localStorage.getItem("wild_vidarbha_latest_inquiry");
-        if (saved) data = JSON.parse(saved) || {};
-      } catch (e) {}
-
-      const params = new URLSearchParams(window.location.search);
-      const guest = params.get("guest") || data.guest || data.name || "";
-      const contact = params.get("contact") || data.contact || "";
-      const park = params.get("park") || data.park || "";
-
-      const from1Iso = parseAnyDateToIso(data.dmy1From || data.from1Code || "");
-      const to1Iso = parseAnyDateToIso(data.dmy1To || data.to1Code || "");
-      const from2Iso = parseAnyDateToIso(data.dmy2From || data.from2Code || "");
-      const to2Iso = parseAnyDateToIso(data.dmy2To || data.to2Code || "");
-
-      const from1Display = from1Iso ? isoToDDMonYY(from1Iso) : "";
-      const to1Display = to1Iso ? isoToDDMonYY(to1Iso) : "";
-      const from2Display = from2Iso ? isoToDDMonYY(from2Iso) : "";
-      const to2Display = to2Iso ? isoToDDMonYY(to2Iso) : "";
-
-      availableSlot1 = formatRangeReadable(from1Display, to1Display) || data.dates1 || "";
-      availableSlot2 = formatRangeReadable(from2Display, to2Display) || data.dates2 || "";
-
-      const dates1Text = availableSlot1 || params.get("dates") || data.dates || availableSlot2 || "";
-      const safaris = data.safaris || "";
-      const gate = data.gate || "";
-      const guests = params.get("guests") || data.guests || "";
-      const notes = params.get("notes") || data.notes || "";
-
-      if (guest) { $("inqGuest").value = guest; $("inGuest").value = guest; }
-      if (contact) { $("inqContact").value = contact; }
-      if (Array.isArray(data.parks) && data.parks.length) {
-        setSelectedParks(data.parks);
-      } else if (park) {
-        setSelectedParks(park.split(",").map((s) => s.replace(/\(.*\)/, "").trim()));
-      }
-      if (park) { $("inPark").value = park; }
-
-      if (from1Display) {
-        $("dmyFrom1").value = from1Display;
-        $("nativeFrom1").value = from1Iso;
-      } else {
-        $("dmyFrom1").value = "";
+    function initFreshInquiryAndSavedAssets() {
+      if (window.location.search && window.history && typeof window.history.replaceState === "function") {
+        try {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (e) {}
       }
 
-      if (to1Display) {
-        $("dmyTo1").value = to1Display;
-        $("nativeTo1").value = to1Iso;
-      } else {
-        $("dmyTo1").value = "";
-      }
-      if ($("nativeFrom1").value) syncCheckoutMinFromCheckin(1, false);
-
-      if (from2Display) {
-        $("dmyFrom2").value = from2Display;
-        $("nativeFrom2").value = from2Iso;
-      } else {
-        $("dmyFrom2").value = "";
-      }
-
-      if (to2Display) {
-        $("dmyTo2").value = to2Display;
-        $("nativeTo2").value = to2Iso;
-      } else {
-        $("dmyTo2").value = "";
-      }
-      if ($("nativeFrom2").value) syncCheckoutMinFromCheckin(2, false);
-
-      if (dates1Text) $("inDates").value = dates1Text;
-      applyQuoteDateSlot(1, false);
-
-      if (safaris) { $("inqSafaris").value = safaris; }
-      if (gate) { $("inqGate").value = gate; }
-      if (guests) { $("inGuests").value = guests; }
-      if (notes) { $("inqNotes").value = notes; }
+      $("inqGuest").value = "";
+      $("inqContact").value = "";
+      setSelectedParks([]);
+      $("dmyFrom1").value = "";
+      $("nativeFrom1").value = "";
+      $("dmyTo1").value = "";
+      $("nativeTo1").value = "";
+      $("dmyFrom2").value = "";
+      $("nativeFrom2").value = "";
+      $("dmyTo2").value = "";
+      $("nativeTo2").value = "";
+      $("inqSafaris").value = "";
+      $("inqGate").value = "";
+      $("inqNotes").value = "";
 
       $("guestList").innerHTML = "";
-      if (Array.isArray(data.guestsList) && data.guestsList.length >= 2) {
-        data.guestsList.forEach((g) => addGuestRow(g.name || "", g.age || ""));
-      } else if (Array.isArray(data.guestsList) && data.guestsList.length === 1) {
-        addGuestRow(data.guestsList[0].name || "", data.guestsList[0].age || "", "Guest 1 Name");
-        addGuestRow("", "", "Guest 2 Name");
-      } else {
-        addGuestRow("", "", "Guest 1 Name");
-        addGuestRow("", "", "Guest 2 Name");
-      }
+      addGuestRow("", "", "Guest 1 Name");
+      addGuestRow("", "", "Guest 2 Name");
+
+      applyQuoteDateSlot(1, false);
 
       try {
         const savedQr = localStorage.getItem("wild_vidarbha_qr_photo");
@@ -1782,7 +1724,7 @@
     $("btnBackEdit").addEventListener("click", () => setTab("quote"));
 
     addResortRow();
-    hydrateFromInquiry();
+    initFreshInquiryAndSavedAssets();
     recalculate();
   })();
 </script>
