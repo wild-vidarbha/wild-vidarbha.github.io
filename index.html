@@ -899,7 +899,7 @@
         </div>
         <div class="field">
           <label for="inQuoteDate">Date of Quotation (IST)</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 12:17 PM IST" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 01:04 PM IST" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -2014,9 +2014,10 @@
       const guestCount = p.guestsList.length;
       const baseGuest = $("inGuests").value.trim() || (guestCount > 0 ? (guestCount + (guestCount === 1 ? " Guest" : " Guests")) : "");
       const safariPart = safariManual ? formatSafarisLabel(safariManual) : "";
-      const guestsVal = safariPart
-        ? (baseGuest.replace(/\s*(?:•|&)\s*.*$/, "") + (baseGuest ? " & " : "") + safariPart)
-        : (baseGuest || p.guests || "—");
+      const cleanBase = baseGuest.replace(/\s*(?:•|&)\s*.*$/, "").trim();
+      const guestsVal = (cleanBase && safariPart)
+        ? `${cleanBase} & ${safariPart}`
+        : (safariPart || cleanBase || p.guests || "—");
 
       const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
 
