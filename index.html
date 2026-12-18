@@ -922,7 +922,7 @@
         </div>
         <div class="field">
           <label for="inQuoteDate">Date of Quotation (IST)</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 02:14 PM IST" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 02:37 PM IST" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -933,6 +933,10 @@
           <input type="text" id="inGuest" placeholder="e.g., Rahul" />
         </div>
         <div class="field">
+          <label for="inCity">City / Town</label>
+          <input type="text" id="inCity" placeholder="e.g., Nagpur" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
           <label for="inPark">Jungle Park / Gate</label>
           <input type="text" id="inPark" placeholder="e.g., Pench Maharashtra (Sillari)" />
         </div>
@@ -1605,6 +1609,7 @@
       if (cityName) {
         parsedCityCache = cityName;
         $("inqCity").value = cityName;
+        $("inCity").value = cityName;
       }
       if (parkRaw) $("inPark").value = parkRaw;
       if (safarisText) inSafariCount.value = safarisText;
@@ -1763,7 +1768,7 @@
       const dates1Text = formatRangeReadable(isoToDDMonYY(iso1From), isoToDDMonYY(iso1To));
       const dates2Text = formatRangeReadable(isoToDDMonYY(iso2From), isoToDDMonYY(iso2To));
       const safaris = $("inqSafaris").value.trim(), resortCategory = $("inqResortCategory").value.trim();
-      const cityVal = $("inqCity").value.trim() || parsedCityCache;
+      const cityVal = $("inqCity").value.trim() || $("inCity").value.trim() || parsedCityCache;
       const guestSummaryParts = [];
       if (guestsArr.length > 0) guestSummaryParts.push(guestsArr.length + (guestsArr.length === 1 ? " Guest" : " Guests"));
       if (safaris) guestSummaryParts.push(formatSafarisLabel(safaris));
@@ -1791,6 +1796,7 @@
       availableSlot1 = p.dates1 || availableSlot1;
       availableSlot2 = p.dates2 || availableSlot2;
       if (p.guest && (overwriteExisting || !$("inGuest").value.trim())) $("inGuest").value = p.guest;
+      if (p.city && (overwriteExisting || !$("inCity").value.trim())) $("inCity").value = p.city;
       if (p.park && (overwriteExisting || !$("inPark").value.trim())) $("inPark").value = p.park;
       if (p.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) $("inResortCategory").value = p.resortCategory;
       if (p.safaris && (overwriteExisting || !inSafariCount.value.trim())) inSafariCount.value = p.safaris;
@@ -1837,7 +1843,7 @@
     function initFreshInquiryAndSavedAssets() {
       const istToday = getISTTodayIso(), istTomorrow = addDaysToIso(istToday, 1);
       parsedCityCache = "";
-      $("inqGuest").value = ""; $("inqContact").value = ""; $("inqCity").value = ""; setSelectedParks([]);
+      $("inqGuest").value = ""; $("inqContact").value = ""; $("inqCity").value = ""; $("inCity").value = ""; setSelectedParks([]);
       $("nativeFrom1").min = istToday; $("nativeFrom1").value = istToday; $("dmyFrom1").value = isoToDDMonYY(istToday);
       $("nativeTo1").min = istTomorrow; $("nativeTo1").value = ""; $("dmyTo1").value = "";
       $("nativeFrom2").min = istToday; $("nativeFrom2").value = ""; $("dmyFrom2").value = "";
@@ -1850,29 +1856,38 @@
       $("inQuoteNo").value = getAutoQuoteNo(false);
       $("inQuoteDate").value = getISTDateTimeDisplay();
       updateInquiryCountLabel();
+      try {
+        const savedInquiry = JSON.parse(localStorage.getItem("wild_vidarbha_latest_inquiry") || "{}");
+        if (savedInquiry.city && !$("inCity").value.trim()) $("inCity").value = savedInquiry.city;
+      } catch (e) {}
       try { const savedQr = localStorage.getItem("wild_vidarbha_qr_photo"); if (savedQr) applyQrImage(savedQr); } catch (e) {}
     }
 
     function syncClientView() {
       recalculate();
       const p = buildInquiryPayload();
-      const datesVal = $("inDates").value.trim() || p.dates || "—";
+      let savedInquiry = {};
+      try {
+        savedInquiry = JSON.parse(localStorage.getItem("wild_vidarbha_latest_inquiry") || "{}");
+      } catch (e) {}
+
+      const datesVal = $("inDates").value.trim() || p.dates || savedInquiry.dates || "—";
       const safariManual = inSafariCount.value.trim();
       const guestCount = p.guestsList.length;
       const baseGuest = $("inGuests").value.trim() || (guestCount > 0 ? (guestCount + (guestCount === 1 ? " Guest" : " Guests")) : "");
       const safariPart = safariManual ? formatSafarisLabel(safariManual) : "";
       const cleanBase = baseGuest.replace(/\s*(?:•|&)\s*.*$/, "").trim();
       const guestsVal = (cleanBase && safariPart) ? `${cleanBase} & ${safariPart}` : (safariPart || cleanBase || p.guests || "—");
-      const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
+      const catVal = $("inResortCategory").value.trim() || p.resortCategory || savedInquiry.resortCategory || "";
 
-      const guestBase = $("inGuest").value.trim() || p.guest || "";
-      const cityVal = (p.city || "").trim();
-      const guestWithCity = (guestBase && cityVal) ? `${guestBase}, ${cityVal}` : (guestBase || cityVal || "—");
+      const guestBase = $("inGuest").value.trim() || p.guest || savedInquiry.guest || "";
+      const cityVal = ($("inCity").value.trim() || $("inqCity").value.trim() || parsedCityCache || p.city || savedInquiry.city || "").trim();
+      const guestWithCity = (guestBase && cityVal) ? `${guestBase} & ${cityVal}` : (guestBase || cityVal || "—");
 
       $("cvQuoteNo").textContent = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
       $("cvQuoteDate").textContent = $("inQuoteDate").value.trim() || getISTDateTimeDisplay();
       $("cvGuest").textContent = guestWithCity;
-      $("cvPark").textContent = $("inPark").value.trim() || p.park || "—";
+      $("cvPark").textContent = $("inPark").value.trim() || p.park || savedInquiry.park || "—";
       $("cvDates").textContent = datesVal;
       $("cvGuests").textContent = guestsVal;
 
