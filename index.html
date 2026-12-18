@@ -9,13 +9,16 @@
       --forest: #14452f;
       --forest-dark: #0d2f20;
       --ochre: #c96a1b;
-      --ochre-light: #fff4ea;
-      --bg: #faf8f2;
-      --card: #ffffff;
-      --text: #1c2420;
-      --muted: #5a6660;
-      --border: #dfe4df;
-      --whatsapp: #1ea851;
+      --ochre-light: #fae4cf;
+      --bg: #e1e6e0;
+      --card: #f0f3ef;
+      --sub-bg: #e5eae4;
+      --input-bg: #fbfcfb;
+      --text: #161d19;
+      --muted: #46524c;
+      --border: #b8c4bc;
+      --whatsapp: #1b9648;
+      --danger: #b3261e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,8 +46,8 @@
       font-weight: 800;
       border-radius: 10px;
       border: 1.5px solid var(--forest);
-      background: #fff;
-      color: var(--forest);
+      background: #edf1ec;
+      color: var(--forest-dark);
       cursor: pointer;
       touch-action: manipulation;
     }
@@ -54,14 +57,14 @@
       color: #fff;
     }
 
-    /* Header Banner */
+    /* Header Banner (Unchanged) */
     .header {
       background: linear-gradient(135deg, var(--forest), var(--forest-dark));
       color: #fff;
       border-radius: 14px;
       padding: 14px 15px;
       margin-bottom: 24px;
-      box-shadow: 0 5px 14px rgba(20, 69, 47, 0.16);
+      box-shadow: 0 5px 14px rgba(20, 69, 47, 0.2);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -83,11 +86,11 @@
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 15px;
       margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
     .sec-title {
@@ -96,7 +99,7 @@
       color: var(--forest-dark);
       padding-bottom: 8px;
       margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -109,25 +112,47 @@
       margin-bottom: 4px;
     }
 
+    .req-star { color: var(--danger); font-weight: 900; }
+
+    .field-error {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--danger);
+      margin-top: 4px;
+    }
+
+    .field-error.show { display: block; }
+
     input[type="text"],
     input[type="tel"],
     input[type="number"],
     input[type="url"],
+    select,
     textarea {
       width: 100%;
       padding: 9px 10px;
       font-size: 13px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      background: #fff;
+      background: var(--input-bg);
       color: var(--text);
     }
 
-    input:focus, textarea:focus { outline: none; border-color: var(--forest); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #fff;
+    }
+
+    .invalid-field {
+      border-color: var(--danger) !important;
+      background: #fff4f3 !important;
+    }
 
     .wa-import-box {
-      background: #f2fbf5;
-      border: 1.5px solid #9fd8b4;
+      background: #d8eadf;
+      border: 1.5px solid #75b48e;
       border-radius: 11px;
       padding: 10px;
       margin-bottom: 12px;
@@ -136,7 +161,7 @@
     .wa-import-status {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--forest);
+      color: var(--forest-dark);
       margin-top: 6px;
       min-height: 16px;
     }
@@ -154,7 +179,7 @@
       font-weight: 800;
       border-radius: 8px;
       border: 1.5px solid var(--border);
-      background: #f7faf8;
+      background: var(--sub-bg);
       color: var(--forest-dark);
       cursor: pointer;
       text-align: center;
@@ -164,7 +189,7 @@
     .slot-btn.active {
       background: var(--ochre-light);
       border-color: var(--ochre);
-      color: #7c3804;
+      color: #6b2f03;
     }
 
     .slot-btn small {
@@ -175,23 +200,41 @@
       margin-top: 2px;
     }
 
-    .slot-btn.active small {
-      color: var(--ochre);
-    }
+    .slot-btn.active small { color: #9c4b08; }
 
     .date-choice-box {
-      background: #f7faf8;
-      border: 1px solid #dce6e0;
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
       margin-bottom: 10px;
     }
 
     .date-choice-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       font-weight: 800;
       color: var(--forest-dark);
       margin-bottom: 6px;
+    }
+
+    /* Straight 3D Raised Sticker Badge for Recommended */
+    .rec-sticker {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #4a2800;
+      background: linear-gradient(180deg, #ffe680 0%, #f5b924 100%);
+      border: 1.5px solid #b87b00;
+      border-radius: 7px;
+      box-shadow: 0 3px 0 #9e6600, 0 5px 8px rgba(0, 0, 0, 0.18);
+      line-height: 1.15;
     }
 
     .date-sub-lbl {
@@ -222,7 +265,7 @@
       letter-spacing: 0.3px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      background: #fff;
+      background: var(--input-bg);
       color: var(--forest-dark);
       pointer-events: none;
       caret-color: transparent;
@@ -234,7 +277,6 @@
       border-color: var(--forest);
     }
 
-    /* Full-box transparent overlay so direct touch works on both iPhone & Android */
     .hidden-native-date {
       position: absolute;
       inset: 0;
@@ -267,7 +309,7 @@
       padding: 8px 8px;
       border: 1.5px solid var(--forest);
       border-radius: 9px;
-      background: #eef6f1;
+      background: #d5e6db;
       color: var(--forest-dark);
       font-size: 14px;
       line-height: 1;
@@ -275,10 +317,11 @@
       flex-shrink: 0;
     }
 
-    /* Vidarbha Parks Checkbox Grid */
+    /* Uniform-Height Park Pills */
     .parks-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 1fr;
       gap: 7px;
       margin-bottom: 6px;
     }
@@ -287,10 +330,12 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      min-height: 54px;
+      height: 100%;
       padding: 8px 9px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      background: #f7faf8;
+      background: var(--sub-bg);
       font-size: 12.5px;
       font-weight: 700;
       color: var(--forest-dark);
@@ -300,9 +345,10 @@
 
     .park-pill.full-span {
       grid-column: 1 / -1;
+      min-height: 54px;
       background: var(--ochre-light);
-      border-color: #ebc29d;
-      color: #7c3804;
+      border-color: #d6a478;
+      color: #6b2f03;
     }
 
     .park-pill input[type="checkbox"] {
@@ -313,16 +359,15 @@
     }
 
     .park-pill.checked {
-      background: #eef6f1;
+      background: #cfe3d6;
       border-color: var(--forest);
     }
 
     .park-pill.full-span.checked {
-      background: #ffe9d4;
+      background: #f5d1af;
       border-color: var(--ochre);
     }
 
-    /* Guest Name & Age Rows */
     .guest-row {
       display: grid;
       grid-template-columns: 1fr 76px 34px;
@@ -334,13 +379,13 @@
     .validity-note {
       font-size: 12px;
       font-weight: 800;
-      color: var(--ochre);
+      color: #a8500c;
       margin-top: 2px;
     }
 
     .resort-item {
-      background: #f7faf8;
-      border: 1px solid #dce6e0;
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 9px;
       margin-bottom: 8px;
@@ -350,9 +395,9 @@
 
     .btn-del {
       padding: 8px 10px;
-      background: #fff5f5;
-      color: #c5221f;
-      border: 1px solid #f1c8c5;
+      background: #f8dfdf;
+      color: #a81c19;
+      border: 1px solid #d9a7a4;
       border-radius: 8px;
       font-weight: 800;
       cursor: pointer;
@@ -362,12 +407,24 @@
       width: 100%;
       padding: 8px;
       background: var(--ochre-light);
-      color: var(--ochre);
+      color: #8f4306;
       border: 1.5px dashed var(--ochre);
       border-radius: 9px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .btn-mini {
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid var(--forest);
+      background: #d5e6db;
+      color: var(--forest-dark);
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .q-row { padding: 12px 0; border-bottom: 1px dashed var(--border); }
@@ -402,7 +459,7 @@
       font-weight: 800;
       border-radius: 8px;
       border: 1.5px solid var(--border);
-      background: #fff;
+      background: var(--input-bg);
       color: var(--muted);
       cursor: pointer;
     }
@@ -410,7 +467,7 @@
     .yn-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
 
     .box-total {
-      background: #eef6f1;
+      background: #d3e6d9;
       border: 1.5px solid var(--forest);
       border-radius: 11px;
       padding: 11px 13px;
@@ -428,7 +485,7 @@
 
     .total-label { font-size: 13.5px; font-weight: 800; color: var(--forest-dark); }
     .box-total .amt-big { font-size: 18.5px; font-weight: 900; color: var(--forest-dark); text-align: right; white-space: nowrap; }
-    .amt-words { font-size: 12px; font-weight: 700; color: var(--forest); margin-top: 4px; font-style: italic; }
+    .amt-words { font-size: 12px; font-weight: 700; color: var(--forest-dark); margin-top: 4px; font-style: italic; }
 
     .box-balance {
       background: var(--ochre-light);
@@ -447,12 +504,12 @@
       gap: 10px;
     }
 
-    .box-balance .bal-title { font-size: 12.5px; font-weight: 800; color: #8a4308; flex: 1; }
-    .box-balance .amt-big { font-size: 17.5px; font-weight: 900; color: #7c3804; text-align: right; white-space: nowrap; }
+    .box-balance .bal-title { font-size: 12.5px; font-weight: 800; color: #753404; flex: 1; }
+    .box-balance .amt-big { font-size: 17.5px; font-weight: 900; color: #5e2902; text-align: right; white-space: nowrap; }
 
     .cv-meta-bar {
-      background: #f7faf8;
-      border: 1px solid #dce6e0;
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
       margin-bottom: 10px;
@@ -471,7 +528,7 @@
     .cv-validity {
       font-size: 12px;
       font-weight: 800;
-      color: var(--ochre);
+      color: #a8500c;
       margin-top: 5px;
     }
 
@@ -479,15 +536,18 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      background: #f7faf8;
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
       padding: 10px;
       border-radius: 10px;
       margin-bottom: 12px;
       font-size: 12.5px;
     }
 
+    .cv-grid .span-2 { grid-column: 1 / -1; }
     .cv-grid small { display: block; color: var(--muted); font-size: 11px; }
     .cv-grid strong { color: var(--forest-dark); font-size: 13px; }
+    .nd-badge { display: block; font-size: 11.5px; font-weight: 800; color: #a8500c; margin-top: 2px; }
 
     .cv-resorts-block { margin-bottom: 24px; }
 
@@ -525,8 +585,8 @@
       display: inline-block;
       margin: 4px 6px 2px 0;
       padding: 6px 10px;
-      background: #eef6f1;
-      border: 1px solid var(--forest);
+      background: #d5e6db;
+      border: 1.5px solid var(--forest);
       color: var(--forest-dark);
       border-radius: 8px;
       font-size: 12px;
@@ -553,7 +613,7 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--muted);
-      background: #fafcfb;
+      background: var(--input-bg);
     }
 
     .qr-note {
@@ -568,7 +628,7 @@
       margin-top: 10px;
       font-size: 10.5px;
       line-height: 1.38;
-      color: #e07a22;
+      color: #c25c0a;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -616,7 +676,7 @@
       .brand-owner { font-size: 12.5px; }
       .office-line { font-size: 10px; margin-top: 2px; line-height: 1.24; text-align: left; }
 
-      .card { padding: 9px 12px; margin-bottom: 0; border-radius: 10px; box-shadow: none; }
+      .card { background: #f4f6f3; padding: 9px 12px; margin-bottom: 0; border-radius: 10px; box-shadow: none; }
       .sec-title { font-size: 14px; text-align: center; color: #c96a1b; padding-bottom: 4px; margin-bottom: 6px; }
 
       .cv-meta-bar { padding: 6px 9px; margin-bottom: 7px; }
@@ -625,8 +685,9 @@
       .cv-validity { font-size: 10.5px; margin-top: 3px; }
 
       .cv-grid { padding: 6px 9px; margin-bottom: 7px; gap: 4px 12px; }
-      .cv-grid small { font-size: 11px; font-weight: 800; color: #e07a22; margin-bottom: 1px; }
+      .cv-grid small { font-size: 11px; font-weight: 800; color: #c96a1b; margin-bottom: 1px; }
       .cv-grid strong { font-size: 12px; color: #111814; }
+      .nd-badge { font-size: 10.5px; color: #c96a1b; margin-top: 1px; }
 
       .cv-resorts-block { margin-bottom: 14px; }
       .map-pill { font-size: 11px; padding: 4px 8px; }
@@ -652,7 +713,7 @@
       .qr-box { width: 88px; height: 88px; margin: 0 auto 4px; padding: 4px; border-radius: 9px; }
       .qr-note { font-size: 11px; margin-top: 3px; text-align: center; }
 
-      .post-qr-notes { width: 100%; margin-top: 6px; font-size: 8.8px; line-height: 1.24; color: #e07a22; }
+      .post-qr-notes { width: 100%; margin-top: 6px; font-size: 8.8px; line-height: 1.24; color: #c96a1b; }
       .post-qr-notes ol { padding-left: 14px; margin-bottom: 4px; }
       .post-qr-notes li { margin-bottom: 1.5px; }
     }
@@ -661,8 +722,8 @@
 <body>
 <div class="container">
 
-  <!-- Mode Bar (Only visible when unlocked via ?mode=quote) -->
-  <div class="mode-bar no-print" id="modeBar" style="display:none;">
+  <!-- Mode Bar (Unlocked ONLY via ?mode=quote) -->
+  <div class="mode-bar no-print" id="modeBar">
     <button type="button" class="mode-btn active" id="tabInquiry">1. Inquiry</button>
     <button type="button" class="mode-btn" id="tabQuote">2. Quotation</button>
     <button type="button" class="mode-btn" id="tabClient">3. Client View</button>
@@ -706,12 +767,13 @@
 
       <div class="grid-2">
         <div class="field">
-          <label>Name</label>
+          <label for="inqGuest">Name</label>
           <input type="text" id="inqGuest" placeholder="e.g., Rajesh Deshmukh.." />
         </div>
         <div class="field">
-          <label>Contact</label>
-          <input type="tel" id="inqContact" placeholder="e.g., 7788991133" />
+          <label for="inqContact">Contact No. <span class="req-star">*</span></label>
+          <input type="tel" id="inqContact" inputmode="numeric" maxlength="10" placeholder="10-digit mobile no." required />
+          <div class="field-error" id="contactErr">Please enter a valid 10-digit numeric Contact No.</div>
         </div>
       </div>
 
@@ -724,17 +786,19 @@
           <label class="park-pill"><input type="checkbox" value="Navegaon-Nagzira" /> Navegaon-Nagzira</label>
           <label class="park-pill"><input type="checkbox" value="Melghat" /> Melghat</label>
           <label class="park-pill"><input type="checkbox" value="Tipeshwar" /> Tipeshwar</label>
-          <label class="park-pill"><input type="checkbox" value="Bor " /> Bor</label>
+          <label class="park-pill"><input type="checkbox" value="Bor" /> Bor</label>
           <label class="park-pill full-span"><input type="checkbox" value="You suggest which park to visit.?" /> You suggest which park to visit</label>
         </div>
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Inquiry Dates — Option 1</div>
+        <div class="date-choice-title">
+          <span>Inquiry Dates — Option 1</span>
+        </div>
         <div class="grid-2">
           <div>
             <label class="date-sub-lbl" for="nativeFrom1">Check-in Date</label>
-            <div class="dmy-capsule-wrap" data-native="nativeFrom1" data-text="dmyFrom1" data-pair-to="1">
+            <div class="dmy-capsule-wrap">
               <input type="text" id="dmyFrom1" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeFrom1" class="hidden-native-date" lang="en-IN" aria-label="Option 1 Check-in Date" />
               <span class="btn-cal" aria-hidden="true">📅</span>
@@ -742,7 +806,7 @@
           </div>
           <div>
             <label class="date-sub-lbl" for="nativeTo1">Check-out Date</label>
-            <div class="dmy-capsule-wrap" data-native="nativeTo1" data-text="dmyTo1" data-pair-from="1">
+            <div class="dmy-capsule-wrap">
               <input type="text" id="dmyTo1" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" aria-label="Option 1 Check-out Date" />
               <span class="btn-cal" aria-hidden="true">📅</span>
@@ -752,11 +816,14 @@
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">Inquiry Dates — Option 2</div>
+        <div class="date-choice-title">
+          <span>Inquiry Dates — Option 2</span>
+          <span class="rec-sticker">Recommended</span>
+        </div>
         <div class="grid-2">
           <div>
             <label class="date-sub-lbl" for="nativeFrom2">Check-in Date</label>
-            <div class="dmy-capsule-wrap" data-native="nativeFrom2" data-text="dmyFrom2" data-pair-to="2">
+            <div class="dmy-capsule-wrap">
               <input type="text" id="dmyFrom2" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeFrom2" class="hidden-native-date" lang="en-IN" aria-label="Option 2 Check-in Date" />
               <span class="btn-cal" aria-hidden="true">📅</span>
@@ -764,7 +831,7 @@
           </div>
           <div>
             <label class="date-sub-lbl" for="nativeTo2">Check-out Date</label>
-            <div class="dmy-capsule-wrap" data-native="nativeTo2" data-text="dmyTo2" data-pair-from="2">
+            <div class="dmy-capsule-wrap">
               <input type="text" id="dmyTo2" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
               <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" aria-label="Option 2 Check-out Date" />
               <span class="btn-cal" aria-hidden="true">📅</span>
@@ -781,17 +848,25 @@
 
       <div class="grid-2" style="margin-top:8px;">
         <div class="field">
-          <label>Number of Safaris</label>
+          <label for="inqSafaris">Number of Safaris</label>
           <input type="text" id="inqSafaris" placeholder="e.g., 4 Safaris" />
         </div>
         <div class="field">
-          <label>Preferred Gate (Optional)</label>
-          <input type="text" id="inqGate" placeholder="e.g., Moharli / Sillari / Turia" />
+          <label for="inqResortCategory">Preferred Resort Category <span class="req-star">*</span></label>
+          <select id="inqResortCategory" required>
+            <option value="">Select category (required)</option>
+            <option value="2&3⭐Homestays">2&amp;3⭐Homestays</option>
+            <option value="3⭐ - In-Budget">3⭐ - In-Budget</option>
+            <option value="4⭐ - Premium">4⭐ - Premium</option>
+            <option value="5⭐ - Luxurious">5⭐ - Luxurious</option>
+            <option value="6⭐ - Ultra-Luxurious">6⭐ - Ultra-Luxurious</option>
+          </select>
+          <div class="field-error" id="resortCategoryErr">Please select a Preferred Resort Category to continue.</div>
         </div>
       </div>
 
       <div class="field">
-        <label>Notes</label>
+        <label for="inqNotes">Notes</label>
         <textarea id="inqNotes" rows="2" placeholder="e.g., Call me at 7889897890"></textarea>
       </div>
 
@@ -800,14 +875,14 @@
     </div>
   </div>
 
-  <!-- 2. QUOTATION BUILDER (Only shown when ?mode=quote) -->
+  <!-- 2. QUOTATION BUILDER -->
   <div id="quoteSection" style="display:none;">
     <div class="card">
       <div class="sec-title">Quick Auto-Fill From WhatsApp Inquiry</div>
       <div class="wa-import-box">
         <div class="field" style="margin-bottom:8px;">
           <label for="waRawInput">Paste WhatsApp Inquiry Message</label>
-          <textarea id="waRawInput" rows="4" placeholder="Paste the WhatsApp inquiry text here to auto-fill Name, Park, Dates, and Guests..."></textarea>
+          <textarea id="waRawInput" rows="4" placeholder="Paste the WhatsApp inquiry text here to auto-fill Name, Park, Dates, Guests, Safaris, and Resort Category..."></textarea>
         </div>
         <button type="button" class="btn-action btn-wa" style="margin-top:0; padding:10px;" id="btnParseWhatsApp">Auto-Fill from WhatsApp Text ⚡</button>
         <div class="wa-import-status" id="waParseStatus"></div>
@@ -816,23 +891,26 @@
       <div class="sec-title">Quotation Info &amp; Guest Details</div>
       <div class="grid-2">
         <div class="field">
-          <label>Quotation No.</label>
-          <input type="text" id="inQuoteNo" placeholder="e.g., WV-2026-014" />
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label for="inQuoteNo" style="margin-bottom:0;">Quotation No.</label>
+            <button type="button" class="btn-mini" id="btnNewQuoteNo">+ New Quote</button>
+          </div>
+          <input type="text" id="inQuoteNo" placeholder="e.g., WV-2612-001" />
         </div>
         <div class="field">
-          <label>Date of Quotation</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 16 Dec 26" />
+          <label for="inQuoteDate">Date of Quotation (IST)</label>
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 09:22 AM IST" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
 
       <div class="grid-2" style="margin-top:10px;">
         <div class="field">
-          <label>Guest Name</label>
+          <label for="inGuest">Guest Name</label>
           <input type="text" id="inGuest" placeholder="e.g., Rahul" />
         </div>
         <div class="field">
-          <label>Jungle Park / Gate</label>
+          <label for="inPark">Jungle Park / Gate</label>
           <input type="text" id="inPark" placeholder="e.g., Pench Maharashtra (Sillari)" />
         </div>
         <div class="field" style="grid-column: 1 / -1;">
@@ -848,11 +926,22 @@
             </button>
           </div>
           <label class="date-sub-lbl" for="inDates">Selected Check-in &amp; Check-out Dates</label>
-          <input type="text" id="inDates" placeholder="e.g., 16 Dec 26 to 19 Dec 26" />
+          <input type="text" id="inDates" placeholder="e.g., 18 Dec 26 to 21 Dec 26" />
         </div>
-        <div class="field" style="grid-column: 1 / -1;">
-          <label>Guests &amp; Safaris</label>
+        <div class="field">
+          <label for="inGuests">Guests &amp; Safaris</label>
           <input type="text" id="inGuests" placeholder="e.g., 4 Guests • 4 Safaris" />
+        </div>
+        <div class="field">
+          <label for="inResortCategory">Preferred Resort Category</label>
+          <select id="inResortCategory">
+            <option value="">Not specified</option>
+            <option value="2&3⭐Homestays">2&amp;3⭐Homestays</option>
+            <option value="3⭐ - In-Budget">3⭐ - In-Budget</option>
+            <option value="4⭐ - Premium">4⭐ - Premium</option>
+            <option value="5⭐ - Luxurious">5⭐ - Luxurious</option>
+            <option value="6⭐ - Ultra-Luxurious">6⭐ - Ultra-Luxurious</option>
+          </select>
         </div>
       </div>
     </div>
@@ -882,9 +971,18 @@
           <span class="step-num">2</span>
           <span class="q-label">Jungle Safaris (Permits + Gypsy + Guide)</span>
         </div>
-        <div class="rupee-wrap">
-          <span class="rupee-prefix">₹</span>
-          <input type="number" id="amtSafari" min="0" step="1" placeholder="Enter Jungle Safaris amount" />
+        <div class="grid-2">
+          <div>
+            <label class="date-sub-lbl" for="inSafariCount">No. of Safaris</label>
+            <input type="text" id="inSafariCount" placeholder="e.g., 4 Safaris" />
+          </div>
+          <div>
+            <label class="date-sub-lbl" for="amtSafari">Safari Amount</label>
+            <div class="rupee-wrap">
+              <span class="rupee-prefix">₹</span>
+              <input type="number" id="amtSafari" min="0" step="1" placeholder="Amount" />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -907,11 +1005,11 @@
       <div class="q-row">
         <div class="q-head">
           <span class="step-num">4</span>
-          <span class="q-label">Tour Operator Service Charges (TO-SC)</span>
+          <span class="q-label">Service Charges</span>
         </div>
         <div class="rupee-wrap">
           <span class="rupee-prefix">₹</span>
-          <input type="number" id="amtTosc" min="0" step="1" placeholder="Enter Tour Operator Service Charges" />
+          <input type="number" id="amtTosc" min="0" step="1" placeholder="Enter Service Charges" />
         </div>
       </div>
 
@@ -937,7 +1035,7 @@
         <div class="q-subnote">(To be paid on the Chekh-in day at the Resort)</div>
         <div class="rupee-wrap">
           <span class="rupee-prefix">₹</span>
-          <input type="number" id="amtAdvance" min="0" step="1" placeholder="Enter Advance amount to hold resort & safaris" />
+          <input type="number" id="amtAdvance" min="0" step="1" placeholder="Enter Advance amount to hold resort &amp; safaris" />
         </div>
       </div>
 
@@ -958,7 +1056,7 @@
     <button type="button" class="btn-action btn-print" id="btnGoPreview">Preview Clean Client Quotation →</button>
   </div>
 
-  <!-- 3. CLIENT VIEW (Only shown when ?mode=quote) -->
+  <!-- 3. CLIENT VIEW -->
   <div id="clientSection" style="display:none;">
     <div class="card">
       <div class="sec-title">Safari Quotation — Client Summary</div>
@@ -966,7 +1064,7 @@
       <div class="cv-meta-bar">
         <div class="cv-meta-grid">
           <div><small>Quotation No.</small><strong id="cvQuoteNo">—</strong></div>
-          <div><small>Date of Quotation</small><strong id="cvQuoteDate">—</strong></div>
+          <div><small>Date of Quotation (IST)</small><strong id="cvQuoteDate">—</strong></div>
         </div>
         <div class="cv-validity">valid for 3 days only!</div>
       </div>
@@ -977,6 +1075,7 @@
         <div>
           <small>Check-in &amp; Check-out Dates</small>
           <strong id="cvDates">—</strong>
+          <span class="nd-badge" id="cvNightsDays" style="display:none;"></span>
         </div>
         <div>
           <small>
@@ -985,6 +1084,7 @@
           </small>
           <strong id="cvGuests">—</strong>
         </div>
+        <div class="span-2"><small>Resort Category &amp; Name</small><strong id="cvResortCategory">—</strong></div>
       </div>
 
       <div id="cvResortsWrap" class="cv-resorts-block" style="display:none;">
@@ -993,9 +1093,9 @@
       </div>
 
       <div class="cv-line"><span>1. Stay + Meal Plan</span><strong id="cvStay">₹ 0/-</strong></div>
-      <div class="cv-line"><span>2. Jungle Safaris</span><strong id="cvSafari">₹ 0/-</strong></div>
+      <div class="cv-line"><span id="cvSafariLabel">2. Jungle Safaris</span><strong id="cvSafari">₹ 0/-</strong></div>
       <div class="cv-line"><span>3. Taxi Service (<span id="cvTaxiFlag">No</span>)</span><strong id="cvTaxi">₹ 0/-</strong></div>
-      <div class="cv-line"><span>4. Tour Operator Service Charges (TO-SC)</span><strong id="cvTosc">₹ 0/-</strong></div>
+      <div class="cv-line"><span>4. Service Charges</span><strong id="cvTosc">₹ 0/-</strong></div>
 
       <div class="box-total">
         <div class="total-top-row">
@@ -1029,9 +1129,9 @@
         <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
 
         <div class="no-print" style="display:flex; gap:6px; justify-content:center; margin:6px 0;">
-          <button type="button" id="btnAddQr" style="padding:6px 12px; border-radius:8px; border:1.5px solid var(--ochre); background:var(--ochre-light); color:var(--ochre); font-size:11.5px; font-weight:800; cursor:pointer;">+ Add QR Photo</button>
-          <button type="button" id="btnReplaceQr" style="display:none; padding:6px 10px; border-radius:8px; border:1.5px solid var(--forest); background:#eef6f1; color:var(--forest-dark); font-size:11px; font-weight:800; cursor:pointer;">+ Replace QR</button>
-          <button type="button" id="btnRemoveQr" style="display:none; padding:6px 10px; border-radius:8px; border:1px solid #f1c8c5; background:#fff5f5; color:#c5221f; font-size:11px; font-weight:800; cursor:pointer;">Remove QR</button>
+          <button type="button" id="btnAddQr" style="padding:6px 12px; border-radius:8px; border:1.5px solid var(--ochre); background:var(--ochre-light); color:#8f4306; font-size:11.5px; font-weight:800; cursor:pointer;">+ Add QR Photo</button>
+          <button type="button" id="btnReplaceQr" style="display:none; padding:6px 10px; border-radius:8px; border:1.5px solid var(--forest); background:#d5e6db; color:var(--forest-dark); font-size:11px; font-weight:800; cursor:pointer;">+ Replace QR</button>
+          <button type="button" id="btnRemoveQr" style="display:none; padding:6px 10px; border-radius:8px; border:1px solid #d9a7a4; background:#f8dfdf; color:#a81c19; font-size:11px; font-weight:800; cursor:pointer;">Remove QR</button>
         </div>
 
         <div class="qr-note">(Once paid, please share the Screenshot)</div>
@@ -1055,7 +1155,7 @@
     </div>
 
     <button type="button" class="btn-action btn-print no-print" onclick="window.print()">Save / Print Quotation as PDF</button>
-    <button type="button" class="btn-action btn-print no-print" style="background:#5a6660;" id="btnBackEdit">← Back to Quotation</button>
+    <button type="button" class="btn-action btn-print no-print" style="background:#4f5c55;" id="btnBackEdit">← Back to Quotation</button>
   </div>
 
 </div>
@@ -1072,6 +1172,7 @@
     const amtTaxi = $("amtTaxi");
     const amtTosc = $("amtTosc");
     const amtAdvance = $("amtAdvance");
+    const inSafariCount = $("inSafariCount");
 
     const taxiYes = $("taxiYes");
     const taxiNo = $("taxiNo");
@@ -1105,6 +1206,59 @@
       nov: 11, november: 11,
       dec: 12, december: 12
     };
+
+    function getISTTodayIso() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kolkata",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        const y = parts.find((p) => p.type === "year")?.value;
+        const m = parts.find((p) => p.type === "month")?.value;
+        const d = parts.find((p) => p.type === "day")?.value;
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch (e) {}
+      const nowIST = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+      return nowIST.toISOString().slice(0, 10);
+    }
+
+    function getISTDateTimeDisplay() {
+      const iso = getISTTodayIso();
+      const dmy = isoToDDMonYY(iso);
+      try {
+        const timeStr = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        }).format(new Date()).toUpperCase();
+        return dmy + ", " + timeStr + " IST";
+      } catch (e) {
+        return dmy + " IST";
+      }
+    }
+
+    function getAutoQuoteNo(increment) {
+      const iso = getISTTodayIso();
+      const yy = iso.slice(2, 4);
+      const mm = iso.slice(5, 7);
+      const yymm = yy + mm;
+      const key = "wv_quote_seq_" + yymm;
+      let seq = 1;
+      try {
+        const stored = parseInt(localStorage.getItem(key) || "0", 10);
+        if (increment) {
+          seq = (Number.isFinite(stored) && stored > 0 ? stored : 0) + 1;
+          localStorage.setItem(key, String(seq));
+        } else {
+          seq = Number.isFinite(stored) && stored > 0 ? stored : 1;
+          localStorage.setItem(key, String(seq));
+        }
+      } catch (e) {}
+      return "WV-" + yymm + "-" + String(seq).padStart(3, "0");
+    }
 
     function numVal(el) {
       const n = parseFloat(el.value);
@@ -1163,7 +1317,6 @@
       return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
     }
 
-    /* Format YYYY-MM-DD as DD Mon YY (e.g., 16 Dec 26) */
     function isoToDDMonYY(isoStr) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
       const [y, m, d] = isoStr.split("-");
@@ -1239,17 +1392,103 @@
       return formattedParts.join(" to ");
     }
 
-    /* Checkout starts from check-in date onwards (grey out check-in & earlier dates; allow later months) */
+    function calcNightsDaysBadge(dateRangeText) {
+      const s = String(dateRangeText || "").trim();
+      if (!s) return "";
+      const parts = s.split(/\s+to\s+/i);
+      if (parts.length < 2) return "";
+      const iso1 = parseAnyDateToIso(parts[0].trim());
+      const iso2 = parseAnyDateToIso(parts[1].trim());
+      if (!iso1 || !iso2) return "";
+      const [y1, m1, d1] = iso1.split("-").map((n) => parseInt(n, 10));
+      const [y2, m2, d2] = iso2.split("-").map((n) => parseInt(n, 10));
+      const utc1 = Date.UTC(y1, m1 - 1, d1);
+      const utc2 = Date.UTC(y2, m2 - 1, d2);
+      const nights = Math.round((utc2 - utc1) / (1000 * 60 * 60 * 24));
+      if (!Number.isFinite(nights) || nights <= 0) return "";
+      return `(${nights}N/${nights + 1}D)`;
+    }
+
+    function normalizeCategoryValue(rawCat) {
+      const cleaned = String(rawCat || "").trim();
+      if (!cleaned) return "";
+      const low = cleaned.toLowerCase();
+      if (low.includes("homestay")) return "2&3⭐Homestays";
+      if (low.includes("budget")) return "3⭐ - In-Budget";
+      if (low.includes("premium")) return "4⭐ - Premium";
+      if (low.includes("ultra")) return "6⭐ - Ultra-Luxurious";
+      if (low.includes("lux")) return "5⭐ - Luxurious";
+      return cleaned;
+    }
+
+    /* Enforce digits-only on Contact No. */
+    $("inqContact").addEventListener("input", function () {
+      const digitsOnly = this.value.replace(/\D/g, "").slice(0, 10);
+      if (this.value !== digitsOnly) {
+        this.value = digitsOnly;
+      }
+      if (digitsOnly.length === 10) {
+        this.classList.remove("invalid-field");
+        $("contactErr").classList.remove("show");
+      }
+    });
+
+    function validateContactNo() {
+      const contactEl = $("inqContact");
+      const errEl = $("contactErr");
+      const digits = contactEl.value.replace(/\D/g, "");
+      if (digits.length !== 10) {
+        contactEl.classList.add("invalid-field");
+        errEl.classList.add("show");
+        contactEl.focus();
+        contactEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      contactEl.classList.remove("invalid-field");
+      errEl.classList.remove("show");
+      return true;
+    }
+
+    function validateResortCategory() {
+      const sel = $("inqResortCategory");
+      const err = $("resortCategoryErr");
+      if (!sel.value.trim()) {
+        sel.classList.add("invalid-field");
+        err.classList.add("show");
+        sel.focus();
+        sel.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      sel.classList.remove("invalid-field");
+      err.classList.remove("show");
+      return true;
+    }
+
+    $("inqResortCategory").addEventListener("change", function () {
+      if (this.value.trim()) {
+        this.classList.remove("invalid-field");
+        $("resortCategoryErr").classList.remove("show");
+      }
+    });
+
     function syncCheckoutMinFromCheckin(optNum, adjustValueIfNeeded) {
+      const istToday = getISTTodayIso();
       const nativeFrom = $("nativeFrom" + optNum);
+      const textFrom = $("dmyFrom" + optNum);
       const nativeTo = $("nativeTo" + optNum);
       const textTo = $("dmyTo" + optNum);
+
+      nativeFrom.min = istToday;
+      if (nativeFrom.value && nativeFrom.value < istToday) {
+        nativeFrom.value = istToday;
+        textFrom.value = isoToDDMonYY(istToday);
+      }
 
       const fromIso = nativeFrom.value;
       nativeTo.removeAttribute("max");
 
       if (!fromIso) {
-        nativeTo.removeAttribute("min");
+        nativeTo.min = addDaysToIso(istToday, 1);
         return;
       }
 
@@ -1272,28 +1511,38 @@
       const textTo = $("dmyTo" + optNum);
       const nativeTo = $("nativeTo" + optNum);
 
+      const prepCheckin = function () {
+        nativeFrom.min = getISTTodayIso();
+      };
+
       const prepCheckout = function () {
-        if (nativeFrom.value) {
-          syncCheckoutMinFromCheckin(optNum, false);
-          const minCheckoutIso = nativeTo.min || addDaysToIso(nativeFrom.value, 1);
-          if (nativeTo.value && nativeTo.value < minCheckoutIso) {
-            nativeTo.value = minCheckoutIso;
-            textTo.value = isoToDDMonYY(minCheckoutIso);
-          }
+        syncCheckoutMinFromCheckin(optNum, false);
+        const minCheckoutIso = nativeTo.min;
+        if (minCheckoutIso && nativeTo.value && nativeTo.value < minCheckoutIso) {
+          nativeTo.value = minCheckoutIso;
+          textTo.value = isoToDDMonYY(minCheckoutIso);
         }
       };
+
+      nativeFrom.addEventListener("pointerdown", prepCheckin);
+      nativeFrom.addEventListener("touchstart", prepCheckin, { passive: true });
+      nativeFrom.addEventListener("focus", prepCheckin);
 
       nativeTo.addEventListener("pointerdown", prepCheckout);
       nativeTo.addEventListener("touchstart", prepCheckout, { passive: true });
       nativeTo.addEventListener("focus", prepCheckout);
 
       nativeFrom.addEventListener("change", function () {
+        const istToday = getISTTodayIso();
+        if (this.value && this.value < istToday) this.value = istToday;
         textFrom.value = isoToDDMonYY(this.value);
         syncCheckoutMinFromCheckin(optNum, true);
       });
 
       nativeFrom.addEventListener("input", function () {
         if (this.value) {
+          const istToday = getISTTodayIso();
+          if (this.value < istToday) this.value = istToday;
           textFrom.value = isoToDDMonYY(this.value);
           syncCheckoutMinFromCheckin(optNum, true);
         }
@@ -1346,9 +1595,7 @@
       $("btnSlot2").classList.remove("active");
       $("slot1Preview").textContent = availableSlot1 || "Not set";
       $("slot2Preview").textContent = availableSlot2 || "Not set";
-      if (availableSlot1) {
-        $("inDates").value = availableSlot1;
-      }
+      if (availableSlot1) $("inDates").value = availableSlot1;
     });
 
     $("btnSlot2").addEventListener("click", function () {
@@ -1360,9 +1607,12 @@
       $("btnSlot1").classList.remove("active");
       $("slot1Preview").textContent = availableSlot1 || "Not set";
       $("slot2Preview").textContent = availableSlot2 || "Not set";
-      if (availableSlot2) {
-        $("inDates").value = availableSlot2;
-      }
+      if (availableSlot2) $("inDates").value = availableSlot2;
+    });
+
+    $("btnNewQuoteNo").addEventListener("click", function () {
+      $("inQuoteNo").value = getAutoQuoteNo(true);
+      $("inQuoteDate").value = getISTDateTimeDisplay();
     });
 
     function parseWhatsAppInquiryText() {
@@ -1380,20 +1630,25 @@
       const opt2Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 2:\s*([^\n]+)/i);
       const guestsMatch = clean.match(/Total Guests:\s*([^\n]+)/i);
       const safarisMatch = clean.match(/Safaris:\s*([^\n]+)/i);
-      const gateMatch = clean.match(/Preferred Gate:\s*([^\n]+)/i);
+      const catMatch = clean.match(/Resort Category:\s*([^\n]+)/i);
 
       const guestName = nameMatch && nameMatch[1].trim() !== "-" ? nameMatch[1].trim() : "";
       const parkRaw = parkMatch && parkMatch[1].trim() !== "-" ? parkMatch[1].trim() : "";
-      const gateRaw = gateMatch && gateMatch[1].trim() !== "-" ? gateMatch[1].trim() : "";
+      const catRaw = catMatch && catMatch[1].trim() !== "-" ? normalizeCategoryValue(catMatch[1].trim()) : "";
       const slot1Norm = opt1Match ? normalizeDateRangeText(opt1Match[1]) : "";
       const slot2Norm = opt2Match ? normalizeDateRangeText(opt2Match[1]) : "";
       const guestsCount = guestsMatch ? guestsMatch[1].trim() : "";
-      const safarisText = safarisMatch ? safarisMatch[1].trim() : "";
+      const safarisText = safarisMatch && safarisMatch[1].trim() !== "-" ? safarisMatch[1].trim() : "";
 
       if (guestName) $("inGuest").value = guestName;
+      if (parkRaw) $("inPark").value = parkRaw;
+      if (safarisText) inSafariCount.value = safarisText;
 
-      const combinedPark = parkRaw + (gateRaw ? " (" + gateRaw + ")" : "");
-      if (combinedPark) $("inPark").value = combinedPark;
+      if (catRaw) {
+        const sel = $("inResortCategory");
+        const matchOpt = Array.from(sel.options).find((o) => o.value.toLowerCase() === catRaw.toLowerCase());
+        if (matchOpt) sel.value = matchOpt.value;
+      }
 
       if (slot1Norm) availableSlot1 = slot1Norm;
       if (slot2Norm) availableSlot2 = slot2Norm;
@@ -1406,18 +1661,18 @@
       } else if (guestsCount && guestsCount !== "-") {
         guestSummary.push(guestsCount);
       }
-      if (safarisText && safarisText !== "-") {
-        guestSummary.push(safarisText);
-      }
-      if (guestSummary.length > 0) {
-        $("inGuests").value = guestSummary.join(" • ");
-      }
+      if (safarisText) guestSummary.push(safarisText);
+      if (guestSummary.length > 0) $("inGuests").value = guestSummary.join(" • ");
+
+      if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
+      $("inQuoteDate").value = getISTDateTimeDisplay();
 
       const filled = [];
       if (guestName) filled.push("Guest");
-      if (combinedPark) filled.push("Park");
+      if (parkRaw) filled.push("Park");
       if (slot1Norm || slot2Norm) filled.push("Dates");
       if (guestSummary.length > 0) filled.push("Guests/Safaris");
+      if (catRaw) filled.push("Resort Category");
 
       statusEl.textContent = filled.length
         ? "Auto-filled: " + filled.join(", ") + ". Now add Resort, Google Maps & amounts (1–7)."
@@ -1451,6 +1706,11 @@
       $("editGrandWords").textContent = wordsText;
       $("editBalance").textContent = formatINR(balance);
 
+      const safariCountTxt = inSafariCount.value.trim();
+      $("cvSafariLabel").textContent = safariCountTxt
+        ? `2. Jungle Safaris (${safariCountTxt})`
+        : "2. Jungle Safaris";
+
       $("cvStay").textContent = formatINR(stay);
       $("cvSafari").textContent = formatINR(safari);
       $("cvTaxiFlag").textContent = hasTaxi ? "Yes" : "No";
@@ -1462,7 +1722,6 @@
       $("cvBalance").textContent = formatINR(balance);
     }
 
-    /* Parks Checkbox Highlight */
     function getSelectedParks() {
       return Array.from($("parksGrid").querySelectorAll("input[type='checkbox']:checked"))
         .map((cb) => cb.value);
@@ -1483,7 +1742,6 @@
       }
     });
 
-    /* Guest Name & Age Rows (Starts with Guest 1 & Guest 2) */
     function addGuestRow(nameVal = "", ageVal = "", placeholderLabel = "") {
       const idx = $("guestList").children.length + 1;
       const label = placeholderLabel || ("Guest " + idx + " Name");
@@ -1592,9 +1850,9 @@
       const dates1Text = formatRangeReadable(dmy1From, dmy1To);
       const dates2Text = formatRangeReadable(dmy2From, dmy2To);
 
-      const gate = $("inqGate").value.trim();
       const safaris = $("inqSafaris").value.trim();
-      const parkDisplay = parks.join(", ") + (gate ? " (" + gate + ")" : "");
+      const resortCategory = $("inqResortCategory").value.trim();
+      const parkDisplay = parks.join(", ");
       const totalCount = guestsArr.length;
       const guestSummaryParts = [];
       if (totalCount > 0) guestSummaryParts.push(totalCount + (totalCount === 1 ? " Guest" : " Guests"));
@@ -1602,7 +1860,7 @@
 
       return {
         guest: $("inqGuest").value.trim(),
-        contact: $("inqContact").value.trim(),
+        contact: $("inqContact").value.replace(/\D/g, ""),
         parks: parks,
         park: parkDisplay,
         dmy1From: dmy1From,
@@ -1614,46 +1872,65 @@
         dates: dates1Text || dates2Text,
         guestsList: guestsArr,
         safaris: safaris,
-        gate: gate,
+        resortCategory: resortCategory,
         guests: guestSummaryParts.join(" • "),
         notes: $("inqNotes").value.trim()
       };
     }
 
-    function saveInquiryToQuote() {
+    function saveInquiryToQuote(overwriteExisting) {
       const payload = buildInquiryPayload();
       try {
         localStorage.setItem("wild_vidarbha_latest_inquiry", JSON.stringify(payload));
       } catch (e) {}
 
-      availableSlot1 = payload.dates1 || "";
-      availableSlot2 = payload.dates2 || "";
+      availableSlot1 = payload.dates1 || availableSlot1;
+      availableSlot2 = payload.dates2 || availableSlot2;
 
-      if (payload.guest) $("inGuest").value = payload.guest;
-      if (payload.park) $("inPark").value = payload.park;
-
-      if (activeDateSlot === 2 && availableSlot2) {
-        $("inDates").value = availableSlot2;
-      } else if (availableSlot1) {
-        activeDateSlot = 1;
-        $("inDates").value = availableSlot1;
-      } else if (availableSlot2) {
-        activeDateSlot = 2;
-        $("inDates").value = availableSlot2;
+      if (payload.guest && (overwriteExisting || !$("inGuest").value.trim())) {
+        $("inGuest").value = payload.guest;
+      }
+      if (payload.park && (overwriteExisting || !$("inPark").value.trim())) {
+        $("inPark").value = payload.park;
+      }
+      if (payload.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) {
+        $("inResortCategory").value = payload.resortCategory;
+      }
+      if (payload.safaris && (overwriteExisting || !inSafariCount.value.trim())) {
+        inSafariCount.value = payload.safaris;
+      }
+      if (payload.guests && (overwriteExisting || !$("inGuests").value.trim())) {
+        $("inGuests").value = payload.guests;
       }
 
+      if (overwriteExisting || !$("inDates").value.trim()) {
+        if (activeDateSlot === 2 && availableSlot2) {
+          $("inDates").value = availableSlot2;
+        } else if (availableSlot1) {
+          activeDateSlot = 1;
+          $("inDates").value = availableSlot1;
+        } else if (availableSlot2) {
+          activeDateSlot = 2;
+          $("inDates").value = availableSlot2;
+        }
+      }
+
+      if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
+      if (!$("inQuoteDate").value.trim()) $("inQuoteDate").value = getISTDateTimeDisplay();
+
       applyQuoteDateSlot(activeDateSlot, false);
-      if (payload.guests) $("inGuests").value = payload.guests;
     }
 
     function sendInquiryWhatsApp() {
-      saveInquiryToQuote();
+      if (!validateContactNo()) return;
+      if (!validateResortCategory()) return;
+      saveInquiryToQuote(true);
       const p = buildInquiryPayload();
       const lines = [
         "*Wild Vidarbha* — *New Safari Inquiry* 🐅",
         "",
         "*Name:* " + (p.guest || "-"),
-        "*Contact:* " + (p.contact || "-"),
+        "*Contact No.:* " + (p.contact || "-"),
         "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"),
         "",
         "*Inquiry Dates — Option 1:* " + (p.dates1 || "-"),
@@ -1668,7 +1945,7 @@
       });
 
       if (p.safaris) lines.push("\n*Safaris:* " + p.safaris);
-      if (p.gate) lines.push("*Preferred Gate:* " + p.gate);
+      if (p.resortCategory) lines.push("*Resort Category:* " + p.resortCategory);
       if (p.notes) lines.push("\n*Notes:* " + p.notes);
       lines.push("\nPlease share safari gate & stay availability.");
 
@@ -1677,26 +1954,41 @@
     }
 
     function initFreshInquiryAndSavedAssets() {
+      const istToday = getISTTodayIso();
+      const istTomorrow = addDaysToIso(istToday, 1);
+
       $("inqGuest").value = "";
       $("inqContact").value = "";
       setSelectedParks([]);
-      $("dmyFrom1").value = "";
-      $("nativeFrom1").value = "";
-      $("dmyTo1").value = "";
+
+      $("nativeFrom1").min = istToday;
+      $("nativeFrom1").value = istToday;
+      $("dmyFrom1").value = isoToDDMonYY(istToday);
+      $("nativeTo1").min = istTomorrow;
       $("nativeTo1").value = "";
-      $("dmyFrom2").value = "";
+      $("dmyTo1").value = "";
+
+      $("nativeFrom2").min = istToday;
       $("nativeFrom2").value = "";
-      $("dmyTo2").value = "";
+      $("dmyFrom2").value = "";
+      $("nativeTo2").min = istTomorrow;
       $("nativeTo2").value = "";
+      $("dmyTo2").value = "";
+
       $("inqSafaris").value = "";
-      $("inqGate").value = "";
+      $("inqResortCategory").value = "";
       $("inqNotes").value = "";
 
       $("guestList").innerHTML = "";
       addGuestRow("", "", "Guest 1 Name");
       addGuestRow("", "", "Guest 2 Name");
 
+      availableSlot1 = isoToDDMonYY(istToday);
+      availableSlot2 = "";
       applyQuoteDateSlot(1, false);
+
+      $("inQuoteNo").value = getAutoQuoteNo(false);
+      $("inQuoteDate").value = getISTDateTimeDisplay();
 
       try {
         const savedQr = localStorage.getItem("wild_vidarbha_qr_photo");
@@ -1705,12 +1997,32 @@
     }
 
     function syncClientView() {
-      $("cvQuoteNo").textContent = $("inQuoteNo").value.trim() || "—";
-      $("cvQuoteDate").textContent = $("inQuoteDate").value.trim() || "—";
-      $("cvGuest").textContent = $("inGuest").value.trim() || "—";
-      $("cvPark").textContent = $("inPark").value.trim() || "—";
-      $("cvDates").textContent = $("inDates").value.trim() || "—";
-      $("cvGuests").textContent = $("inGuests").value.trim() || "—";
+      const p = buildInquiryPayload();
+
+      const qNo = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
+      const qDate = $("inQuoteDate").value.trim() || getISTDateTimeDisplay();
+      const guestVal = $("inGuest").value.trim() || p.guest || "—";
+      const parkVal = $("inPark").value.trim() || p.park || "—";
+      const datesVal = $("inDates").value.trim() || p.dates || "—";
+      const guestsVal = $("inGuests").value.trim() || p.guests || "—";
+      const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
+
+      $("cvQuoteNo").textContent = qNo;
+      $("cvQuoteDate").textContent = qDate;
+      $("cvGuest").textContent = guestVal;
+      $("cvPark").textContent = parkVal;
+      $("cvDates").textContent = datesVal;
+      $("cvGuests").textContent = guestsVal;
+
+      const ndBadge = $("cvNightsDays");
+      const ndText = calcNightsDaysBadge(datesVal);
+      if (ndText) {
+        ndBadge.textContent = ndText;
+        ndBadge.style.display = "block";
+      } else {
+        ndBadge.textContent = "";
+        ndBadge.style.display = "none";
+      }
 
       const items = Array.from($("resortList").querySelectorAll(".resort-item"));
       const validResorts = items
@@ -1719,6 +2031,17 @@
           url: it.querySelector(".r-url").value.trim()
         }))
         .filter((r) => r.name || r.url);
+
+      const resortNamesText = validResorts
+        .map((r) => r.name)
+        .filter(Boolean)
+        .join(", ");
+
+      if (catVal && resortNamesText) {
+        $("cvResortCategory").textContent = catVal + " — " + resortNamesText;
+      } else {
+        $("cvResortCategory").textContent = catVal || resortNamesText || "—";
+      }
 
       const wrap = $("cvResortsWrap");
       const list = $("cvResortsList");
@@ -1764,17 +2087,15 @@
       $("tabClient").classList.toggle("active", activeTab === "client");
 
       if (activeTab === "quote") {
-        const p = buildInquiryPayload();
-        availableSlot1 = p.dates1 || availableSlot1;
-        availableSlot2 = p.dates2 || availableSlot2;
-        applyQuoteDateSlot(activeDateSlot, false);
+        saveInquiryToQuote(false);
+        $("inQuoteDate").value = getISTDateTimeDisplay();
       } else if (activeTab === "client") {
         syncClientView();
       }
       window.scrollTo(0, 0);
     }
 
-    [amtStay, amtSafari, amtTaxi, amtTosc, amtAdvance].forEach((inp) => {
+    [amtStay, amtSafari, amtTaxi, amtTosc, amtAdvance, inSafariCount].forEach((inp) => {
       inp.addEventListener("input", recalculate);
     });
 
@@ -1789,7 +2110,9 @@
 
     $("btnSendWhatsApp").addEventListener("click", sendInquiryWhatsApp);
     $("btnSendToQuote").addEventListener("click", function () {
-      saveInquiryToQuote();
+      if (!validateContactNo()) return;
+      if (!validateResortCategory()) return;
+      saveInquiryToQuote(true);
       setTab("quote");
     });
 
@@ -1800,7 +2123,6 @@
     initFreshInquiryAndSavedAssets();
     recalculate();
 
-    /* Configure Customer-only vs. Quote Mode (?mode=quote) */
     if (isQuoteMode) {
       $("modeBar").style.display = "grid";
       $("btnSendToQuote").style.display = "block";
