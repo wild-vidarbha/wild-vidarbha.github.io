@@ -221,7 +221,6 @@
       margin-bottom: 6px;
     }
 
-    /* Straight 3D Raised Sticker Badge for Recommended */
     .rec-sticker {
       display: inline-block;
       padding: 3px 9px;
@@ -317,7 +316,6 @@
       flex-shrink: 0;
     }
 
-    /* Uniform-Height Park Pills */
     .parks-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -547,6 +545,7 @@
     .cv-grid .span-2 { grid-column: 1 / -1; }
     .cv-grid small { display: block; color: var(--muted); font-size: 11px; }
     .cv-grid strong { color: var(--forest-dark); font-size: 13px; }
+    .cv-guests-orange { color: #c96a1b !important; font-weight: 800; }
     .nd-badge { display: block; font-size: 11.5px; font-weight: 800; color: #a8500c; margin-top: 2px; }
 
     .cv-resorts-block { margin-bottom: 24px; }
@@ -687,6 +686,7 @@
       .cv-grid { padding: 6px 9px; margin-bottom: 7px; gap: 4px 12px; }
       .cv-grid small { font-size: 11px; font-weight: 800; color: #c96a1b; margin-bottom: 1px; }
       .cv-grid strong { font-size: 12px; color: #111814; }
+      .cv-guests-orange { color: #c96a1b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .nd-badge { font-size: 10.5px; color: #c96a1b; margin-top: 1px; }
 
       .cv-resorts-block { margin-bottom: 14px; }
@@ -849,7 +849,7 @@
       <div class="grid-2" style="margin-top:8px;">
         <div class="field">
           <label for="inqSafaris">Number of Safaris</label>
-          <input type="text" id="inqSafaris" placeholder="e.g., 4 Safaris" />
+          <input type="text" id="inqSafaris" placeholder="e.g., 4 Open Gypsy Safaris" />
         </div>
         <div class="field">
           <label for="inqResortCategory">Preferred Resort Category <span class="req-star">*</span></label>
@@ -899,7 +899,7 @@
         </div>
         <div class="field">
           <label for="inQuoteDate">Date of Quotation (IST)</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 09:22 AM IST" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 11:46 AM IST" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -930,7 +930,7 @@
         </div>
         <div class="field">
           <label for="inGuests">Guests &amp; Safaris</label>
-          <input type="text" id="inGuests" placeholder="e.g., 4 Guests • 4 Safaris" />
+          <input type="text" id="inGuests" placeholder="e.g., 2 Guests & 4 Open Gypsy Safaris" />
         </div>
         <div class="field">
           <label for="inResortCategory">Preferred Resort Category</label>
@@ -974,7 +974,7 @@
         <div class="grid-2">
           <div>
             <label class="date-sub-lbl" for="inSafariCount">No. of Safaris</label>
-            <input type="text" id="inSafariCount" placeholder="e.g., 4 Safaris" />
+            <input type="text" id="inSafariCount" placeholder="e.g., 4" />
           </div>
           <div>
             <label class="date-sub-lbl" for="amtSafari">Safari Amount</label>
@@ -1082,7 +1082,7 @@
             <span class="screen-only-label">Guests &amp; Safaris</span>
             <span class="pdf-only-label">Number of Guest &amp; Safaris</span>
           </small>
-          <strong id="cvGuests">—</strong>
+          <strong id="cvGuests" class="cv-guests-orange">—</strong>
         </div>
         <div class="span-2"><small>Resort Category &amp; Name</small><strong id="cvResortCategory">—</strong></div>
       </div>
@@ -1311,6 +1311,17 @@
       return out.trim();
     }
 
+    function formatSafarisLabel(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const m = s.match(/\d+/);
+      if (m) {
+        const n = parseInt(m[0], 10);
+        return n + (n === 1 ? " Open Gypsy Safari" : " Open Gypsy Safaris");
+      }
+      return /open gypsy safari/i.test(s) ? s : s + " Open Gypsy Safari";
+    }
+
     function isValidCalendarDate(y, m, d) {
       if (y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1 || d > 31) return false;
       const dt = new Date(Date.UTC(y, m - 1, d));
@@ -1421,12 +1432,9 @@
       return cleaned;
     }
 
-    /* Enforce digits-only on Contact No. */
     $("inqContact").addEventListener("input", function () {
       const digitsOnly = this.value.replace(/\D/g, "").slice(0, 10);
-      if (this.value !== digitsOnly) {
-        this.value = digitsOnly;
-      }
+      if (this.value !== digitsOnly) this.value = digitsOnly;
       if (digitsOnly.length === 10) {
         this.classList.remove("invalid-field");
         $("contactErr").classList.remove("show");
@@ -1497,9 +1505,7 @@
 
       if (adjustValueIfNeeded) {
         let toIso = nativeTo.value || parseAnyDateToIso(textTo.value);
-        if (!toIso || toIso < minCheckoutIso) {
-          toIso = minCheckoutIso;
-        }
+        if (!toIso || toIso < minCheckoutIso) toIso = minCheckoutIso;
         nativeTo.value = toIso;
         textTo.value = isoToDDMonYY(toIso);
       }
@@ -1511,10 +1517,7 @@
       const textTo = $("dmyTo" + optNum);
       const nativeTo = $("nativeTo" + optNum);
 
-      const prepCheckin = function () {
-        nativeFrom.min = getISTTodayIso();
-      };
-
+      const prepCheckin = function () { nativeFrom.min = getISTTodayIso(); };
       const prepCheckout = function () {
         syncCheckoutMinFromCheckin(optNum, false);
         const minCheckoutIso = nativeTo.min;
@@ -1580,9 +1583,7 @@
 
       if (forceFillBox) {
         const chosen = activeDateSlot === 2 ? availableSlot2 : availableSlot1;
-        if (chosen) {
-          $("inDates").value = chosen;
-        }
+        if (chosen) $("inDates").value = chosen;
       }
     }
 
@@ -1661,8 +1662,8 @@
       } else if (guestsCount && guestsCount !== "-") {
         guestSummary.push(guestsCount);
       }
-      if (safarisText) guestSummary.push(safarisText);
-      if (guestSummary.length > 0) $("inGuests").value = guestSummary.join(" • ");
+      if (safarisText) guestSummary.push(formatSafarisLabel(safarisText));
+      if (guestSummary.length > 0) $("inGuests").value = guestSummary.join(" & ");
 
       if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
       $("inQuoteDate").value = getISTDateTimeDisplay();
@@ -1707,9 +1708,16 @@
       $("editBalance").textContent = formatINR(balance);
 
       const safariCountTxt = inSafariCount.value.trim();
-      $("cvSafariLabel").textContent = safariCountTxt
-        ? `2. Jungle Safaris (${safariCountTxt})`
-        : "2. Jungle Safaris";
+      const safariNumMatch = safariCountTxt.match(/\d+/);
+      if (safariNumMatch) {
+        const n = parseInt(safariNumMatch[0], 10);
+        const spelled = numberToIndianWords(n);
+        $("cvSafariLabel").textContent = `2. Jungle Safaris (${n} - ${spelled})`;
+      } else if (safariCountTxt) {
+        $("cvSafariLabel").textContent = `2. Jungle Safaris (${safariCountTxt})`;
+      } else {
+        $("cvSafariLabel").textContent = "2. Jungle Safaris";
+      }
 
       $("cvStay").textContent = formatINR(stay);
       $("cvSafari").textContent = formatINR(safari);
@@ -1856,7 +1864,7 @@
       const totalCount = guestsArr.length;
       const guestSummaryParts = [];
       if (totalCount > 0) guestSummaryParts.push(totalCount + (totalCount === 1 ? " Guest" : " Guests"));
-      if (safaris) guestSummaryParts.push(safaris);
+      if (safaris) guestSummaryParts.push(formatSafarisLabel(safaris));
 
       return {
         guest: $("inqGuest").value.trim(),
@@ -1873,7 +1881,7 @@
         guestsList: guestsArr,
         safaris: safaris,
         resortCategory: resortCategory,
-        guests: guestSummaryParts.join(" • "),
+        guests: guestSummaryParts.join(" & "),
         notes: $("inqNotes").value.trim()
       };
     }
@@ -1887,21 +1895,11 @@
       availableSlot1 = payload.dates1 || availableSlot1;
       availableSlot2 = payload.dates2 || availableSlot2;
 
-      if (payload.guest && (overwriteExisting || !$("inGuest").value.trim())) {
-        $("inGuest").value = payload.guest;
-      }
-      if (payload.park && (overwriteExisting || !$("inPark").value.trim())) {
-        $("inPark").value = payload.park;
-      }
-      if (payload.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) {
-        $("inResortCategory").value = payload.resortCategory;
-      }
-      if (payload.safaris && (overwriteExisting || !inSafariCount.value.trim())) {
-        inSafariCount.value = payload.safaris;
-      }
-      if (payload.guests && (overwriteExisting || !$("inGuests").value.trim())) {
-        $("inGuests").value = payload.guests;
-      }
+      if (payload.guest && (overwriteExisting || !$("inGuest").value.trim())) $("inGuest").value = payload.guest;
+      if (payload.park && (overwriteExisting || !$("inPark").value.trim())) $("inPark").value = payload.park;
+      if (payload.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) $("inResortCategory").value = payload.resortCategory;
+      if (payload.safaris && (overwriteExisting || !inSafariCount.value.trim())) inSafariCount.value = payload.safaris;
+      if (payload.guests && (overwriteExisting || !$("inGuests").value.trim())) $("inGuests").value = payload.guests;
 
       if (overwriteExisting || !$("inDates").value.trim()) {
         if (activeDateSlot === 2 && availableSlot2) {
@@ -1944,7 +1942,7 @@
         lines.push("• " + label + (g.age ? ": " + g.age + " yrs" : ""));
       });
 
-      if (p.safaris) lines.push("\n*Safaris:* " + p.safaris);
+      if (p.safaris) lines.push("\n*Safaris:* " + formatSafarisLabel(p.safaris));
       if (p.resortCategory) lines.push("*Resort Category:* " + p.resortCategory);
       if (p.notes) lines.push("\n*Notes:* " + p.notes);
       lines.push("\nPlease share safari gate & stay availability.");
@@ -2004,7 +2002,11 @@
       const guestVal = $("inGuest").value.trim() || p.guest || "—";
       const parkVal = $("inPark").value.trim() || p.park || "—";
       const datesVal = $("inDates").value.trim() || p.dates || "—";
-      const guestsVal = $("inGuests").value.trim() || p.guests || "—";
+      let guestsVal = $("inGuests").value.trim() || p.guests || "—";
+      guestsVal = guestsVal.replace(
+        /\s*(?:•|&)\s*(\d+)\s*(?:open\s+gypsy\s+safaris?|safaris?)?\s*$/i,
+        (_, _sep, numStr) => " & " + formatSafarisLabel(String(numStr))
+      );
       const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
 
       $("cvQuoteNo").textContent = qNo;
@@ -2074,9 +2076,7 @@
     }
 
     function setTab(activeTab) {
-      if (!isQuoteMode) {
-        activeTab = "inquiry";
-      }
+      if (!isQuoteMode) activeTab = "inquiry";
 
       $("inquirySection").style.display = activeTab === "inquiry" ? "block" : "none";
       $("quoteSection").style.display = activeTab === "quote" ? "block" : "none";
