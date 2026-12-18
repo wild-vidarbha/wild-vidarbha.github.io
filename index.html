@@ -899,7 +899,7 @@
         </div>
         <div class="field">
           <label for="inQuoteDate">Date of Quotation (IST)</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 11:46 AM IST" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 12:17 PM IST" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -1713,6 +1713,12 @@
         const n = parseInt(safariNumMatch[0], 10);
         const spelled = numberToIndianWords(n);
         $("cvSafariLabel").textContent = `2. Jungle Safaris (${n} - ${spelled})`;
+
+        const curGuests = $("inGuests").value.trim();
+        if (curGuests && /\s*(?:•|&)\s*/.test(curGuests)) {
+          const label = formatSafarisLabel(String(n));
+          $("inGuests").value = curGuests.replace(/(\s*(?:•|&)\s*).+$/, `$1${label}`);
+        }
       } else if (safariCountTxt) {
         $("cvSafariLabel").textContent = `2. Jungle Safaris (${safariCountTxt})`;
       } else {
@@ -1995,6 +2001,7 @@
     }
 
     function syncClientView() {
+      recalculate();
       const p = buildInquiryPayload();
 
       const qNo = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
@@ -2002,11 +2009,15 @@
       const guestVal = $("inGuest").value.trim() || p.guest || "—";
       const parkVal = $("inPark").value.trim() || p.park || "—";
       const datesVal = $("inDates").value.trim() || p.dates || "—";
-      let guestsVal = $("inGuests").value.trim() || p.guests || "—";
-      guestsVal = guestsVal.replace(
-        /\s*(?:•|&)\s*(\d+)\s*(?:open\s+gypsy\s+safaris?|safaris?)?\s*$/i,
-        (_, _sep, numStr) => " & " + formatSafarisLabel(String(numStr))
-      );
+
+      const safariManual = inSafariCount.value.trim();
+      const guestCount = p.guestsList.length;
+      const baseGuest = $("inGuests").value.trim() || (guestCount > 0 ? (guestCount + (guestCount === 1 ? " Guest" : " Guests")) : "");
+      const safariPart = safariManual ? formatSafarisLabel(safariManual) : "";
+      const guestsVal = safariPart
+        ? (baseGuest.replace(/\s*(?:•|&)\s*.*$/, "") + (baseGuest ? " & " : "") + safariPart)
+        : (baseGuest || p.guests || "—");
+
       const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
 
       $("cvQuoteNo").textContent = qNo;
@@ -2071,8 +2082,6 @@
       } else {
         wrap.style.display = "none";
       }
-
-      recalculate();
     }
 
     function setTab(activeTab) {
