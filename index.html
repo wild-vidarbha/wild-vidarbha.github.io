@@ -1882,7 +1882,7 @@
 
       const guestBase = $("inGuest").value.trim() || p.guest || savedInquiry.guest || "";
       const cityVal = ($("inCity").value.trim() || $("inqCity").value.trim() || parsedCityCache || p.city || savedInquiry.city || "").trim();
-      const guestWithCity = (guestBase && cityVal) ? `${guestBase} & ${cityVal}` : (guestBase || cityVal || "—");
+      const guestWithCity = (guestBase && cityVal) ? `${guestBase}, ${cityVal}` : (guestBase || cityVal || "—");
 
       $("cvQuoteNo").textContent = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
       $("cvQuoteDate").textContent = $("inQuoteDate").value.trim() || getISTDateTimeDisplay();
