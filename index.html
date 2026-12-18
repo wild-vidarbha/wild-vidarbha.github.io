@@ -57,7 +57,6 @@
       color: #fff;
     }
 
-    /* Header Banner (Unchanged) */
     .header {
       background: linear-gradient(135deg, var(--forest), var(--forest-dark));
       color: #fff;
@@ -166,6 +165,33 @@
       min-height: 16px;
     }
 
+    .export-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .btn-export {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--forest);
+      background: var(--forest);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .slot-picker-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -268,12 +294,6 @@
       color: var(--forest-dark);
       pointer-events: none;
       caret-color: transparent;
-    }
-
-    .dmy-capsule-wrap:active .dmy-capsule,
-    .dmy-capsule-wrap:focus-within .dmy-capsule {
-      outline: none;
-      border-color: var(--forest);
     }
 
     .hidden-native-date {
@@ -593,10 +613,7 @@
       text-decoration: none;
     }
 
-    .qr-section {
-      margin-top: 26px;
-      padding-top: 4px;
-    }
+    .qr-section { margin-top: 26px; padding-top: 4px; }
 
     .qr-box {
       width: 142px;
@@ -722,14 +739,12 @@
 <body>
 <div class="container">
 
-  <!-- Mode Bar (Unlocked ONLY via ?mode=quote) -->
   <div class="mode-bar no-print" id="modeBar">
     <button type="button" class="mode-btn active" id="tabInquiry">1. Inquiry</button>
     <button type="button" class="mode-btn" id="tabQuote">2. Quotation</button>
     <button type="button" class="mode-btn" id="tabClient">3. Client View</button>
   </div>
 
-  <!-- Header Banner -->
   <div class="header">
     <div class="brand-row">
       <div class="wv-badge" aria-hidden="true">
@@ -778,6 +793,11 @@
       </div>
 
       <div class="field">
+        <label for="inqCity">City / Town</label>
+        <input type="text" id="inqCity" placeholder="e.g., Nagpur, Pune, Mumbai..." />
+      </div>
+
+      <div class="field">
         <label>Select Park(s)</label>
         <div class="parks-grid" id="parksGrid">
           <label class="park-pill"><input type="checkbox" value="Tadoba-Andhari" /> Tadoba-Andhari</label>
@@ -792,9 +812,7 @@
       </div>
 
       <div class="date-choice-box">
-        <div class="date-choice-title">
-          <span>Inquiry Dates — Option 1</span>
-        </div>
+        <div class="date-choice-title"><span>Inquiry Dates — Option 1</span></div>
         <div class="grid-2">
           <div>
             <label class="date-sub-lbl" for="nativeFrom1">Check-in Date</label>
@@ -878,11 +896,16 @@
   <!-- 2. QUOTATION BUILDER -->
   <div id="quoteSection" style="display:none;">
     <div class="card">
+      <div class="export-bar">
+        <span id="inquiryCountLabel">Saved Inquiries: 0</span>
+        <button type="button" class="btn-export" id="btnExportCsv">Download Excel (.csv)</button>
+      </div>
+
       <div class="sec-title">Quick Auto-Fill From WhatsApp Inquiry</div>
       <div class="wa-import-box">
         <div class="field" style="margin-bottom:8px;">
           <label for="waRawInput">Paste WhatsApp Inquiry Message</label>
-          <textarea id="waRawInput" rows="4" placeholder="Paste the WhatsApp inquiry text here to auto-fill Name, Park, Dates, Guests, Safaris, and Resort Category..."></textarea>
+          <textarea id="waRawInput" rows="4" placeholder="Paste the WhatsApp inquiry text here to auto-fill Name, Contact, City, Park, Dates, Guests, Safaris, and Resort Category..."></textarea>
         </div>
         <button type="button" class="btn-action btn-wa" style="margin-top:0; padding:10px;" id="btnParseWhatsApp">Auto-Fill from WhatsApp Text ⚡</button>
         <div class="wa-import-status" id="waParseStatus"></div>
@@ -899,7 +922,7 @@
         </div>
         <div class="field">
           <label for="inQuoteDate">Date of Quotation (IST)</label>
-          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 01:04 PM IST" />
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 02:14 PM IST" />
         </div>
       </div>
       <div class="validity-note">valid for 3 days only!</div>
@@ -1167,6 +1190,9 @@
     const urlParams = new URLSearchParams(window.location.search);
     const isQuoteMode = (urlParams.get("mode") || "").toLowerCase() === "quote";
 
+    const INQUIRY_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbwD9NpYFSg5M5CAuLcHQTIkYMl5DQTksaXj-q1npvjyBnRW0fBoZCuI3anI1mMvTBdHkw/exec";
+    const INQUIRY_LOG_KEY = "wild_vidarbha_inquiry_log";
+
     const amtStay = $("amtStay");
     const amtSafari = $("amtSafari");
     const amtTaxi = $("amtTaxi");
@@ -1190,22 +1216,88 @@
     let activeDateSlot = 1;
     let availableSlot1 = "";
     let availableSlot2 = "";
+    let parsedCityCache = "";
 
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const MONTHS_MAP = {
-      jan: 1, january: 1,
-      feb: 2, february: 2,
-      mar: 3, march: 3,
-      apr: 4, april: 4,
-      may: 5,
-      jun: 6, june: 6,
-      jul: 7, july: 7,
-      aug: 8, august: 8,
-      sep: 9, sept: 9, september: 9,
-      oct: 10, october: 10,
-      nov: 11, november: 11,
-      dec: 12, december: 12
+      jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+      apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+      aug: 8, august: 8, sep: 9, sept: 9, september: 9,
+      oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
     };
+
+    function getInquiryLog() {
+      try {
+        const raw = localStorage.getItem(INQUIRY_LOG_KEY);
+        const arr = JSON.parse(raw || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateInquiryCountLabel() {
+      const count = getInquiryLog().length;
+      if ($("inquiryCountLabel")) {
+        $("inquiryCountLabel").textContent = "Saved Inquiries: " + count;
+      }
+    }
+
+    function appendInquiryLog(payload) {
+      const log = getInquiryLog();
+      log.push({
+        name: payload.guest || "",
+        contact: payload.contact || "",
+        city: payload.city || "",
+        timestamp: getISTDateTimeDisplay()
+      });
+      try {
+        localStorage.setItem(INQUIRY_LOG_KEY, JSON.stringify(log));
+      } catch (e) {}
+      updateInquiryCountLabel();
+    }
+
+    function csvEscape(val) {
+      const s = String(val ?? "");
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function downloadInquiryCsv() {
+      const log = getInquiryLog();
+      if (!log.length) {
+        alert("No inquiries saved yet in this browser.");
+        return;
+      }
+      const headers = ["Serial No.", "Name", "Contact No.", "City"];
+      const rows = log.map((item, idx) => [
+        csvEscape(idx + 1),
+        csvEscape(item.name || ""),
+        csvEscape(item.contact || ""),
+        csvEscape(item.city || "")
+      ].join(","));
+      const csvContent = "\uFEFF" + [headers.map(csvEscape).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Wild_Vidarbha_Customer_Inquiries.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function logInquiryToSheet(payload) {
+      if (!INQUIRY_SHEET_WEBHOOK || INQUIRY_SHEET_WEBHOOK.includes("PASTE_YOUR")) return;
+      try {
+        fetch(INQUIRY_SHEET_WEBHOOK, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
 
     function getISTTodayIso() {
       try {
@@ -1242,20 +1334,15 @@
 
     function getAutoQuoteNo(increment) {
       const iso = getISTTodayIso();
-      const yy = iso.slice(2, 4);
-      const mm = iso.slice(5, 7);
-      const yymm = yy + mm;
+      const yymm = iso.slice(2, 4) + iso.slice(5, 7);
       const key = "wv_quote_seq_" + yymm;
       let seq = 1;
       try {
         const stored = parseInt(localStorage.getItem(key) || "0", 10);
-        if (increment) {
-          seq = (Number.isFinite(stored) && stored > 0 ? stored : 0) + 1;
-          localStorage.setItem(key, String(seq));
-        } else {
-          seq = Number.isFinite(stored) && stored > 0 ? stored : 1;
-          localStorage.setItem(key, String(seq));
-        }
+        seq = increment
+          ? (Number.isFinite(stored) && stored > 0 ? stored : 0) + 1
+          : (Number.isFinite(stored) && stored > 0 ? stored : 1);
+        localStorage.setItem(key, String(seq));
       } catch (e) {}
       return "WV-" + yymm + "-" + String(seq).padStart(3, "0");
     }
@@ -1272,42 +1359,27 @@
     function numberToIndianWords(num) {
       num = Math.floor(Math.abs(Number(num) || 0));
       if (num === 0) return "Zero";
-
       const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-      const teens = [
-        "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen",
-        "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"
-      ];
+      const teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
       const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
-
       function twoDigits(n) {
         if (n < 10) return ones[n];
         if (n < 20) return teens[n - 10];
-        const t = Math.floor(n / 10);
-        const o = n % 10;
-        return tens[t] + (o ? " " + ones[o] : "");
+        return tens[Math.floor(n / 10)] + (n % 10 ? " " + ones[n % 10] : "");
       }
-
       function threeDigits(n) {
         const h = Math.floor(n / 100);
         const rem = n % 100;
         return (h ? ones[h] + " Hundred" + (rem ? " " : "") : "") + (rem ? twoDigits(rem) : "");
       }
-
       let out = "";
-      const crore = Math.floor(num / 10000000);
-      num %= 10000000;
-      const lakh = Math.floor(num / 100000);
-      num %= 100000;
-      const thousand = Math.floor(num / 1000);
-      num %= 1000;
-      const rest = num;
-
+      const crore = Math.floor(num / 10000000); num %= 10000000;
+      const lakh = Math.floor(num / 100000); num %= 100000;
+      const thousand = Math.floor(num / 1000); num %= 1000;
       if (crore) out += twoDigits(crore) + " Crore ";
       if (lakh) out += twoDigits(lakh) + " Lakh ";
       if (thousand) out += twoDigits(thousand) + " Thousand ";
-      if (rest) out += threeDigits(rest);
-
+      if (num) out += threeDigits(num);
       return out.trim();
     }
 
@@ -1331,63 +1403,31 @@
     function isoToDDMonYY(isoStr) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
       const [y, m, d] = isoStr.split("-");
-      const monName = MONTHS_SHORT[parseInt(m, 10) - 1] || m;
-      return d + " " + monName + " " + y.slice(-2);
+      return d + " " + (MONTHS_SHORT[parseInt(m, 10) - 1] || m) + " " + y.slice(-2);
     }
 
     function addDaysToIso(isoStr, daysToAdd) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
       const [y, m, d] = isoStr.split("-").map((n) => parseInt(n, 10));
       const dt = new Date(Date.UTC(y, m - 1, d + daysToAdd));
-      const ny = dt.getUTCFullYear();
-      const nm = String(dt.getUTCMonth() + 1).padStart(2, "0");
-      const nd = String(dt.getUTCDate()).padStart(2, "0");
-      return ny + "-" + nm + "-" + nd;
+      return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0");
     }
 
     function parseAnyDateToIso(rawStr) {
       const s = String(rawStr || "").trim();
       if (!s || s === "-") return "";
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-
       const dmySlash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
       if (dmySlash) {
-        const d = parseInt(dmySlash[1], 10);
-        const m = parseInt(dmySlash[2], 10);
-        let y = parseInt(dmySlash[3], 10);
-        if (y < 100) y += 2000;
-        if (isValidCalendarDate(y, m, d)) {
-          return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-        }
+        const d = parseInt(dmySlash[1], 10), m = parseInt(dmySlash[2], 10);
+        let y = parseInt(dmySlash[3], 10); if (y < 100) y += 2000;
+        if (isValidCalendarDate(y, m, d)) return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       }
-
       const wordMatch = s.match(/^(\d{1,2})[\s\-\/]+([A-Za-z]+)[\s\-\/,]+(\d{2,4})$/);
       if (wordMatch) {
-        const d = parseInt(wordMatch[1], 10);
-        const m = MONTHS_MAP[wordMatch[2].toLowerCase()];
-        let y = parseInt(wordMatch[3], 10);
-        if (y < 100) y += 2000;
-        if (m && isValidCalendarDate(y, m, d)) {
-          return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-        }
-      }
-
-      const digits = s.replace(/\D/g, "");
-      if (digits.length === 8) {
-        const d = parseInt(digits.slice(0, 2), 10);
-        const m = parseInt(digits.slice(2, 4), 10);
-        const y = parseInt(digits.slice(4, 8), 10);
-        if (isValidCalendarDate(y, m, d)) {
-          return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-        }
-      }
-      if (digits.length === 6) {
-        const d = parseInt(digits.slice(0, 2), 10);
-        const m = parseInt(digits.slice(2, 4), 10);
-        const y = 2000 + parseInt(digits.slice(4, 6), 10);
-        if (isValidCalendarDate(y, m, d)) {
-          return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-        }
+        const d = parseInt(wordMatch[1], 10), m = MONTHS_MAP[wordMatch[2].toLowerCase()];
+        let y = parseInt(wordMatch[3], 10); if (y < 100) y += 2000;
+        if (m && isValidCalendarDate(y, m, d)) return String(y) + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
       }
       return "";
     }
@@ -1395,34 +1435,24 @@
     function normalizeDateRangeText(rawRange) {
       const cleaned = String(rawRange || "").trim();
       if (!cleaned || cleaned === "-") return "";
-      const parts = cleaned.split(/\s+to\s+/i);
-      const formattedParts = parts.map((part) => {
+      return cleaned.split(/\s+to\s+/i).map((part) => {
         const iso = parseAnyDateToIso(part.trim());
         return iso ? isoToDDMonYY(iso) : part.trim();
-      }).filter(Boolean);
-      return formattedParts.join(" to ");
+      }).filter(Boolean).join(" to ");
     }
 
     function calcNightsDaysBadge(dateRangeText) {
-      const s = String(dateRangeText || "").trim();
-      if (!s) return "";
-      const parts = s.split(/\s+to\s+/i);
+      const parts = String(dateRangeText || "").trim().split(/\s+to\s+/i);
       if (parts.length < 2) return "";
-      const iso1 = parseAnyDateToIso(parts[0].trim());
-      const iso2 = parseAnyDateToIso(parts[1].trim());
+      const iso1 = parseAnyDateToIso(parts[0].trim()), iso2 = parseAnyDateToIso(parts[1].trim());
       if (!iso1 || !iso2) return "";
-      const [y1, m1, d1] = iso1.split("-").map((n) => parseInt(n, 10));
-      const [y2, m2, d2] = iso2.split("-").map((n) => parseInt(n, 10));
-      const utc1 = Date.UTC(y1, m1 - 1, d1);
-      const utc2 = Date.UTC(y2, m2 - 1, d2);
-      const nights = Math.round((utc2 - utc1) / (1000 * 60 * 60 * 24));
-      if (!Number.isFinite(nights) || nights <= 0) return "";
-      return `(${nights}N/${nights + 1}D)`;
+      const [y1, m1, d1] = iso1.split("-").map(Number), [y2, m2, d2] = iso2.split("-").map(Number);
+      const nights = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+      return nights > 0 ? `(${nights}N/${nights + 1}D)` : "";
     }
 
     function normalizeCategoryValue(rawCat) {
       const cleaned = String(rawCat || "").trim();
-      if (!cleaned) return "";
       const low = cleaned.toLowerCase();
       if (low.includes("homestay")) return "2&3⭐Homestays";
       if (low.includes("budget")) return "3⭐ - In-Budget";
@@ -1442,33 +1472,29 @@
     });
 
     function validateContactNo() {
-      const contactEl = $("inqContact");
-      const errEl = $("contactErr");
-      const digits = contactEl.value.replace(/\D/g, "");
+      const digits = $("inqContact").value.replace(/\D/g, "");
       if (digits.length !== 10) {
-        contactEl.classList.add("invalid-field");
-        errEl.classList.add("show");
-        contactEl.focus();
-        contactEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        $("inqContact").classList.add("invalid-field");
+        $("contactErr").classList.add("show");
+        $("inqContact").focus();
+        $("inqContact").scrollIntoView({ behavior: "smooth", block: "center" });
         return false;
       }
-      contactEl.classList.remove("invalid-field");
-      errEl.classList.remove("show");
+      $("inqContact").classList.remove("invalid-field");
+      $("contactErr").classList.remove("show");
       return true;
     }
 
     function validateResortCategory() {
-      const sel = $("inqResortCategory");
-      const err = $("resortCategoryErr");
-      if (!sel.value.trim()) {
-        sel.classList.add("invalid-field");
-        err.classList.add("show");
-        sel.focus();
-        sel.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!$("inqResortCategory").value.trim()) {
+        $("inqResortCategory").classList.add("invalid-field");
+        $("resortCategoryErr").classList.add("show");
+        $("inqResortCategory").focus();
+        $("inqResortCategory").scrollIntoView({ behavior: "smooth", block: "center" });
         return false;
       }
-      sel.classList.remove("invalid-field");
-      err.classList.remove("show");
+      $("inqResortCategory").classList.remove("invalid-field");
+      $("resortCategoryErr").classList.remove("show");
       return true;
     }
 
@@ -1481,28 +1507,18 @@
 
     function syncCheckoutMinFromCheckin(optNum, adjustValueIfNeeded) {
       const istToday = getISTTodayIso();
-      const nativeFrom = $("nativeFrom" + optNum);
-      const textFrom = $("dmyFrom" + optNum);
-      const nativeTo = $("nativeTo" + optNum);
-      const textTo = $("dmyTo" + optNum);
-
+      const nativeFrom = $("nativeFrom" + optNum), textFrom = $("dmyFrom" + optNum);
+      const nativeTo = $("nativeTo" + optNum), textTo = $("dmyTo" + optNum);
       nativeFrom.min = istToday;
       if (nativeFrom.value && nativeFrom.value < istToday) {
         nativeFrom.value = istToday;
         textFrom.value = isoToDDMonYY(istToday);
       }
-
       const fromIso = nativeFrom.value;
       nativeTo.removeAttribute("max");
-
-      if (!fromIso) {
-        nativeTo.min = addDaysToIso(istToday, 1);
-        return;
-      }
-
+      if (!fromIso) { nativeTo.min = addDaysToIso(istToday, 1); return; }
       const minCheckoutIso = addDaysToIso(fromIso, 1);
       nativeTo.min = minCheckoutIso;
-
       if (adjustValueIfNeeded) {
         let toIso = nativeTo.value || parseAnyDateToIso(textTo.value);
         if (!toIso || toIso < minCheckoutIso) toIso = minCheckoutIso;
@@ -1512,120 +1528,63 @@
     }
 
     [1, 2].forEach((optNum) => {
-      const textFrom = $("dmyFrom" + optNum);
-      const nativeFrom = $("nativeFrom" + optNum);
-      const textTo = $("dmyTo" + optNum);
-      const nativeTo = $("nativeTo" + optNum);
-
-      const prepCheckin = function () { nativeFrom.min = getISTTodayIso(); };
-      const prepCheckout = function () {
-        syncCheckoutMinFromCheckin(optNum, false);
-        const minCheckoutIso = nativeTo.min;
-        if (minCheckoutIso && nativeTo.value && nativeTo.value < minCheckoutIso) {
-          nativeTo.value = minCheckoutIso;
-          textTo.value = isoToDDMonYY(minCheckoutIso);
-        }
-      };
-
-      nativeFrom.addEventListener("pointerdown", prepCheckin);
-      nativeFrom.addEventListener("touchstart", prepCheckin, { passive: true });
-      nativeFrom.addEventListener("focus", prepCheckin);
-
-      nativeTo.addEventListener("pointerdown", prepCheckout);
-      nativeTo.addEventListener("touchstart", prepCheckout, { passive: true });
-      nativeTo.addEventListener("focus", prepCheckout);
-
+      const nativeFrom = $("nativeFrom" + optNum), nativeTo = $("nativeTo" + optNum);
       nativeFrom.addEventListener("change", function () {
         const istToday = getISTTodayIso();
         if (this.value && this.value < istToday) this.value = istToday;
-        textFrom.value = isoToDDMonYY(this.value);
+        $("dmyFrom" + optNum).value = isoToDDMonYY(this.value);
         syncCheckoutMinFromCheckin(optNum, true);
       });
-
-      nativeFrom.addEventListener("input", function () {
-        if (this.value) {
-          const istToday = getISTTodayIso();
-          if (this.value < istToday) this.value = istToday;
-          textFrom.value = isoToDDMonYY(this.value);
-          syncCheckoutMinFromCheckin(optNum, true);
-        }
-      });
-
       nativeTo.addEventListener("change", function () {
         if (this.value) {
-          textTo.value = isoToDDMonYY(this.value);
-          syncCheckoutMinFromCheckin(optNum, true);
-        }
-      });
-
-      nativeTo.addEventListener("input", function () {
-        if (this.value) {
-          textTo.value = isoToDDMonYY(this.value);
+          $("dmyTo" + optNum).value = isoToDDMonYY(this.value);
           syncCheckoutMinFromCheckin(optNum, true);
         }
       });
     });
 
     function formatRangeReadable(fromDisplay, toDisplay) {
-      const f = String(fromDisplay || "").trim();
-      const t = String(toDisplay || "").trim();
-      if (f && t) return f + " to " + t;
-      return f || t || "";
+      const f = String(fromDisplay || "").trim(), t = String(toDisplay || "").trim();
+      return (f && t) ? (f + " to " + t) : (f || t || "");
     }
 
     function applyQuoteDateSlot(slotNum, forceFillBox) {
       activeDateSlot = slotNum === 2 ? 2 : 1;
       $("btnSlot1").classList.toggle("active", activeDateSlot === 1);
       $("btnSlot2").classList.toggle("active", activeDateSlot === 2);
-
       $("slot1Preview").textContent = availableSlot1 || "Not set";
       $("slot2Preview").textContent = availableSlot2 || "Not set";
-
       if (forceFillBox) {
         const chosen = activeDateSlot === 2 ? availableSlot2 : availableSlot1;
         if (chosen) $("inDates").value = chosen;
       }
     }
 
-    $("btnSlot1").addEventListener("click", function () {
+    $("btnSlot1").addEventListener("click", () => {
       const p = buildInquiryPayload();
       availableSlot1 = p.dates1 || availableSlot1;
       availableSlot2 = p.dates2 || availableSlot2;
-      activeDateSlot = 1;
-      $("btnSlot1").classList.add("active");
-      $("btnSlot2").classList.remove("active");
-      $("slot1Preview").textContent = availableSlot1 || "Not set";
-      $("slot2Preview").textContent = availableSlot2 || "Not set";
-      if (availableSlot1) $("inDates").value = availableSlot1;
+      applyQuoteDateSlot(1, true);
     });
 
-    $("btnSlot2").addEventListener("click", function () {
+    $("btnSlot2").addEventListener("click", () => {
       const p = buildInquiryPayload();
       availableSlot1 = p.dates1 || availableSlot1;
       availableSlot2 = p.dates2 || availableSlot2;
-      activeDateSlot = 2;
-      $("btnSlot2").classList.add("active");
-      $("btnSlot1").classList.remove("active");
-      $("slot1Preview").textContent = availableSlot1 || "Not set";
-      $("slot2Preview").textContent = availableSlot2 || "Not set";
-      if (availableSlot2) $("inDates").value = availableSlot2;
+      applyQuoteDateSlot(2, true);
     });
 
-    $("btnNewQuoteNo").addEventListener("click", function () {
+    $("btnNewQuoteNo").addEventListener("click", () => {
       $("inQuoteNo").value = getAutoQuoteNo(true);
       $("inQuoteDate").value = getISTDateTimeDisplay();
     });
 
     function parseWhatsAppInquiryText() {
       const raw = String($("waRawInput").value || "").trim();
-      const statusEl = $("waParseStatus");
-      if (!raw) {
-        statusEl.textContent = "Please paste a WhatsApp inquiry message first.";
-        return;
-      }
-
+      if (!raw) { $("waParseStatus").textContent = "Please paste a WhatsApp inquiry message first."; return; }
       const clean = raw.replace(/\*/g, "");
       const nameMatch = clean.match(/Name:\s*([^\n]+)/i);
+      const cityMatch = clean.match(/City:\s*([^\n]+)/i);
       const parkMatch = clean.match(/Park\(s\):\s*([^\n]+)/i);
       const opt1Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 1:\s*([^\n]+)/i);
       const opt2Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 2:\s*([^\n]+)/i);
@@ -1634,6 +1593,7 @@
       const catMatch = clean.match(/Resort Category:\s*([^\n]+)/i);
 
       const guestName = nameMatch && nameMatch[1].trim() !== "-" ? nameMatch[1].trim() : "";
+      const cityName = cityMatch && cityMatch[1].trim() !== "-" ? cityMatch[1].trim() : "";
       const parkRaw = parkMatch && parkMatch[1].trim() !== "-" ? parkMatch[1].trim() : "";
       const catRaw = catMatch && catMatch[1].trim() !== "-" ? normalizeCategoryValue(catMatch[1].trim()) : "";
       const slot1Norm = opt1Match ? normalizeDateRangeText(opt1Match[1]) : "";
@@ -1642,15 +1602,16 @@
       const safarisText = safarisMatch && safarisMatch[1].trim() !== "-" ? safarisMatch[1].trim() : "";
 
       if (guestName) $("inGuest").value = guestName;
+      if (cityName) {
+        parsedCityCache = cityName;
+        $("inqCity").value = cityName;
+      }
       if (parkRaw) $("inPark").value = parkRaw;
       if (safarisText) inSafariCount.value = safarisText;
-
       if (catRaw) {
-        const sel = $("inResortCategory");
-        const matchOpt = Array.from(sel.options).find((o) => o.value.toLowerCase() === catRaw.toLowerCase());
-        if (matchOpt) sel.value = matchOpt.value;
+        const matchOpt = Array.from($("inResortCategory").options).find((o) => o.value.toLowerCase() === catRaw.toLowerCase());
+        if (matchOpt) $("inResortCategory").value = matchOpt.value;
       }
-
       if (slot1Norm) availableSlot1 = slot1Norm;
       if (slot2Norm) availableSlot2 = slot2Norm;
       applyQuoteDateSlot(slot1Norm ? 1 : (slot2Norm ? 2 : 1), true);
@@ -1659,25 +1620,13 @@
       if (guestsCount && /^\d+$/.test(guestsCount)) {
         const n = parseInt(guestsCount, 10);
         guestSummary.push(n + (n === 1 ? " Guest" : " Guests"));
-      } else if (guestsCount && guestsCount !== "-") {
-        guestSummary.push(guestsCount);
       }
       if (safarisText) guestSummary.push(formatSafarisLabel(safarisText));
       if (guestSummary.length > 0) $("inGuests").value = guestSummary.join(" & ");
 
       if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
       $("inQuoteDate").value = getISTDateTimeDisplay();
-
-      const filled = [];
-      if (guestName) filled.push("Guest");
-      if (parkRaw) filled.push("Park");
-      if (slot1Norm || slot2Norm) filled.push("Dates");
-      if (guestSummary.length > 0) filled.push("Guests/Safaris");
-      if (catRaw) filled.push("Resort Category");
-
-      statusEl.textContent = filled.length
-        ? "Auto-filled: " + filled.join(", ") + ". Now add Resort, Google Maps & amounts (1–7)."
-        : "Could not detect inquiry labels in pasted text. Please check the message format.";
+      $("waParseStatus").textContent = "Auto-filled inquiry details (including City if present).";
     }
 
     $("btnParseWhatsApp").addEventListener("click", parseWhatsAppInquiryText);
@@ -1693,12 +1642,8 @@
     }
 
     function recalculate() {
-      const stay = numVal(amtStay);
-      const safari = numVal(amtSafari);
-      const taxi = hasTaxi ? numVal(amtTaxi) : 0;
-      const tosc = numVal(amtTosc);
-      const advance = numVal(amtAdvance);
-
+      const stay = numVal(amtStay), safari = numVal(amtSafari), taxi = hasTaxi ? numVal(amtTaxi) : 0;
+      const tosc = numVal(amtTosc), advance = numVal(amtAdvance);
       const grandTotal = stay + safari + taxi + tosc;
       const balance = Math.max(0, grandTotal - advance);
       const wordsText = "(Rupees " + numberToIndianWords(grandTotal) + " Only)";
@@ -1711,18 +1656,13 @@
       const safariNumMatch = safariCountTxt.match(/\d+/);
       if (safariNumMatch) {
         const n = parseInt(safariNumMatch[0], 10);
-        const spelled = numberToIndianWords(n);
-        $("cvSafariLabel").textContent = `2. Jungle Safaris (${n} - ${spelled})`;
-
+        $("cvSafariLabel").textContent = `2. Jungle Safaris (${n} - ${numberToIndianWords(n)})`;
         const curGuests = $("inGuests").value.trim();
         if (curGuests && /\s*(?:•|&)\s*/.test(curGuests)) {
-          const label = formatSafarisLabel(String(n));
-          $("inGuests").value = curGuests.replace(/(\s*(?:•|&)\s*).+$/, `$1${label}`);
+          $("inGuests").value = curGuests.replace(/(\s*(?:•|&)\s*).+$/, `$1${formatSafarisLabel(String(n))}`);
         }
-      } else if (safariCountTxt) {
-        $("cvSafariLabel").textContent = `2. Jungle Safaris (${safariCountTxt})`;
       } else {
-        $("cvSafariLabel").textContent = "2. Jungle Safaris";
+        $("cvSafariLabel").textContent = safariCountTxt ? `2. Jungle Safaris (${safariCountTxt})` : "2. Jungle Safaris";
       }
 
       $("cvStay").textContent = formatINR(stay);
@@ -1737,8 +1677,7 @@
     }
 
     function getSelectedParks() {
-      return Array.from($("parksGrid").querySelectorAll("input[type='checkbox']:checked"))
-        .map((cb) => cb.value);
+      return Array.from($("parksGrid").querySelectorAll("input[type='checkbox']:checked")).map((cb) => cb.value);
     }
 
     function setSelectedParks(parksArr) {
@@ -1750,7 +1689,7 @@
       });
     }
 
-    $("parksGrid").addEventListener("change", function (e) {
+    $("parksGrid").addEventListener("change", (e) => {
       if (e.target && e.target.type === "checkbox") {
         e.target.closest(".park-pill")?.classList.toggle("checked", e.target.checked);
       }
@@ -1758,32 +1697,22 @@
 
     function addGuestRow(nameVal = "", ageVal = "", placeholderLabel = "") {
       const idx = $("guestList").children.length + 1;
-      const label = placeholderLabel || ("Guest " + idx + " Name");
       const row = document.createElement("div");
       row.className = "guest-row";
       row.innerHTML =
-        '<input type="text" class="g-name" placeholder="' + label + '" value="' + String(nameVal).replace(/"/g, "&quot;") + '" />' +
+        '<input type="text" class="g-name" placeholder="' + (placeholderLabel || ("Guest " + idx + " Name")) + '" value="' + String(nameVal).replace(/"/g, "&quot;") + '" />' +
         '<input type="number" class="g-age" min="0" max="120" placeholder="Age" value="' + String(ageVal).replace(/"/g, "&quot;") + '" />' +
         '<button type="button" class="btn-del" title="Remove">×</button>';
-
-      row.querySelector(".btn-del").addEventListener("click", function () {
-        if ($("guestList").children.length > 2) {
-          row.remove();
-        } else {
-          row.querySelector(".g-name").value = "";
-          row.querySelector(".g-age").value = "";
-        }
+      row.querySelector(".btn-del").addEventListener("click", () => {
+        if ($("guestList").children.length > 2) row.remove();
+        else { row.querySelector(".g-name").value = ""; row.querySelector(".g-age").value = ""; }
       });
-
       $("guestList").appendChild(row);
     }
 
     function getGuestsList() {
       return Array.from($("guestList").querySelectorAll(".guest-row"))
-        .map((row) => ({
-          name: row.querySelector(".g-name").value.trim(),
-          age: row.querySelector(".g-age").value.trim()
-        }))
+        .map((row) => ({ name: row.querySelector(".g-name").value.trim(), age: row.querySelector(".g-age").value.trim() }))
         .filter((g) => g.name || g.age);
     }
 
@@ -1791,150 +1720,104 @@
       const row = document.createElement("div");
       row.className = "resort-item";
       row.innerHTML =
-        '<div class="resort-top">' +
-          '<input type="text" class="r-name" placeholder="Resort Name (e.g., Tiger Heaven)" value="' + nameVal.replace(/"/g, "&quot;") + '" />' +
-          '<button type="button" class="btn-del" title="Remove">×</button>' +
-        '</div>' +
+        '<div class="resort-top"><input type="text" class="r-name" placeholder="Resort Name (e.g., Tiger Heaven)" value="' + nameVal.replace(/"/g, "&quot;") + '" /><button type="button" class="btn-del" title="Remove">×</button></div>' +
         '<input type="url" class="r-url" placeholder="Paste Google Maps link (https://maps.google.com/...)" value="' + urlVal.replace(/"/g, "&quot;") + '" />';
-
-      row.querySelector(".btn-del").addEventListener("click", function () {
-        row.remove();
-      });
-
+      row.querySelector(".btn-del").addEventListener("click", () => row.remove());
       $("resortList").appendChild(row);
     }
 
     function applyQrImage(dataUrl) {
       if (dataUrl) {
-        qrPreviewImg.src = dataUrl;
-        qrPreviewImg.style.display = "block";
-        qrEmptyText.style.display = "none";
-        btnAddQr.style.display = "none";
-        btnReplaceQr.style.display = "inline-block";
-        btnRemoveQr.style.display = "inline-block";
+        qrPreviewImg.src = dataUrl; qrPreviewImg.style.display = "block"; qrEmptyText.style.display = "none";
+        btnAddQr.style.display = "none"; btnReplaceQr.style.display = "inline-block"; btnRemoveQr.style.display = "inline-block";
         $("qrBox").style.borderStyle = "solid";
       } else {
-        qrPreviewImg.src = "";
-        qrPreviewImg.style.display = "none";
-        qrEmptyText.style.display = "block";
-        btnAddQr.style.display = "inline-block";
-        btnReplaceQr.style.display = "none";
-        btnRemoveQr.style.display = "none";
-        $("qrBox").style.borderStyle = "dashed";
-        qrFileInput.value = "";
+        qrPreviewImg.src = ""; qrPreviewImg.style.display = "none"; qrEmptyText.style.display = "block";
+        btnAddQr.style.display = "inline-block"; btnReplaceQr.style.display = "none"; btnRemoveQr.style.display = "none";
+        $("qrBox").style.borderStyle = "dashed"; qrFileInput.value = "";
       }
     }
 
     btnAddQr.addEventListener("click", () => qrFileInput.click());
     btnReplaceQr.addEventListener("click", () => qrFileInput.click());
-
-    btnRemoveQr.addEventListener("click", function () {
-      applyQrImage("");
-      try { localStorage.removeItem("wild_vidarbha_qr_photo"); } catch (e) {}
-    });
-
+    btnRemoveQr.addEventListener("click", () => { applyQrImage(""); try { localStorage.removeItem("wild_vidarbha_qr_photo"); } catch (e) {} });
     qrFileInput.addEventListener("change", function () {
       const file = this.files && this.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (ev) {
-        const result = ev.target && ev.target.result;
-        if (typeof result === "string") {
-          applyQrImage(result);
-          try { localStorage.setItem("wild_vidarbha_qr_photo", result); } catch (e) {}
+      reader.onload = (ev) => {
+        if (typeof ev.target?.result === "string") {
+          applyQrImage(ev.target.result);
+          try { localStorage.setItem("wild_vidarbha_qr_photo", ev.target.result); } catch (e) {}
         }
       };
       reader.readAsDataURL(file);
     });
 
     function buildInquiryPayload() {
-      const parks = getSelectedParks();
-      const guestsArr = getGuestsList();
-
+      const parks = getSelectedParks(), guestsArr = getGuestsList();
       const iso1From = $("nativeFrom1").value || parseAnyDateToIso($("dmyFrom1").value);
       const iso1To = $("nativeTo1").value || parseAnyDateToIso($("dmyTo1").value);
       const iso2From = $("nativeFrom2").value || parseAnyDateToIso($("dmyFrom2").value);
       const iso2To = $("nativeTo2").value || parseAnyDateToIso($("dmyTo2").value);
-
-      const dmy1From = isoToDDMonYY(iso1From);
-      const dmy1To = isoToDDMonYY(iso1To);
-      const dmy2From = isoToDDMonYY(iso2From);
-      const dmy2To = isoToDDMonYY(iso2To);
-
-      const dates1Text = formatRangeReadable(dmy1From, dmy1To);
-      const dates2Text = formatRangeReadable(dmy2From, dmy2To);
-
-      const safaris = $("inqSafaris").value.trim();
-      const resortCategory = $("inqResortCategory").value.trim();
-      const parkDisplay = parks.join(", ");
-      const totalCount = guestsArr.length;
+      const dates1Text = formatRangeReadable(isoToDDMonYY(iso1From), isoToDDMonYY(iso1To));
+      const dates2Text = formatRangeReadable(isoToDDMonYY(iso2From), isoToDDMonYY(iso2To));
+      const safaris = $("inqSafaris").value.trim(), resortCategory = $("inqResortCategory").value.trim();
+      const cityVal = $("inqCity").value.trim() || parsedCityCache;
       const guestSummaryParts = [];
-      if (totalCount > 0) guestSummaryParts.push(totalCount + (totalCount === 1 ? " Guest" : " Guests"));
+      if (guestsArr.length > 0) guestSummaryParts.push(guestsArr.length + (guestsArr.length === 1 ? " Guest" : " Guests"));
       if (safaris) guestSummaryParts.push(formatSafarisLabel(safaris));
 
       return {
         guest: $("inqGuest").value.trim(),
         contact: $("inqContact").value.replace(/\D/g, ""),
-        parks: parks,
-        park: parkDisplay,
-        dmy1From: dmy1From,
-        dmy1To: dmy1To,
-        dmy2From: dmy2From,
-        dmy2To: dmy2To,
+        city: cityVal,
+        parks,
+        park: parks.join(", "),
         dates1: dates1Text,
         dates2: dates2Text,
         dates: dates1Text || dates2Text,
         guestsList: guestsArr,
-        safaris: safaris,
-        resortCategory: resortCategory,
+        safaris,
+        resortCategory,
         guests: guestSummaryParts.join(" & "),
         notes: $("inqNotes").value.trim()
       };
     }
 
     function saveInquiryToQuote(overwriteExisting) {
-      const payload = buildInquiryPayload();
-      try {
-        localStorage.setItem("wild_vidarbha_latest_inquiry", JSON.stringify(payload));
-      } catch (e) {}
-
-      availableSlot1 = payload.dates1 || availableSlot1;
-      availableSlot2 = payload.dates2 || availableSlot2;
-
-      if (payload.guest && (overwriteExisting || !$("inGuest").value.trim())) $("inGuest").value = payload.guest;
-      if (payload.park && (overwriteExisting || !$("inPark").value.trim())) $("inPark").value = payload.park;
-      if (payload.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) $("inResortCategory").value = payload.resortCategory;
-      if (payload.safaris && (overwriteExisting || !inSafariCount.value.trim())) inSafariCount.value = payload.safaris;
-      if (payload.guests && (overwriteExisting || !$("inGuests").value.trim())) $("inGuests").value = payload.guests;
-
+      const p = buildInquiryPayload();
+      try { localStorage.setItem("wild_vidarbha_latest_inquiry", JSON.stringify(p)); } catch (e) {}
+      availableSlot1 = p.dates1 || availableSlot1;
+      availableSlot2 = p.dates2 || availableSlot2;
+      if (p.guest && (overwriteExisting || !$("inGuest").value.trim())) $("inGuest").value = p.guest;
+      if (p.park && (overwriteExisting || !$("inPark").value.trim())) $("inPark").value = p.park;
+      if (p.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) $("inResortCategory").value = p.resortCategory;
+      if (p.safaris && (overwriteExisting || !inSafariCount.value.trim())) inSafariCount.value = p.safaris;
+      if (p.guests && (overwriteExisting || !$("inGuests").value.trim())) $("inGuests").value = p.guests;
       if (overwriteExisting || !$("inDates").value.trim()) {
-        if (activeDateSlot === 2 && availableSlot2) {
-          $("inDates").value = availableSlot2;
-        } else if (availableSlot1) {
-          activeDateSlot = 1;
-          $("inDates").value = availableSlot1;
-        } else if (availableSlot2) {
-          activeDateSlot = 2;
-          $("inDates").value = availableSlot2;
-        }
+        if (activeDateSlot === 2 && availableSlot2) $("inDates").value = availableSlot2;
+        else if (availableSlot1) { activeDateSlot = 1; $("inDates").value = availableSlot1; }
+        else if (availableSlot2) { activeDateSlot = 2; $("inDates").value = availableSlot2; }
       }
-
       if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
       if (!$("inQuoteDate").value.trim()) $("inQuoteDate").value = getISTDateTimeDisplay();
-
       applyQuoteDateSlot(activeDateSlot, false);
     }
 
     function sendInquiryWhatsApp() {
-      if (!validateContactNo()) return;
-      if (!validateResortCategory()) return;
+      if (!validateContactNo() || !validateResortCategory()) return;
       saveInquiryToQuote(true);
       const p = buildInquiryPayload();
+      appendInquiryLog(p);
+      logInquiryToSheet(p);
+
       const lines = [
         "*Wild Vidarbha* — *New Safari Inquiry* 🐅",
         "",
         "*Name:* " + (p.guest || "-"),
         "*Contact No.:* " + (p.contact || "-"),
+        "*City:* " + (p.city || "-"),
         "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"),
         "",
         "*Inquiry Dates — Option 1:* " + (p.dates1 || "-"),
@@ -1942,190 +1825,112 @@
         "",
         "*Total Guests:* " + p.guestsList.length
       ];
-
-      p.guestsList.forEach((g, idx) => {
-        const label = g.name || ("Guest " + (idx + 1));
-        lines.push("• " + label + (g.age ? ": " + g.age + " yrs" : ""));
-      });
-
+      p.guestsList.forEach((g, idx) => lines.push("• " + (g.name || ("Guest " + (idx + 1))) + (g.age ? ": " + g.age + " yrs" : "")));
       if (p.safaris) lines.push("\n*Safaris:* " + formatSafarisLabel(p.safaris));
       if (p.resortCategory) lines.push("*Resort Category:* " + p.resortCategory);
       if (p.notes) lines.push("\n*Notes:* " + p.notes);
       lines.push("\nPlease share safari gate & stay availability.");
 
-      const waUrl = "https://wa.me/919890000137?text=" + encodeURIComponent(lines.join("\n"));
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      window.open("https://wa.me/919890000137?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
     }
 
     function initFreshInquiryAndSavedAssets() {
-      const istToday = getISTTodayIso();
-      const istTomorrow = addDaysToIso(istToday, 1);
-
-      $("inqGuest").value = "";
-      $("inqContact").value = "";
-      setSelectedParks([]);
-
-      $("nativeFrom1").min = istToday;
-      $("nativeFrom1").value = istToday;
-      $("dmyFrom1").value = isoToDDMonYY(istToday);
-      $("nativeTo1").min = istTomorrow;
-      $("nativeTo1").value = "";
-      $("dmyTo1").value = "";
-
-      $("nativeFrom2").min = istToday;
-      $("nativeFrom2").value = "";
-      $("dmyFrom2").value = "";
-      $("nativeTo2").min = istTomorrow;
-      $("nativeTo2").value = "";
-      $("dmyTo2").value = "";
-
-      $("inqSafaris").value = "";
-      $("inqResortCategory").value = "";
-      $("inqNotes").value = "";
-
+      const istToday = getISTTodayIso(), istTomorrow = addDaysToIso(istToday, 1);
+      parsedCityCache = "";
+      $("inqGuest").value = ""; $("inqContact").value = ""; $("inqCity").value = ""; setSelectedParks([]);
+      $("nativeFrom1").min = istToday; $("nativeFrom1").value = istToday; $("dmyFrom1").value = isoToDDMonYY(istToday);
+      $("nativeTo1").min = istTomorrow; $("nativeTo1").value = ""; $("dmyTo1").value = "";
+      $("nativeFrom2").min = istToday; $("nativeFrom2").value = ""; $("dmyFrom2").value = "";
+      $("nativeTo2").min = istTomorrow; $("nativeTo2").value = ""; $("dmyTo2").value = "";
+      $("inqSafaris").value = ""; $("inqResortCategory").value = ""; $("inqNotes").value = "";
       $("guestList").innerHTML = "";
-      addGuestRow("", "", "Guest 1 Name");
-      addGuestRow("", "", "Guest 2 Name");
-
-      availableSlot1 = isoToDDMonYY(istToday);
-      availableSlot2 = "";
+      addGuestRow("", "", "Guest 1 Name"); addGuestRow("", "", "Guest 2 Name");
+      availableSlot1 = isoToDDMonYY(istToday); availableSlot2 = "";
       applyQuoteDateSlot(1, false);
-
       $("inQuoteNo").value = getAutoQuoteNo(false);
       $("inQuoteDate").value = getISTDateTimeDisplay();
-
-      try {
-        const savedQr = localStorage.getItem("wild_vidarbha_qr_photo");
-        if (savedQr) applyQrImage(savedQr);
-      } catch (e) {}
+      updateInquiryCountLabel();
+      try { const savedQr = localStorage.getItem("wild_vidarbha_qr_photo"); if (savedQr) applyQrImage(savedQr); } catch (e) {}
     }
 
     function syncClientView() {
       recalculate();
       const p = buildInquiryPayload();
-
-      const qNo = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
-      const qDate = $("inQuoteDate").value.trim() || getISTDateTimeDisplay();
-      const guestVal = $("inGuest").value.trim() || p.guest || "—";
-      const parkVal = $("inPark").value.trim() || p.park || "—";
       const datesVal = $("inDates").value.trim() || p.dates || "—";
-
       const safariManual = inSafariCount.value.trim();
       const guestCount = p.guestsList.length;
       const baseGuest = $("inGuests").value.trim() || (guestCount > 0 ? (guestCount + (guestCount === 1 ? " Guest" : " Guests")) : "");
       const safariPart = safariManual ? formatSafarisLabel(safariManual) : "";
       const cleanBase = baseGuest.replace(/\s*(?:•|&)\s*.*$/, "").trim();
-      const guestsVal = (cleanBase && safariPart)
-        ? `${cleanBase} & ${safariPart}`
-        : (safariPart || cleanBase || p.guests || "—");
-
+      const guestsVal = (cleanBase && safariPart) ? `${cleanBase} & ${safariPart}` : (safariPart || cleanBase || p.guests || "—");
       const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
 
-      $("cvQuoteNo").textContent = qNo;
-      $("cvQuoteDate").textContent = qDate;
-      $("cvGuest").textContent = guestVal;
-      $("cvPark").textContent = parkVal;
+      const guestBase = $("inGuest").value.trim() || p.guest || "";
+      const cityVal = (p.city || "").trim();
+      const guestWithCity = (guestBase && cityVal) ? `${guestBase}, ${cityVal}` : (guestBase || cityVal || "—");
+
+      $("cvQuoteNo").textContent = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
+      $("cvQuoteDate").textContent = $("inQuoteDate").value.trim() || getISTDateTimeDisplay();
+      $("cvGuest").textContent = guestWithCity;
+      $("cvPark").textContent = $("inPark").value.trim() || p.park || "—";
       $("cvDates").textContent = datesVal;
       $("cvGuests").textContent = guestsVal;
 
-      const ndBadge = $("cvNightsDays");
       const ndText = calcNightsDaysBadge(datesVal);
-      if (ndText) {
-        ndBadge.textContent = ndText;
-        ndBadge.style.display = "block";
-      } else {
-        ndBadge.textContent = "";
-        ndBadge.style.display = "none";
-      }
+      $("cvNightsDays").textContent = ndText;
+      $("cvNightsDays").style.display = ndText ? "block" : "none";
 
-      const items = Array.from($("resortList").querySelectorAll(".resort-item"));
-      const validResorts = items
-        .map((it) => ({
-          name: it.querySelector(".r-name").value.trim(),
-          url: it.querySelector(".r-url").value.trim()
-        }))
+      const validResorts = Array.from($("resortList").querySelectorAll(".resort-item"))
+        .map((it) => ({ name: it.querySelector(".r-name").value.trim(), url: it.querySelector(".r-url").value.trim() }))
         .filter((r) => r.name || r.url);
+      const resortNamesText = validResorts.map((r) => r.name).filter(Boolean).join(", ");
+      $("cvResortCategory").textContent = (catVal && resortNamesText) ? (catVal + " — " + resortNamesText) : (catVal || resortNamesText || "—");
 
-      const resortNamesText = validResorts
-        .map((r) => r.name)
-        .filter(Boolean)
-        .join(", ");
-
-      if (catVal && resortNamesText) {
-        $("cvResortCategory").textContent = catVal + " — " + resortNamesText;
-      } else {
-        $("cvResortCategory").textContent = catVal || resortNamesText || "—";
-      }
-
-      const wrap = $("cvResortsWrap");
-      const list = $("cvResortsList");
+      const wrap = $("cvResortsWrap"), list = $("cvResortsList");
       list.innerHTML = "";
-
       if (validResorts.length > 0) {
         wrap.style.display = "block";
         validResorts.forEach((r, idx) => {
           const label = r.name || ("Resort " + (idx + 1));
           if (r.url && /^https?:\/\//i.test(r.url)) {
             const a = document.createElement("a");
-            a.className = "map-pill";
-            a.href = r.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.textContent = "📍 " + label + " (Google Maps)";
-            list.appendChild(a);
+            a.className = "map-pill"; a.href = r.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+            a.textContent = "📍 " + label + " (Google Maps)"; list.appendChild(a);
           } else {
             const span = document.createElement("span");
-            span.className = "map-pill";
-            span.textContent = "🏕️ " + label;
-            list.appendChild(span);
+            span.className = "map-pill"; span.textContent = "🏕️ " + label; list.appendChild(span);
           }
         });
-      } else {
-        wrap.style.display = "none";
-      }
+      } else { wrap.style.display = "none"; }
     }
 
     function setTab(activeTab) {
       if (!isQuoteMode) activeTab = "inquiry";
-
       $("inquirySection").style.display = activeTab === "inquiry" ? "block" : "none";
       $("quoteSection").style.display = activeTab === "quote" ? "block" : "none";
       $("clientSection").style.display = activeTab === "client" ? "block" : "none";
-
       $("tabInquiry").classList.toggle("active", activeTab === "inquiry");
       $("tabQuote").classList.toggle("active", activeTab === "quote");
       $("tabClient").classList.toggle("active", activeTab === "client");
-
-      if (activeTab === "quote") {
-        saveInquiryToQuote(false);
-        $("inQuoteDate").value = getISTDateTimeDisplay();
-      } else if (activeTab === "client") {
-        syncClientView();
-      }
+      if (activeTab === "quote") { saveInquiryToQuote(false); $("inQuoteDate").value = getISTDateTimeDisplay(); updateInquiryCountLabel(); }
+      else if (activeTab === "client") { syncClientView(); }
       window.scrollTo(0, 0);
     }
 
-    [amtStay, amtSafari, amtTaxi, amtTosc, amtAdvance, inSafariCount].forEach((inp) => {
-      inp.addEventListener("input", recalculate);
-    });
-
+    [amtStay, amtSafari, amtTaxi, amtTosc, amtAdvance, inSafariCount].forEach((inp) => inp.addEventListener("input", recalculate));
     taxiYes.addEventListener("click", () => setTaxi(true));
     taxiNo.addEventListener("click", () => setTaxi(false));
     $("btnAddResort").addEventListener("click", () => addResortRow());
     $("btnAddGuest").addEventListener("click", () => addGuestRow());
-
+    $("btnExportCsv").addEventListener("click", downloadInquiryCsv);
     $("tabInquiry").addEventListener("click", () => setTab("inquiry"));
     $("tabQuote").addEventListener("click", () => setTab("quote"));
     $("tabClient").addEventListener("click", () => setTab("client"));
-
     $("btnSendWhatsApp").addEventListener("click", sendInquiryWhatsApp);
-    $("btnSendToQuote").addEventListener("click", function () {
-      if (!validateContactNo()) return;
-      if (!validateResortCategory()) return;
-      saveInquiryToQuote(true);
-      setTab("quote");
+    $("btnSendToQuote").addEventListener("click", () => {
+      if (!validateContactNo() || !validateResortCategory()) return;
+      saveInquiryToQuote(true); setTab("quote");
     });
-
     $("btnGoPreview").addEventListener("click", () => setTab("client"));
     $("btnBackEdit").addEventListener("click", () => setTab("quote"));
 
