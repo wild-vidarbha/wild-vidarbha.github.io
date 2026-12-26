@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Vidarbha — Inquiry & Safari Tour Quotation</title>
+
+  <!-- Army / Stencil Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --forest: #14452f;
+      --forest-dark: #0d2f20;
+      --ochre: #c96a1b;
+      --ochre-light: #fae4cf;
+      --bg: #e1e6e0;
+      --card: #f0f3ef;
+      --sub-bg: #e5eae4;
+      --input-bg: #fbfcfb;
+      --text: #161d19;
+      --muted: #46524c;
+      --border: #b8c4bc;
+      --whatsapp: #1b9648;
+      --danger: #b3261e;
+      --gold: #ffd394;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.42;
+      padding: 14px 10px 40px;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; }
+
+    .mode-bar {
+      display: none;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1.5px solid var(--forest);
+      background: #edf1ec;
+      color: var(--forest-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mode-btn.active {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    /* Finalized v6 Header Banner (Optically Balanced Right Nudge) */
+    .header {
+      position: relative;
+      background: linear-gradient(135deg, var(--forest), var(--forest-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 14px rgba(20, 69, 47, 0.2);
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+      gap: 14px;
+      margin: 0 auto;
+      max-width: 100%;
+      padding-left: 10px;
+    }
+
+    .wv-badge {
+      width: 90px;
+      height: 94px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wvGlow 2.8s ease-in-out infinite;
+    }
+
+    .wv-badge img {
+      width: 90px;
+      height: 94px;
+      object-fit: cover;
+      display: block;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    @keyframes wvGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.35))
+                drop-shadow(0 0 8px rgba(255, 179, 71, 0.25));
+      }
+      50% {
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
+                drop-shadow(0 0 16px rgba(255, 179, 71, 0.65));
+      }
+    }
+
+    /* Slim ">>Since 2014<<" Badge — pinned bottom-right, zero banner layout shift */
+    .wv-since-wrap {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .wv-since-badge {
+      position: relative;
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: "Black Ops One", "Stencil", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.45px;
+      color: var(--gold);
+      background: var(--forest-dark);
+      border: 1px solid rgba(255, 211, 148, 0.6);
+      border-radius: 3px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Left-to-right border glow sweep (2.6s duration, 100% intensity) */
+    .wv-since-badge::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 3px;
+      padding: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 211, 148, 1) 50%,
+        transparent 100%
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      background-size: 220% 100%;
+      animation: wvSinceSweep 2.6s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Alternating red & orange blinking indicator dot */
+    .wv-since-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      animation: wvDotRedOrange 1.2s ease-in-out infinite;
+    }
+
+    @keyframes wvSinceSweep {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    @keyframes wvDotRedOrange {
+      0%, 49%   { background: #ff2a2a; box-shadow: 0 0 6px #ff2a2a; }
+      50%, 100% { background: #ff8c00; box-shadow: 0 0 6px #ff8c00; }
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      max-width: 315px;
+    }
+
+    .brand-title-line {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      gap: 5px;
+      line-height: 1.15;
+    }
+
+    .brand-company {
+      font-family: "Black Ops One", "Stencil", "Impact", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.15;
+      letter-spacing: 1px;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .brand-owner {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffe7c2;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .office-line {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e8f5ee;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .office-email {
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e8f5ee;
+      line-height: 1.35;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 4px;
+    }
+
+    .req-star { color: var(--danger); font-weight: 900; }
+
+    .field-error {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--danger);
+      margin-top: 4px;
+    }
+
+    .field-error.show { display: block; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #fff;
+    }
+
+    .invalid-field {
+      border-color: var(--danger) !important;
+      background: #fff4f3 !important;
+    }
+
+    .wa-import-box {
+      background: #d8eadf;
+      border: 1.5px solid #75b48e;
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wa-import-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    .slot-picker-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .slot-btn {
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--sub-bg);
+      color: var(--forest-dark);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .slot-btn.active {
+      background: var(--ochre-light);
+      border-color: var(--ochre);
+      color: #6b2f03;
+    }
+
+    .slot-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .slot-btn.active small { color: #9c4b08; }
+
+    .date-choice-box {
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+
+    .date-choice-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 6px;
+    }
+
+    .rec-sticker {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #4a2800;
+      background: linear-gradient(180deg, #ffe680 0%, #f5b924 100%);
+      border: 1.5px solid #b87b00;
+      border-radius: 7px;
+      box-shadow: 0 3px 0 #9e6600, 0 5px 8px rgba(0, 0, 0, 0.18);
+      line-height: 1.15;
+    }
+
+    .date-sub-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .dmy-capsule-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dmy-capsule {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 0;
+      padding: 8px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--input-bg);
+      color: var(--forest-dark);
+      pointer-events: none;
+      caret-color: transparent;
+    }
+
+    .dmy-capsule-wrap:active .dmy-capsule,
+    .dmy-capsule-wrap:focus-within .dmy-capsule {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    .hidden-native-date {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 3;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      font-size: 16px;
+    }
+
+    .hidden-native-date::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .btn-cal {
+      position: relative;
+      z-index: 1;
+      padding: 8px 8px;
+      border: 1.5px solid var(--forest);
+      border-radius: 9px;
+      background: #d5e6db;
+      color: var(--forest-dark);
+      font-size: 14px;
+      line-height: 1;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .parks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 1fr;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .park-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 54px;
+      height: 100%;
+      padding: 8px 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--sub-bg);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .park-pill.full-span {
+      grid-column: 1 / -1;
+      min-height: 54px;
+      background: var(--ochre-light);
+      border-color: #d6a478;
+      color: #6b2f03;
+    }
+
+    .park-pill input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    .park-pill.checked {
+      background: #cfe3d6;
+      border-color: var(--forest);
+    }
+
+    .park-pill.full-span.checked {
+      background: #f5d1af;
+      border-color: var(--ochre);
+    }
+
+    .guest-row {
+      display: grid;
+      grid-template-columns: 1fr 76px 34px;
+      gap: 6px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+
+    .validity-note {
+      font-size: 12px;
+      font-weight: 800;
+      color: #a8500c;
+      margin-top: 2px;
+    }
+
+    .resort-item {
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .resort-top { display: flex; gap: 6px; margin-bottom: 6px; }
+
+    .btn-del {
+      padding: 8px 10px;
+      background: #f8dfdf;
+      color: #a81c19;
+      border: 1px solid #d9a7a4;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-plus {
+      width: 100%;
+      padding: 8px;
+      background: var(--ochre-light);
+      color: #8f4306;
+      border: 1.5px dashed var(--ochre);
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-mini {
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid var(--forest);
+      background: #d5e6db;
+      color: var(--forest-dark);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-sheet-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 9px;
+      border: 1.5px solid #1b9648;
+      background: #e6f5ec;
+      color: #0d5c2b;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .q-row { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+    .q-row:last-child { border-bottom: none; }
+    .q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-label { font-size: 13.5px; font-weight: 800; color: var(--forest-dark); flex: 1; }
+    .q-subnote { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; padding-left: 30px; }
+
+    .rupee-wrap { position: relative; display: flex; align-items: center; }
+    .rupee-prefix { position: absolute; left: 11px; font-size: 14px; font-weight: 800; color: var(--forest); }
+    .rupee-wrap input { padding-left: 26px; font-weight: 700; font-size: 14px; }
+
+    .yn-group { display: inline-flex; gap: 6px; }
+    .yn-btn {
+      padding: 4px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .yn-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+    .box-total {
+      background: #d3e6d9;
+      border: 1.5px solid var(--forest);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .total-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .total-label { font-size: 13.5px; font-weight: 800; color: var(--forest-dark); }
+    .box-total .amt-big { font-size: 18.5px; font-weight: 900; color: var(--forest-dark); text-align: right; white-space: nowrap; }
+    .amt-words { font-size: 12px; font-weight: 700; color: var(--forest-dark); margin-top: 4px; font-style: italic; }
+
+    .box-balance {
+      background: var(--ochre-light);
+      border: 1.5px solid var(--ochre);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin: 12px 0 14px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .bal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .box-balance .bal-title { font-size: 12.5px; font-weight: 800; color: #753404; flex: 1; }
+    .box-balance .amt-big { font-size: 17.5px; font-weight: 900; color: #5e2902; text-align: right; white-space: nowrap; }
+
+    .cv-meta-bar {
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+
+    .cv-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cv-meta-grid small { display: block; color: var(--muted); font-size: 10.5px; }
+    .cv-meta-grid strong { color: var(--forest-dark); font-size: 12.5px; }
+
+    .cv-validity {
+      font-size: 12px;
+      font-weight: 800;
+      color: #a8500c;
+      margin-top: 5px;
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--sub-bg);
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .cv-grid .span-2 { grid-column: 1 / -1; }
+    .cv-grid small { display: block; color: var(--muted); font-size: 11px; }
+    .cv-grid strong { color: var(--forest-dark); font-size: 13px; }
+    .cv-guests-orange { color: #111814 !important; font-weight: 800; }
+    .nd-badge { display: block; font-size: 11.5px; font-weight: 800; color: #a8500c; margin-top: 2px; }
+
+    .cv-resorts-block { margin-bottom: 24px; }
+
+    .cv-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      gap: 10px;
+    }
+
+    .cv-line strong { font-weight: 800; text-align: right; white-space: nowrap; }
+
+    .cv-adv-block {
+      padding: 11px 0;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-adv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .cv-adv-top strong { font-weight: 800; text-align: right; white-space: nowrap; }
+    .cv-adv-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+
+    .map-pill {
+      display: inline-block;
+      margin: 4px 6px 2px 0;
+      padding: 6px 10px;
+      background: #d5e6db;
+      border: 1.5px solid var(--forest);
+      color: var(--forest-dark);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .qr-section {
+      margin-top: 26px;
+      padding-top: 4px;
+    }
+
+    .qr-box {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 6px;
+      border: 2px dashed var(--forest);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--input-bg);
+    }
+
+    .qr-note {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-top: 6px;
+    }
+
+    .post-qr-notes {
+      margin-top: 10px;
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #c25c0a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .post-qr-notes .notes-heading { font-weight: 800; margin-bottom: 2px; }
+    .post-qr-notes ol { padding-left: 16px; margin-bottom: 6px; }
+    .post-qr-notes li { margin-bottom: 2px; }
+    .post-qr-notes .tip-block { font-weight: 700; }
+
+    .btn-action {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-print { background: var(--forest); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .pdf-only-label { display: none; }
+
+    @media (max-width: 440px) {
+      .header { padding: 14px 16px; }
+      .brand-row { gap: 10px; padding-left: 8px; }
+      .wv-badge, .wv-badge img { width: 74px; height: 78px; }
+      .brand-company { font-size: 16px; letter-spacing: 0.4px; }
+      .brand-owner { font-size: 11.5px; }
+      .office-line, .office-email { font-size: 10.5px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 7mm 8mm 7mm; }
+      .mode-bar, .no-print, .screen-only-label { display: none !important; }
+      .pdf-only-label { display: inline; }
+
+      body {
+        background: #ffffff;
+        color: #111814;
+        padding: 2mm 0 0;
+        line-height: 1.22;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .container { width: 166mm; max-width: 166mm; margin: 0 auto; }
+
+      .header { padding: 10px 14px; margin-bottom: 14px; border-radius: 10px; box-shadow: none; }
+      .brand-row { flex-direction: row; align-items: center; justify-content: center; text-align: left; gap: 12px; padding-left: 0; }
+      .wv-badge { width: 84px; height: 88px; animation: none; }
+      .wv-badge img { width: 84px; height: 88px; }
+      .wv-since-badge::after, .wv-since-dot { animation: none; }
+      .brand-company { font-size: 20px; text-align: left; }
+      .brand-owner { font-size: 13px; }
+      .office-line, .office-email { font-size: 10.5px; margin-top: 2px; line-height: 1.26; text-align: left; }
+
+      .card { background: #f4f6f3; padding: 9px 12px; margin-bottom: 0; border-radius: 10px; box-shadow: none; }
+      .sec-title { font-size: 14px; text-align: center; color: #c96a1b; padding-bottom: 4px; margin-bottom: 6px; }
+
+      .cv-meta-bar { padding: 6px 9px; margin-bottom: 7px; }
+      .cv-meta-grid small { font-size: 9.5px; }
+      .cv-meta-grid strong { font-size: 11px; }
+      .cv-validity { font-size: 10.5px; margin-top: 3px; }
+
+      .cv-grid { padding: 6px 9px; margin-bottom: 7px; gap: 4px 12px; }
+      .cv-grid small { font-size: 11px; font-weight: 800; color: #c96a1b; margin-bottom: 1px; }
+      .cv-grid strong { font-size: 12px; color: #111814; }
+      .cv-guests-orange { color: #111814 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .nd-badge { font-size: 10.5px; color: #c96a1b; margin-top: 1px; }
+
+      .cv-resorts-block { margin-bottom: 14px; }
+      .map-pill { font-size: 11px; padding: 4px 8px; }
+
+      .cv-line { padding: 5.5px 0; font-size: 13px; }
+      .cv-line strong { font-size: 13px; }
+
+      .cv-adv-block { padding: 5.5px 0; margin-top: 3px; margin-bottom: 5px; }
+      .cv-adv-top { font-size: 13px; }
+      .cv-adv-top strong { font-size: 13px; }
+      .cv-adv-sub { font-size: 10.5px; margin-top: 2px; }
+
+      .box-total { padding: 6.5px 10px; margin: 6px 0; border-radius: 9px; }
+      .total-label { font-size: 13px; }
+      .box-total .amt-big { font-size: 15.5px; }
+      .amt-words { font-size: 11px; margin-top: 2px; }
+
+      .box-balance { padding: 6.5px 10px; margin: 6px 0 7px; border-radius: 9px; }
+      .box-balance .bal-title { font-size: 11.5px; }
+      .box-balance .amt-big { font-size: 15px; }
+
+      .qr-section { margin-top: 40px; padding-top: 0; display: flex; flex-direction: column; align-items: center; }
+      .qr-box { width: 88px; height: 88px; margin: 0 auto 4px; padding: 4px; border-radius: 9px; }
+      .qr-note { font-size: 11px; margin-top: 3px; text-align: center; }
+
+      .post-qr-notes { width: 100%; margin-top: 6px; font-size: 8.8px; line-height: 1.24; color: #c96a1b; }
+      .post-qr-notes ol { padding-left: 14px; margin-bottom: 4px; }
+      .post-qr-notes li { margin-bottom: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Mode Bar (Unlocked ONLY via ?mode=quote) -->
+  <div class="mode-bar no-print" id="modeBar">
+    <button type="button" class="mode-btn active" id="tabInquiry">1. Inquiry</button>
+    <button type="button" class="mode-btn" id="tabQuote">2. Quotation</button>
+    <button type="button" class="mode-btn" id="tabClient">3. Client View</button>
+  </div>
+
+  <!-- Finalized v6 Header Banner -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="wv-badge" aria-hidden="true">
+        <img src="wv-hex-logo.jpg" alt="Wild Vidarbha Logo" />
+      </div>
+      <div class="brand-info">
+        <div class="brand-title-line">
+          <span class="brand-company">Wild Vidarbha |</span>
+          <span class="brand-owner">Rahul Gupta</span>
+        </div>
+        <div class="office-line">B-27, Saturna Industries, Badnera Road, Amravati, Maharashtra, India. <span class="office-email">📨 wvinquiry@gmail.com</span></div>
+        <div class="office-line">📞 (+91) 9890000137 , 7218256977</div>
+      </div>
+    </div>
+
+    <!-- Slim >>Since 2014<< Badge -->
+    <div class="wv-since-wrap" aria-label="Since 2014">
+      <span class="wv-since-badge">&raquo;Since 2014&laquo;</span>
+      <span class="wv-since-dot" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- 1. INQUIRY -->
+  <div id="inquirySection" style="display:block;">
+    <div class="card">
+      <div class="sec-title">Wild Vidarbha — Safari Inquiry Form</div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="inqGuest">Name</label>
+          <input type="text" id="inqGuest" placeholder="e.g., Rajesh Deshmukh.." />
+        </div>
+        <div class="field">
+          <label for="inqContact">Contact No. <span class="req-star">*</span></label>
+          <input type="tel" id="inqContact" inputmode="numeric" maxlength="10" placeholder="10-digit mobile no." required />
+          <div class="field-error" id="contactErr">Please enter a valid 10-digit numeric Contact No.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inqCity">City</label>
+        <input type="text" id="inqCity" placeholder="e.g., Pune, Mumbai, Nagpur..." />
+      </div>
+
+      <div class="field">
+        <label>Select Park(s)</label>
+        <div class="parks-grid" id="parksGrid">
+          <label class="park-pill"><input type="checkbox" value="Tadoba-Andhari" /> Tadoba-Andhari</label>
+          <label class="park-pill"><input type="checkbox" value="Pench, Maharashtra" /> Pench, Maharashtra</label>
+          <label class="park-pill"><input type="checkbox" value="Pench, Madhya Pradesh" /> Pench, Madhya Pradesh</label>
+          <label class="park-pill"><input type="checkbox" value="Navegaon, Nagzira" /> Navegaon-Nagzira</label>
+          <label class="park-pill"><input type="checkbox" value="Melghat" /> Melghat</label>
+          <label class="park-pill"><input type="checkbox" value="Tipeshwar" /> Tipeshwar</label>
+          <label class="park-pill"><input type="checkbox" value="Bor" /> Bor</label>
+          <label class="park-pill"><input type="checkbox" value="Umred, Karhandla" /> Umred-Karhandla</label>
+          
+          <label class="park-pill full-span"><input type="checkbox" value="You suggest which park to visit.?" /> You suggest which park to visit</label>
+        </div>
+      </div>
+
+      <div class="date-choice-box">
+        <div class="date-choice-title">
+          <span>Inquiry Dates — Option 1</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="date-sub-lbl" for="nativeFrom1">Check-in Date</label>
+            <div class="dmy-capsule-wrap">
+              <input type="text" id="dmyFrom1" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeFrom1" class="hidden-native-date" lang="en-IN" aria-label="Option 1 Check-in Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
+            </div>
+          </div>
+          <div>
+            <label class="date-sub-lbl" for="nativeTo1">Check-out Date</label>
+            <div class="dmy-capsule-wrap">
+              <input type="text" id="dmyTo1" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeTo1" class="hidden-native-date" lang="en-IN" aria-label="Option 1 Check-out Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="date-choice-box">
+        <div class="date-choice-title">
+          <span>Inquiry Dates — Option 2</span>
+          <span class="rec-sticker">Recommended</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="date-sub-lbl" for="nativeFrom2">Check-in Date</label>
+            <div class="dmy-capsule-wrap">
+              <input type="text" id="dmyFrom2" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeFrom2" class="hidden-native-date" lang="en-IN" aria-label="Option 2 Check-in Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
+            </div>
+          </div>
+          <div>
+            <label class="date-sub-lbl" for="nativeTo2">Check-out Date</label>
+            <div class="dmy-capsule-wrap">
+              <input type="text" id="dmyTo2" class="dmy-capsule" readonly tabindex="-1" aria-hidden="true" placeholder="DD Mon YY" />
+              <input type="date" id="nativeTo2" class="hidden-native-date" lang="en-IN" aria-label="Option 2 Check-out Date" />
+              <span class="btn-cal" aria-hidden="true">📅</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Guests (Name &amp; Age)</label>
+        <div id="guestList"></div>
+        <button type="button" class="btn-plus" id="btnAddGuest">+ Add Guest</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field">
+          <label for="inqSafaris">Number of Safaris</label>
+          <input type="text" id="inqSafaris" placeholder="e.g., 4 Open Gypsy Safaris" />
+        </div>
+        <div class="field">
+          <label for="inqResortCategory">Preferred Resort Category <span class="req-star">*</span></label>
+          <select id="inqResortCategory" required>
+            <option value="">Select category (required)</option>
+            <option value="2&3⭐Homestays">2&amp;3⭐Homestays</option>
+            <option value="3⭐ - In-Budget">3⭐ - In-Budget</option>
+            <option value="4⭐ - Premium">4⭐ - Premium</option>
+            <option value="5⭐ - Luxurious">5⭐ - Luxurious</option>
+            <option value="6⭐ - Ultra-Luxurious">6⭐ - Ultra-Luxurious</option>
+          </select>
+          <div class="field-error" id="resortCategoryErr">Please select a Preferred Resort Category to continue.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inqNotes">Notes</label>
+        <textarea id="inqNotes" rows="2" placeholder="e.g., Call me at 7889897890"></textarea>
+      </div>
+
+      <button type="button" class="btn-action btn-wa" id="btnSendWhatsApp">Send Inquiry via WhatsApp 🐅</button>
+      <button type="button" class="btn-action btn-print" id="btnSendToQuote" style="display:none;">Send Inquiry to Quotation →</button>
+    </div>
+  </div>
+
+  <!-- 2. QUOTATION BUILDER -->
+  <div id="quoteSection" style="display:none;">
+    <div class="card">
+      <div class="sec-title">Quick Auto-Fill From WhatsApp Inquiry</div>
+      <div class="wa-import-box">
+        <div class="field" style="margin-bottom:8px;">
+          <label for="waRawInput">Paste WhatsApp Inquiry Message</label>
+          <textarea id="waRawInput" rows="4" placeholder="Paste the WhatsApp inquiry text here to auto-fill Name, City, Park, Dates, Guests, Safaris, and Resort Category..."></textarea>
+        </div>
+        <button type="button" class="btn-action btn-wa" style="margin-top:0; padding:10px;" id="btnParseWhatsApp">Auto-Fill from WhatsApp Text ⚡</button>
+        <a class="btn-sheet-link" href="https://docs.google.com/spreadsheets/d/1YT-I_rqe0Vf9cJ7PRWND97qp3nPPEBEBa8fhrYOM3fA/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Open Inquiry Tracker Sheet 📊</a>
+        <div class="wa-import-status" id="waParseStatus"></div>
+      </div>
+
+      <div class="sec-title">Quotation Info &amp; Guest Details</div>
+      <div class="grid-2">
+        <div class="field">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label for="inQuoteNo" style="margin-bottom:0;">Quotation No.</label>
+            <button type="button" class="btn-mini" id="btnNewQuoteNo">+ New Quote</button>
+          </div>
+          <input type="text" id="inQuoteNo" placeholder="e.g., WV-2612-001" />
+        </div>
+        <div class="field">
+          <label for="inQuoteDate">Date of Quotation (IST)</label>
+          <input type="text" id="inQuoteDate" placeholder="e.g., 18 Dec 26, 01:04 PM IST" />
+        </div>
+      </div>
+      <div class="validity-note">valid for 3 days only!</div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label for="inGuest">Guest Name</label>
+          <input type="text" id="inGuest" placeholder="e.g., Rahul" />
+        </div>
+        <div class="field">
+          <label for="inPark">Jungle Park / Gate</label>
+          <input type="text" id="inPark" placeholder="e.g., Pench Maharashtra (Sillari)" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Choose Date Slot for Quotation</label>
+          <div class="slot-picker-bar" id="quoteSlotBar">
+            <button type="button" class="slot-btn active" id="btnSlot1">
+              Option 1 Dates
+              <small id="slot1Preview">Not set</small>
+            </button>
+            <button type="button" class="slot-btn" id="btnSlot2">
+              Option 2 Dates
+              <small id="slot2Preview">Not set</small>
+            </button>
+          </div>
+          <label class="date-sub-lbl" for="inDates">Selected Check-in &amp; Check-out Dates</label>
+          <input type="text" id="inDates" placeholder="e.g., 18 Dec 26 to 21 Dec 26" />
+        </div>
+        <div class="field">
+          <label for="inGuests">Guests &amp; Safaris (Editable — Pulled from Inquiry)</label>
+          <input type="text" id="inGuests" placeholder="e.g., 2 Guests & 4 Open Gypsy Safaris" />
+        </div>
+        <div class="field">
+          <label for="inResortCategory">Preferred Resort Category</label>
+          <select id="inResortCategory">
+            <option value="">Not specified</option>
+            <option value="2&3⭐Homestays">2&amp;3⭐Homestays</option>
+            <option value="3⭐ - In-Budget">3⭐ - In-Budget</option>
+            <option value="4⭐ - Premium">4⭐ - Premium</option>
+            <option value="5⭐ - Luxurious">5⭐ - Luxurious</option>
+            <option value="6⭐ - Ultra-Luxurious">6⭐ - Ultra-Luxurious</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Resort / Stay &amp; Google Maps Location</div>
+      <div id="resortList"></div>
+      <button type="button" class="btn-plus" id="btnAddResort">+ Add Resort &amp; Google Maps Link</button>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Tour Quotation Breakdown (Items 1 to 7)</div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">1</span>
+          <span class="q-label">Stay + Meal Plan</span>
+        </div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtStay" min="0" step="1" placeholder="Enter Stay + Meal Plan amount" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">2</span>
+          <span class="q-label">Jungle Safaris (Permits + Gypsy + Guide)</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="date-sub-lbl" for="inSafariCount">No. of Safaris (Editable)</label>
+            <input type="text" id="inSafariCount" placeholder="e.g., 4" />
+          </div>
+          <div>
+            <label class="date-sub-lbl" for="amtSafari">Safari Amount</label>
+            <div class="rupee-wrap">
+              <span class="rupee-prefix">₹</span>
+              <input type="number" id="amtSafari" min="0" step="1" placeholder="Amount" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">3</span>
+          <span class="q-label">Taxi Service</span>
+          <div class="yn-group">
+            <button type="button" class="yn-btn" id="taxiYes">Y</button>
+            <button type="button" class="yn-btn active" id="taxiNo">N</button>
+          </div>
+        </div>
+        <div id="taxiInputWrap" class="rupee-wrap" style="display:none;">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtTaxi" min="0" step="1" placeholder="Enter Taxi Service amount" />
+        </div>
+        <div id="taxiZeroNote" style="font-size:12px; color:var(--muted); font-weight:700;">₹ 0 (Not included)</div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">4</span>
+          <span class="q-label">Service Charges</span>
+        </div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtTosc" min="0" step="1" placeholder="Enter Service Charges" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">5</span>
+          <span class="q-label">Grand Total</span>
+        </div>
+        <div class="box-total">
+          <div class="total-top-row">
+            <span class="total-label">Grand Total</span>
+            <div class="amt-big" id="editGrandTotal">₹ 0/-</div>
+          </div>
+          <div class="amt-words" id="editGrandWords">(Rupees Zero Only)</div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">6</span>
+          <span class="q-label">Advance to be paid</span>
+        </div>
+        <div class="q-subnote">(To be paid on the Chekh-in day at the Resort)</div>
+        <div class="rupee-wrap">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="amtAdvance" min="0" step="1" placeholder="Enter Advance amount to hold resort &amp; safaris" />
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-head">
+          <span class="step-num">7</span>
+          <span class="q-label">Balance Amount</span>
+        </div>
+        <div class="box-balance">
+          <div class="bal-row">
+            <div class="bal-title">Balance Amount (to be paid on Check-in date at the Resort)</div>
+            <div class="amt-big" id="editBalance">₹ 0/-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-action btn-print" id="btnGoPreview">Preview Clean Client Quotation →</button>
+  </div>
+
+  <!-- 3. CLIENT VIEW -->
+  <div id="clientSection" style="display:none;">
+    <div class="card">
+      <div class="sec-title">Safari Quotation — Client Summary</div>
+
+      <div class="cv-meta-bar">
+        <div class="cv-meta-grid">
+          <div><small>Quotation No.</small><strong id="cvQuoteNo">—</strong></div>
+          <div><small>Date of Quotation (IST)</small><strong id="cvQuoteDate">—</strong></div>
+        </div>
+        <div class="cv-validity">valid for 3 days only!</div>
+      </div>
+
+      <div class="cv-grid">
+        <div><small>Guest Name</small><strong id="cvGuest">—</strong></div>
+        <div><small>Jungle Park / Gate</small><strong id="cvPark">—</strong></div>
+        <div>
+          <small>Check-in &amp; Check-out Dates</small>
+          <strong id="cvDates">—</strong>
+          <span class="nd-badge" id="cvNightsDays" style="display:none;"></span>
+        </div>
+        <div>
+          <small>
+            <span class="screen-only-label">Guests &amp; Safaris</span>
+            <span class="pdf-only-label">Number of Guest &amp; Safaris</span>
+          </small>
+          <strong id="cvGuests" class="cv-guests-orange">—</strong>
+        </div>
+        <div class="span-2"><small>Resort Category &amp; Name</small><strong id="cvResortCategory">—</strong></div>
+      </div>
+
+      <div id="cvResortsWrap" class="cv-resorts-block" style="display:none;">
+        <div style="font-size:11.5px; font-weight:800; color:var(--forest-dark); margin-bottom:4px;">Resort Location(s) on Google Maps</div>
+        <div id="cvResortsList"></div>
+      </div>
+
+      <div class="cv-line"><span>1. Stay + Meal Plan</span><strong id="cvStay">₹ 0/-</strong></div>
+      <div class="cv-line"><span id="cvSafariLabel">2. Jungle Safaris</span><strong id="cvSafari">₹ 0/-</strong></div>
+      <div class="cv-line"><span>3. Taxi Service (<span id="cvTaxiFlag">No</span>)</span><strong id="cvTaxi">₹ 0/-</strong></div>
+      <div class="cv-line"><span>4. Service Charges</span><strong id="cvTosc">₹ 0/-</strong></div>
+
+      <div class="box-total">
+        <div class="total-top-row">
+          <span class="total-label">5. Grand Total</span>
+          <div class="amt-big" id="cvGrandTotal">₹ 0/-</div>
+        </div>
+        <div class="amt-words" id="cvGrandWords">(Rupees Zero Only)</div>
+      </div>
+
+      <div class="cv-adv-block">
+        <div class="cv-adv-top">
+          <span>6. Advance to be paid</span>
+          <strong id="cvAdvance">₹ 0/-</strong>
+        </div>
+        <div class="cv-adv-sub">(To be paid on the Chekh-in day at the Resort)</div>
+      </div>
+
+      <div class="box-balance">
+        <div class="bal-row">
+          <div class="bal-title">7. Balance Amount (to be paid on Check-in date at the Resort)</div>
+          <div class="amt-big" id="cvBalance">₹ 0/-</div>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-box" id="qrBox" style="flex-direction:column; gap:4px; overflow:hidden; position:relative;">
+          <img id="qrPreviewImg" src="" alt="Payment QR Code" style="display:none; width:100%; height:100%; object-fit:contain; border-radius:8px;" />
+          <span id="qrEmptyText" style="font-size:11px; font-weight:700; color:var(--muted);">Payment QR</span>
+        </div>
+
+        <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
+
+        <div class="no-print" style="display:flex; gap:6px; justify-content:center; margin:6px 0;">
+          <button type="button" id="btnAddQr" style="padding:6px 12px; border-radius:8px; border:1.5px solid var(--ochre); background:var(--ochre-light); color:#8f4306; font-size:11.5px; font-weight:800; cursor:pointer;">+ Add QR Photo</button>
+          <button type="button" id="btnReplaceQr" style="display:none; padding:6px 10px; border-radius:8px; border:1.5px solid var(--forest); background:#d5e6db; color:var(--forest-dark); font-size:11px; font-weight:800; cursor:pointer;">+ Replace QR</button>
+          <button type="button" id="btnRemoveQr" style="display:none; padding:6px 10px; border-radius:8px; border:1px solid #d9a7a4; background:#f8dfdf; color:#a81c19; font-size:11px; font-weight:800; cursor:pointer;">Remove QR</button>
+        </div>
+
+        <div class="qr-note">(Once paid, please share the Screenshot)</div>
+
+        <div class="post-qr-notes">
+          <div class="notes-heading">Note:</div>
+          <div class="notes-heading">Instructions:</div>
+          <ol>
+            <li>Above Quotation is valid for 3 days only!</li>
+            <li>Safari charges or Cancellation &amp; Refund policies are as per forest department rules.</li>
+            <li>Cancellation and Refund policies are subjected to Individual Resort(s) &amp; Forest Department rules.</li>
+            <li>If hired a Taxi and cancelled on-time due to any reason or emergency, some penalty charges will be there - as per Taxi Owner's decision.</li>
+            <li>Extra meals / snacks / beverages / water bottles other than provided in the package meals are chargable extra and are as per resort rules &amp; their menu cards as (À la carte) basis. |Rahul Gupta|</li>
+          </ol>
+          <div class="tip-block">
+            Personal Tip:<br />
+            -Please call the Room Service number to know all about extra chargable services.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-action btn-print no-print" onclick="window.print()">Save / Print Quotation as PDF</button>
+    <button type="button" class="btn-action btn-print no-print" style="background:#4f5c55;" id="btnBackEdit">← Back to Quotation</button>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+
+    const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw_KRKuJoSGO4FLhFQzCfzMPex6xGM77_KXiwF_KNLpwikPvCxSLIW6RlN9X_vq8u-iAg/exec";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isQuoteMode = (urlParams.get("mode") || "").toLowerCase() === "quote";
+
+    const amtStay = $("amtStay");
+    const amtSafari = $("amtSafari");
+    const amtTaxi = $("amtTaxi");
+    const amtTosc = $("amtTosc");
+    const amtAdvance = $("amtAdvance");
+    const inSafariCount = $("inSafariCount");
+
+    const taxiYes = $("taxiYes");
+    const taxiNo = $("taxiNo");
+    const taxiInputWrap = $("taxiInputWrap");
+    const taxiZeroNote = $("taxiZeroNote");
+
+    const qrFileInput = $("qrFileInput");
+    const qrPreviewImg = $("qrPreviewImg");
+    const qrEmptyText = $("qrEmptyText");
+    const btnAddQr = $("btnAddQr");
+    const btnReplaceQr = $("btnReplaceQr");
+    const btnRemoveQr = $("btnRemoveQr");
+
+    let hasTaxi = false;
+    let activeDateSlot = 1;
+    let availableSlot1 = "";
+    let availableSlot2 = "";
+
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_MAP = {
+      jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+      apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+      aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10,
+      nov: 11, november: 11, dec: 12, december: 12
+    };
+
+    function logInquiryToSheet(payload) {
+      if (!SHEETS_WEBHOOK_URL) return;
+      try {
+        fetch(SHEETS_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            guest: payload.guest || "",
+            contact: payload.contact || "",
+            city: payload.city || ""
+          })
+        });
+      } catch (err) {
+        console.warn("Sheet log failed:", err);
+      }
+    }
+
+    function getISTTodayIso() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+        }).formatToParts(new Date());
+        const y = parts.find((p) => p.type === "year")?.value;
+        const m = parts.find((p) => p.type === "month")?.value;
+        const d = parts.find((p) => p.type === "day")?.value;
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch (e) {}
+      const nowIST = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+      return nowIST.toISOString().slice(0, 10);
+    }
+
+    function getISTDateTimeDisplay() {
+      const iso = getISTTodayIso();
+      const dmy = isoToDDMonYY(iso);
+      try {
+        const timeStr = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true
+        }).format(new Date()).toUpperCase();
+        return dmy + ", " + timeStr + " IST";
+      } catch (e) {
+        return dmy + " IST";
+      }
+    }
+
+    function getAutoQuoteNo(increment) {
+      const iso = getISTTodayIso();
+      const yymm = iso.slice(2, 4) + iso.slice(5, 7);
+      const key = "wv_quote_seq_" + yymm;
+      let seq = 1;
+      try {
+        const stored = parseInt(localStorage.getItem(key) || "0", 10);
+        seq = increment ? ((Number.isFinite(stored) && stored > 0 ? stored : 0) + 1) : ((Number.isFinite(stored) && stored > 0 ? stored : 1));
+        localStorage.setItem(key, String(seq));
+      } catch (e) {}
+      return "WV-" + yymm + "-" + String(seq).padStart(3, "0");
+    }
+
+    function numVal(el) {
+      const n = parseFloat(el.value);
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+    }
+
+    function formatINR(amount) {
+      return "₹ " + Number(amount || 0).toLocaleString("en-IN") + "/-";
+    }
+
+    function numberToIndianWords(num) {
+      num = Math.floor(Math.abs(Number(num) || 0));
+      if (num === 0) return "Zero";
+      const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+      const teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+      const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+      function twoDigits(n) {
+        if (n < 10) return ones[n];
+        if (n < 20) return teens[n - 10];
+        return tens[Math.floor(n / 10)] + (n % 10 ? " " + ones[n % 10] : "");
+      }
+      function threeDigits(n) {
+        const h = Math.floor(n / 100);
+        const rem = n % 100;
+        return (h ? ones[h] + " Hundred" + (rem ? " " : "") : "") + (rem ? twoDigits(rem) : "");
+      }
+      let out = "";
+      const crore = Math.floor(num / 10000000); num %= 10000000;
+      const lakh = Math.floor(num / 100000); num %= 100000;
+      const thousand = Math.floor(num / 1000); num %= 1000;
+      if (crore) out += twoDigits(crore) + " Crore ";
+      if (lakh) out += twoDigits(lakh) + " Lakh ";
+      if (thousand) out += twoDigits(thousand) + " Thousand ";
+      if (num) out += threeDigits(num);
+      return out.trim();
+    }
+
+    function formatSafarisLabel(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const m = s.match(/\d+/);
+      if (m) {
+        const n = parseInt(m[0], 10);
+        return n + (n === 1 ? " Open Gypsy Safari" : " Open Gypsy Safaris");
+      }
+      return /open gypsy safari/i.test(s) ? s : s + " Open Gypsy Safari";
+    }
+
+    function formatGuestCountLabel(count) {
+      const n = parseInt(count, 10);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      return n + (n === 1 ? " Guest" : " Guests");
+    }
+
+    function extractGuestCountFromText(text) {
+      const s = String(text || "").trim();
+      if (!s) return 0;
+      const m = s.match(/(\d+)\s*Guests?/i) || s.match(/^(\d+)\b/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function isValidCalendarDate(y, m, d) {
+      if (y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
+    }
+
+    function isoToDDMonYY(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [y, m, d] = isoStr.split("-");
+      return d + " " + (MONTHS_SHORT[parseInt(m, 10) - 1] || m) + " " + y.slice(-2);
+    }
+
+    function addDaysToIso(isoStr, daysToAdd) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
+      const [y, m, d] = isoStr.split("-").map((n) => parseInt(n, 10));
+      const dt = new Date(Date.UTC(y, m - 1, d + daysToAdd));
+      return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0");
+    }
+
+    function parseAnyDateToIso(rawStr) {
+      const s = String(rawStr || "").trim();
+      if (!s || s === "-") return "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const dmySlash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+      if (dmySlash) {
+        const d = parseInt(dmySlash[1], 10), m = parseInt(dmySlash[2], 10);
+        let y = parseInt(dmySlash[3], 10); if (y < 100) y += 2000;
+        if (isValidCalendarDate(y, m, d)) return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+      const wordMatch = s.match(/^(\d{1,2})[\s\-\/]+([A-Za-z]+)[\s\-\/,]+(\d{2,4})$/);
+      if (wordMatch) {
+        const d = parseInt(wordMatch[1], 10), m = MONTHS_MAP[wordMatch[2].toLowerCase()];
+        let y = parseInt(wordMatch[3], 10); if (y < 100) y += 2000;
+        if (m && isValidCalendarDate(y, m, d)) return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+      return "";
+    }
+
+    function normalizeDateRangeText(rawRange) {
+      const cleaned = String(rawRange || "").trim();
+      if (!cleaned || cleaned === "-") return "";
+      return cleaned.split(/\s+to\s+/i).map((part) => {
+        const iso = parseAnyDateToIso(part.trim());
+        return iso ? isoToDDMonYY(iso) : part.trim();
+      }).filter(Boolean).join(" to ");
+    }
+
+    function calcNightsDaysBadge(dateRangeText) {
+      const parts = String(dateRangeText || "").trim().split(/\s+to\s+/i);
+      if (parts.length < 2) return "";
+      const iso1 = parseAnyDateToIso(parts[0].trim()), iso2 = parseAnyDateToIso(parts[1].trim());
+      if (!iso1 || !iso2) return "";
+      const [y1, m1, d1] = iso1.split("-").map(Number), [y2, m2, d2] = iso2.split("-").map(Number);
+      const nights = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+      return nights > 0 ? `(${nights}N/${nights + 1}D)` : "";
+    }
+
+    function normalizeCategoryValue(rawCat) {
+      const low = String(rawCat || "").trim().toLowerCase();
+      if (!low) return "";
+      if (low.includes("homestay")) return "2&3⭐Homestays";
+      if (low.includes("budget")) return "3⭐ - In-Budget";
+      if (low.includes("premium")) return "4⭐ - Premium";
+      if (low.includes("ultra")) return "6⭐ - Ultra-Luxurious";
+      if (low.includes("lux")) return "5⭐ - Luxurious";
+      return rawCat.trim();
+    }
+
+    $("inqContact").addEventListener("input", function () {
+      const digitsOnly = this.value.replace(/\D/g, "").slice(0, 10);
+      if (this.value !== digitsOnly) this.value = digitsOnly;
+      if (digitsOnly.length === 10) {
+        this.classList.remove("invalid-field");
+        $("contactErr").classList.remove("show");
+      }
+    });
+
+    function validateContactNo() {
+      const digits = $("inqContact").value.replace(/\D/g, "");
+      if (digits.length !== 10) {
+        $("inqContact").classList.add("invalid-field");
+        $("contactErr").classList.add("show");
+        $("inqContact").focus();
+        $("inqContact").scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      $("inqContact").classList.remove("invalid-field");
+      $("contactErr").classList.remove("show");
+      return true;
+    }
+
+    function validateResortCategory() {
+      if (!$("inqResortCategory").value.trim()) {
+        $("inqResortCategory").classList.add("invalid-field");
+        $("resortCategoryErr").classList.add("show");
+        $("inqResortCategory").focus();
+        $("inqResortCategory").scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      $("inqResortCategory").classList.remove("invalid-field");
+      $("resortCategoryErr").classList.remove("show");
+      return true;
+    }
+
+    $("inqResortCategory").addEventListener("change", function () {
+      if (this.value.trim()) {
+        this.classList.remove("invalid-field");
+        $("resortCategoryErr").classList.remove("show");
+      }
+    });
+
+    function syncCheckoutMinFromCheckin(optNum, adjustValueIfNeeded) {
+      const istToday = getISTTodayIso();
+      const nativeFrom = $("nativeFrom" + optNum), textFrom = $("dmyFrom" + optNum);
+      const nativeTo = $("nativeTo" + optNum), textTo = $("dmyTo" + optNum);
+      nativeFrom.min = istToday;
+      if (nativeFrom.value && nativeFrom.value < istToday) {
+        nativeFrom.value = istToday;
+        textFrom.value = isoToDDMonYY(istToday);
+      }
+      nativeTo.removeAttribute("max");
+      if (!nativeFrom.value) { nativeTo.min = addDaysToIso(istToday, 1); return; }
+      const minCheckoutIso = addDaysToIso(nativeFrom.value, 1);
+      nativeTo.min = minCheckoutIso;
+      if (adjustValueIfNeeded) {
+        let toIso = nativeTo.value || parseAnyDateToIso(textTo.value);
+        if (!toIso || toIso < minCheckoutIso) toIso = minCheckoutIso;
+        nativeTo.value = toIso;
+        textTo.value = isoToDDMonYY(toIso);
+      }
+    }
+
+    [1, 2].forEach((optNum) => {
+      const textFrom = $("dmyFrom" + optNum), nativeFrom = $("nativeFrom" + optNum);
+      const textTo = $("dmyTo" + optNum), nativeTo = $("nativeTo" + optNum);
+      nativeFrom.addEventListener("change", function () {
+        if (this.value && this.value < getISTTodayIso()) this.value = getISTTodayIso();
+        textFrom.value = isoToDDMonYY(this.value);
+        syncCheckoutMinFromCheckin(optNum, true);
+      });
+      nativeTo.addEventListener("change", function () {
+        if (this.value) { textTo.value = isoToDDMonYY(this.value); syncCheckoutMinFromCheckin(optNum, true); }
+      });
+    });
+
+    function formatRangeReadable(f, t) {
+      f = String(f || "").trim(); t = String(t || "").trim();
+      return (f && t) ? (f + " to " + t) : (f || t || "");
+    }
+
+    function applyQuoteDateSlot(slotNum, forceFillBox) {
+      activeDateSlot = slotNum === 2 ? 2 : 1;
+      $("btnSlot1").classList.toggle("active", activeDateSlot === 1);
+      $("btnSlot2").classList.toggle("active", activeDateSlot === 2);
+      $("slot1Preview").textContent = availableSlot1 || "Not set";
+      $("slot2Preview").textContent = availableSlot2 || "Not set";
+      if (forceFillBox) {
+        const chosen = activeDateSlot === 2 ? availableSlot2 : availableSlot1;
+        if (chosen) $("inDates").value = chosen;
+      }
+    }
+
+    $("btnSlot1").addEventListener("click", function () {
+      const p = buildInquiryPayload();
+      availableSlot1 = p.dates1 || availableSlot1; availableSlot2 = p.dates2 || availableSlot2;
+      applyQuoteDateSlot(1, true);
+    });
+    $("btnSlot2").addEventListener("click", function () {
+      const p = buildInquiryPayload();
+      availableSlot1 = p.dates1 || availableSlot1; availableSlot2 = p.dates2 || availableSlot2;
+      applyQuoteDateSlot(2, true);
+    });
+
+    $("btnNewQuoteNo").addEventListener("click", function () {
+      $("inQuoteNo").value = getAutoQuoteNo(true);
+      $("inQuoteDate").value = getISTDateTimeDisplay();
+    });
+
+    function parseWhatsAppInquiryText() {
+      const raw = String($("waRawInput").value || "").trim();
+      if (!raw) { $("waParseStatus").textContent = "Please paste a WhatsApp inquiry message first."; return; }
+      const clean = raw.replace(/\*/g, "");
+      const nameMatch = clean.match(/Name:\s*([^\n]+)/i);
+      const cityMatch = clean.match(/City:\s*([^\n]+)/i);
+      const parkMatch = clean.match(/Park\(s\):\s*([^\n]+)/i);
+      const opt1Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 1:\s*([^\n]+)/i);
+      const opt2Match = clean.match(/Inquiry Dates\s*[—-]\s*Option 2:\s*([^\n]+)/i);
+      const totalGuestsMatch = clean.match(/Total Guests:\s*(\d+)/i);
+      const bulletGuests = clean.match(/^•\s+.+$/gm) || [];
+      const safarisMatch = clean.match(/Safaris:\s*([^\n]+)/i);
+      const catMatch = clean.match(/Resort Category:\s*([^\n]+)/i);
+
+      if (nameMatch && nameMatch[1].trim() !== "-") $("inGuest").value = nameMatch[1].trim();
+      if (cityMatch && cityMatch[1].trim() !== "-") $("inqCity").value = cityMatch[1].trim();
+      if (parkMatch && parkMatch[1].trim() !== "-") $("inPark").value = parkMatch[1].trim();
+
+      const parsedSafaris = (safarisMatch && safarisMatch[1].trim() !== "-") ? safarisMatch[1].trim() : "";
+      if (parsedSafaris) inSafariCount.value = parsedSafaris;
+
+      const parsedGuestCount = totalGuestsMatch
+        ? parseInt(totalGuestsMatch[1], 10)
+        : bulletGuests.length;
+      const guestLabel = formatGuestCountLabel(parsedGuestCount);
+      const safariLabel = parsedSafaris ? formatSafarisLabel(parsedSafaris) : "";
+      if (guestLabel && safariLabel) {
+        $("inGuests").value = `${guestLabel} & ${safariLabel}`;
+      } else if (guestLabel) {
+        $("inGuests").value = guestLabel;
+      } else if (safariLabel) {
+        $("inGuests").value = safariLabel;
+      }
+
+      if (catMatch && catMatch[1].trim() !== "-") {
+        const norm = normalizeCategoryValue(catMatch[1].trim());
+        const opt = Array.from($("inResortCategory").options).find((o) => o.value.toLowerCase() === norm.toLowerCase());
+        if (opt) $("inResortCategory").value = opt.value;
+      }
+      if (opt1Match) availableSlot1 = normalizeDateRangeText(opt1Match[1]);
+      if (opt2Match) availableSlot2 = normalizeDateRangeText(opt2Match[1]);
+      applyQuoteDateSlot(availableSlot1 ? 1 : 2, true);
+      if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
+      $("inQuoteDate").value = getISTDateTimeDisplay();
+      $("waParseStatus").textContent = "Auto-filled from WhatsApp text (including Guests & Safaris).";
+    }
+    $("btnParseWhatsApp").addEventListener("click", parseWhatsAppInquiryText);
+
+    function setTaxi(enabled) {
+      hasTaxi = enabled;
+      taxiYes.classList.toggle("active", enabled);
+      taxiNo.classList.toggle("active", !enabled);
+      taxiInputWrap.style.display = enabled ? "flex" : "none";
+      taxiZeroNote.style.display = enabled ? "none" : "block";
+      if (!enabled) amtTaxi.value = "";
+      recalculate();
+    }
+
+    function recalculate() {
+      const stay = numVal(amtStay), safari = numVal(amtSafari);
+      const taxi = hasTaxi ? numVal(amtTaxi) : 0;
+      const tosc = numVal(amtTosc), advance = numVal(amtAdvance);
+      const grandTotal = stay + safari + taxi + tosc;
+      const balance = Math.max(0, grandTotal - advance);
+      const wordsText = "(Rupees " + numberToIndianWords(grandTotal) + " Only)";
+
+      $("editGrandTotal").textContent = formatINR(grandTotal);
+      $("editGrandWords").textContent = wordsText;
+      $("editBalance").textContent = formatINR(balance);
+
+      const safariCountTxt = inSafariCount.value.trim();
+      const m = safariCountTxt.match(/\d+/);
+      $("cvSafariLabel").textContent = m ? `2. Jungle Safaris (${parseInt(m[0], 10)} - ${numberToIndianWords(parseInt(m[0], 10))})` : (safariCountTxt ? `2. Jungle Safaris (${safariCountTxt})` : "2. Jungle Safaris");
+
+      $("cvStay").textContent = formatINR(stay);
+      $("cvSafari").textContent = formatINR(safari);
+      $("cvTaxiFlag").textContent = hasTaxi ? "Yes" : "No";
+      $("cvTaxi").textContent = formatINR(taxi);
+      $("cvTosc").textContent = formatINR(tosc);
+      $("cvGrandTotal").textContent = formatINR(grandTotal);
+      $("cvGrandWords").textContent = wordsText;
+      $("cvAdvance").textContent = formatINR(advance);
+      $("cvBalance").textContent = formatINR(balance);
+    }
+
+    function getSelectedParks() {
+      return Array.from($("parksGrid").querySelectorAll("input[type='checkbox']:checked")).map((cb) => cb.value);
+    }
+
+    function setSelectedParks(parksArr) {
+      const set = new Set((parksArr || []).map((p) => p.trim()));
+      Array.from($("parksGrid").querySelectorAll(".park-pill")).forEach((pill) => {
+        const cb = pill.querySelector("input[type='checkbox']");
+        cb.checked = set.has(cb.value);
+        pill.classList.toggle("checked", cb.checked);
+      });
+    }
+
+    $("parksGrid").addEventListener("change", (e) => {
+      if (e.target && e.target.type === "checkbox") {
+        e.target.closest(".park-pill")?.classList.toggle("checked", e.target.checked);
+      }
+    });
+
+    function addGuestRow(nameVal = "", ageVal = "", placeholderLabel = "") {
+      const idx = $("guestList").children.length + 1;
+      const row = document.createElement("div");
+      row.className = "guest-row";
+      row.innerHTML =
+        `<input type="text" class="g-name" placeholder="${placeholderLabel || "Guest " + idx + " Name"}" value="${String(nameVal).replace(/"/g, "&quot;")}" />` +
+        `<input type="number" class="g-age" min="0" max="120" placeholder="Age" value="${String(ageVal).replace(/"/g, "&quot;")}" />` +
+        `<button type="button" class="btn-del" title="Remove">×</button>`;
+      row.querySelector(".btn-del").addEventListener("click", () => {
+        if ($("guestList").children.length > 2) row.remove();
+        else { row.querySelector(".g-name").value = ""; row.querySelector(".g-age").value = ""; }
+      });
+      $("guestList").appendChild(row);
+    }
+
+    function getGuestsList() {
+      return Array.from($("guestList").querySelectorAll(".guest-row")).map((row) => ({
+        name: row.querySelector(".g-name").value.trim(),
+        age: row.querySelector(".g-age").value.trim()
+      })).filter((g) => g.name || g.age);
+    }
+
+    function addResortRow(nameVal = "", urlVal = "") {
+      const row = document.createElement("div");
+      row.className = "resort-item";
+      row.innerHTML =
+        `<div class="resort-top"><input type="text" class="r-name" placeholder="Resort Name (e.g., Tiger Heaven)" value="${nameVal.replace(/"/g, "&quot;")}" /><button type="button" class="btn-del" title="Remove">×</button></div>` +
+        `<input type="url" class="r-url" placeholder="Paste Google Maps link (https://maps.google.com/...)" value="${urlVal.replace(/"/g, "&quot;")}" />`;
+      row.querySelector(".btn-del").addEventListener("click", () => row.remove());
+      $("resortList").appendChild(row);
+    }
+
+    function applyQrImage(dataUrl) {
+      if (dataUrl) {
+        qrPreviewImg.src = dataUrl; qrPreviewImg.style.display = "block"; qrEmptyText.style.display = "none";
+        btnAddQr.style.display = "none"; btnReplaceQr.style.display = "inline-block"; btnRemoveQr.style.display = "inline-block";
+        $("qrBox").style.borderStyle = "solid";
+      } else {
+        qrPreviewImg.src = ""; qrPreviewImg.style.display = "none"; qrEmptyText.style.display = "block";
+        btnAddQr.style.display = "inline-block"; btnReplaceQr.style.display = "none"; btnRemoveQr.style.display = "none";
+        $("qrBox").style.borderStyle = "dashed"; qrFileInput.value = "";
+      }
+    }
+
+    btnAddQr.addEventListener("click", () => qrFileInput.click());
+    btnReplaceQr.addEventListener("click", () => qrFileInput.click());
+    btnRemoveQr.addEventListener("click", () => { applyQrImage(""); try { localStorage.removeItem("wild_vidarbha_qr_photo"); } catch (e) {} });
+    qrFileInput.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (typeof ev.target?.result === "string") {
+          applyQrImage(ev.target.result);
+          try { localStorage.setItem("wild_vidarbha_qr_photo", ev.target.result); } catch (e) {}
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function buildInquiryPayload() {
+      const parks = getSelectedParks(), guestsArr = getGuestsList();
+      const dmy1From = isoToDDMonYY($("nativeFrom1").value || parseAnyDateToIso($("dmyFrom1").value));
+      const dmy1To = isoToDDMonYY($("nativeTo1").value || parseAnyDateToIso($("dmyTo1").value));
+      const dmy2From = isoToDDMonYY($("nativeFrom2").value || parseAnyDateToIso($("dmyFrom2").value));
+      const dmy2To = isoToDDMonYY($("nativeTo2").value || parseAnyDateToIso($("dmyTo2").value));
+      const dates1Text = formatRangeReadable(dmy1From, dmy1To), dates2Text = formatRangeReadable(dmy2From, dmy2To);
+      const safaris = $("inqSafaris").value.trim(), resortCategory = $("inqResortCategory").value.trim();
+      const guestSummaryParts = [];
+      if (guestsArr.length > 0) guestSummaryParts.push(formatGuestCountLabel(guestsArr.length));
+      if (safaris) guestSummaryParts.push(formatSafarisLabel(safaris));
+      return {
+        guest: $("inqGuest").value.trim(),
+        contact: $("inqContact").value.replace(/\D/g, ""),
+        city: $("inqCity").value.trim(),
+        parks, park: parks.join(", "), dates1: dates1Text, dates2: dates2Text, dates: dates1Text || dates2Text,
+        guestsList: guestsArr, safaris, resortCategory, guests: guestSummaryParts.join(" & "), notes: $("inqNotes").value.trim()
+      };
+    }
+
+    function saveInquiryToQuote(overwriteExisting) {
+      const p = buildInquiryPayload();
+      availableSlot1 = p.dates1 || availableSlot1;
+      availableSlot2 = p.dates2 || availableSlot2;
+
+      if (p.guest && (overwriteExisting || !$("inGuest").value.trim())) {
+        $("inGuest").value = p.guest;
+      }
+      if (p.park && (overwriteExisting || !$("inPark").value.trim())) {
+        $("inPark").value = p.park;
+      }
+      if (p.resortCategory && (overwriteExisting || !$("inResortCategory").value.trim())) {
+        $("inResortCategory").value = p.resortCategory;
+      }
+      if (p.safaris && (overwriteExisting || !inSafariCount.value.trim())) {
+        inSafariCount.value = p.safaris;
+      }
+
+      const currentInGuests = $("inGuests").value.trim();
+      const inquiryGuestLabel = formatGuestCountLabel(p.guestsList.length);
+      const effectiveSafari = inSafariCount.value.trim() || p.safaris;
+      const safariLabel = effectiveSafari ? formatSafarisLabel(effectiveSafari) : "";
+
+      if (overwriteExisting) {
+        if (inquiryGuestLabel && safariLabel) {
+          $("inGuests").value = `${inquiryGuestLabel} & ${safariLabel}`;
+        } else if (inquiryGuestLabel) {
+          $("inGuests").value = inquiryGuestLabel;
+        } else if (p.guests) {
+          $("inGuests").value = p.guests;
+        }
+      } else if (!currentInGuests) {
+        if (inquiryGuestLabel && safariLabel) {
+          $("inGuests").value = `${inquiryGuestLabel} & ${safariLabel}`;
+        } else if (inquiryGuestLabel) {
+          $("inGuests").value = inquiryGuestLabel;
+        } else if (safariLabel) {
+          $("inGuests").value = safariLabel;
+        }
+      }
+
+      if (overwriteExisting || !$("inDates").value.trim()) {
+        if (activeDateSlot === 2 && availableSlot2) $("inDates").value = availableSlot2;
+        else if (availableSlot1) { activeDateSlot = 1; $("inDates").value = availableSlot1; }
+        else if (availableSlot2) { activeDateSlot = 2; $("inDates").value = availableSlot2; }
+      }
+      if (!$("inQuoteNo").value.trim()) $("inQuoteNo").value = getAutoQuoteNo(false);
+      if (!$("inQuoteDate").value.trim()) $("inQuoteDate").value = getISTDateTimeDisplay();
+      applyQuoteDateSlot(activeDateSlot, false);
+    }
+
+    function sendInquiryWhatsApp() {
+      if (!validateContactNo() || !validateResortCategory()) return;
+      saveInquiryToQuote(true);
+      const p = buildInquiryPayload();
+      logInquiryToSheet(p);
+      const lines = [
+        "*Wild Vidarbha* — *New Safari Inquiry* 🐅", "",
+        "*Name:* " + (p.guest || "-"),
+        "*Contact No.:* " + (p.contact || "-"),
+        "*City:* " + (p.city || "-"),
+        "*Park(s):* " + (p.parks.length ? p.parks.join(", ") : "-"), "",
+        "*Inquiry Dates — Option 1:* " + (p.dates1 || "-"),
+        "*Inquiry Dates — Option 2:* " + (p.dates2 || "-"), "",
+        "*Total Guests:* " + p.guestsList.length
+      ];
+      p.guestsList.forEach((g, i) => lines.push("• " + (g.name || "Guest " + (i + 1)) + (g.age ? ": " + g.age + " yrs" : "")));
+      if (p.safaris) lines.push("\n*Safaris:* " + formatSafarisLabel(p.safaris));
+      if (p.resortCategory) lines.push("*Resort Category:* " + p.resortCategory);
+      if (p.notes) lines.push("\n*Notes:* " + p.notes);
+      lines.push("\nPlease share safari gate & stay availability.");
+      window.open("https://wa.me/919890000137?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+    }
+
+    function initFreshInquiryAndSavedAssets() {
+      const istToday = getISTTodayIso(), istTomorrow = addDaysToIso(istToday, 1);
+      $("nativeFrom1").min = istToday; $("nativeFrom1").value = istToday; $("dmyFrom1").value = isoToDDMonYY(istToday);
+      $("nativeTo1").min = istTomorrow; $("nativeFrom2").min = istToday; $("nativeTo2").min = istTomorrow;
+      $("guestList").innerHTML = ""; addGuestRow("", "", "Guest 1 Name"); addGuestRow("", "", "Guest 2 Name");
+      availableSlot1 = isoToDDMonYY(istToday); applyQuoteDateSlot(1, false);
+      $("inQuoteNo").value = getAutoQuoteNo(false); $("inQuoteDate").value = getISTDateTimeDisplay();
+      try { const savedQr = localStorage.getItem("wild_vidarbha_qr_photo"); if (savedQr) applyQrImage(savedQr); } catch (e) {}
+    }
+
+    function syncClientView() {
+      recalculate();
+      const p = buildInquiryPayload();
+      const datesVal = $("inDates").value.trim() || p.dates || "—";
+      $("cvQuoteNo").textContent = $("inQuoteNo").value.trim() || getAutoQuoteNo(false);
+      $("cvQuoteDate").textContent = $("inQuoteDate").value.trim() || getISTDateTimeDisplay();
+      $("cvGuest").textContent = $("inGuest").value.trim() || p.guest || "—";
+      $("cvPark").textContent = $("inPark").value.trim() || p.park || "—";
+      $("cvDates").textContent = datesVal;
+
+      const manualGuestText = $("inGuests").value.trim();
+      const safariManual = inSafariCount.value.trim() || p.safaris;
+
+      const quoteGuestCount = extractGuestCountFromText(manualGuestText);
+      const inquiryGuestCount = p.guestsList.length;
+      const resolvedGuestCount = quoteGuestCount > 0 ? quoteGuestCount : inquiryGuestCount;
+      const guestLabel = formatGuestCountLabel(resolvedGuestCount);
+      const safariLabel = safariManual ? formatSafarisLabel(safariManual) : "";
+
+      if (guestLabel && safariLabel) {
+        $("cvGuests").textContent = `${guestLabel} & ${safariLabel}`;
+      } else if (guestLabel) {
+        $("cvGuests").textContent = guestLabel;
+      } else if (safariLabel) {
+        $("cvGuests").textContent = safariLabel;
+      } else {
+        $("cvGuests").textContent = manualGuestText || p.guests || "—";
+      }
+
+      const ndText = calcNightsDaysBadge(datesVal);
+      $("cvNightsDays").textContent = ndText;
+      $("cvNightsDays").style.display = ndText ? "block" : "none";
+
+      const validResorts = Array.from($("resortList").querySelectorAll(".resort-item")).map((it) => ({
+        name: it.querySelector(".r-name").value.trim(),
+        url: it.querySelector(".r-url").value.trim()
+      })).filter((r) => r.name || r.url);
+
+      const catVal = $("inResortCategory").value.trim() || p.resortCategory || "";
+      const resortNamesText = validResorts.map((r) => r.name).filter(Boolean).join(", ");
+      $("cvResortCategory").textContent = (catVal && resortNamesText)
+        ? (catVal + " — " + resortNamesText)
+        : (catVal || resortNamesText || "—");
+
+      const list = $("cvResortsList");
+      list.innerHTML = "";
+      if (validResorts.length > 0) {
+        $("cvResortsWrap").style.display = "block";
+        validResorts.forEach((r, idx) => {
+          const label = r.name || ("Resort " + (idx + 1));
+          if (r.url && /^https?:\/\//i.test(r.url)) {
+            const a = document.createElement("a");
+            a.className = "map-pill";
+            a.href = r.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "📍 " + label + " (Google Maps)";
+            list.appendChild(a);
+          } else {
+            const span = document.createElement("span");
+            span.className = "map-pill";
+            span.textContent = "🏕️ " + label;
+            list.appendChild(span);
+          }
+        });
+      } else {
+        $("cvResortsWrap").style.display = "none";
+      }
+    }
+
+    function setTab(activeTab) {
+      if (!isQuoteMode) activeTab = "inquiry";
+      $("inquirySection").style.display = activeTab === "inquiry" ? "block" : "none";
+      $("quoteSection").style.display = activeTab === "quote" ? "block" : "none";
+      $("clientSection").style.display = activeTab === "client" ? "block" : "none";
+      $("tabInquiry").classList.toggle("active", activeTab === "inquiry");
+      $("tabQuote").classList.toggle("active", activeTab === "quote");
+      $("tabClient").classList.toggle("active", activeTab === "client");
+      if (activeTab === "quote") { saveInquiryToQuote(false); $("inQuoteDate").value = getISTDateTimeDisplay(); }
+      else if (activeTab === "client") syncClientView();
+      window.scrollTo(0, 0);
+    }
+
+    [amtStay, amtSafari, amtTaxi, amtTosc, amtAdvance, inSafariCount].forEach((inp) => inp.addEventListener("input", recalculate));
+    taxiYes.addEventListener("click", () => setTaxi(true));
+    taxiNo.addEventListener("click", () => setTaxi(false));
+    $("btnAddResort").addEventListener("click", () => addResortRow());
+    $("btnAddGuest").addEventListener("click", () => addGuestRow());
+    $("tabInquiry").addEventListener("click", () => setTab("inquiry"));
+    $("tabQuote").addEventListener("click", () => setTab("quote"));
+    $("tabClient").addEventListener("click", () => setTab("client"));
+    $("btnSendWhatsApp").addEventListener("click", sendInquiryWhatsApp);
+    $("btnSendToQuote").addEventListener("click", () => { if (validateContactNo() && validateResortCategory()) { saveInquiryToQuote(true); setTab("quote"); } });
+    $("btnGoPreview").addEventListener("click", () => setTab("client"));
+    $("btnBackEdit").addEventListener("click", () => setTab("quote"));
+
+    addResortRow();
+    initFreshInquiryAndSavedAssets();
+    recalculate();
+
+    if (isQuoteMode) {
+      $("modeBar").style.display = "grid";
+      $("btnSendToQuote").style.display = "block";
+      setTab("quote");
+    } else {
+      $("modeBar").style.display = "none";
+      $("btnSendToQuote").style.display = "none";
+      setTab("inquiry");
+    }
+  })();
+</script>
+</body>
+</html>
